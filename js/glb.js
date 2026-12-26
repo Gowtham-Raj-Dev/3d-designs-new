@@ -5,6 +5,7 @@
 import { THREE } from "/core.js";
 import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
 import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
+import { clone as cloneSkinned } from "three/addons/utils/SkeletonUtils.js";
 
 const FPS = 30;
 
@@ -186,10 +187,17 @@ function cleanTree(rig, moving) {
   return build(rig.root);
 }
 
+/** People keep their skeleton: a plain copy with clean materials instead of merged parts. */
+function skinnedTree(rig) {
+  const t = cloneSkinned(rig.root);
+  t.traverse((o) => { if (o.isMesh) o.material = cleanMaterial(o.material); });
+  return t;
+}
+
 /** → { buffer: ArrayBuffer, tris, clips: [names] } */
 export async function toGLB(rig) {
   rig.setFur(false); // fur off = smooth skin, long hair as solid tufts
-  const { clips, moving } = sample(rig), tree = cleanTree(rig, moving);
+  const { clips, moving } = sample(rig), tree = rig.nodes.some((o) => o.isSkinnedMesh) ? skinnedTree(rig) : cleanTree(rig, moving);
   let tris = 0;
   tree.traverse((o) => { if (o.isMesh) tris += (o.geometry.index?.count ?? o.geometry.attributes.position.count) / 3; });
   const buffer = await new GLTFExporter().parseAsync(tree, { binary: true, trs: true, animations: clips, maxTextureSize: rig.entry.glbTexture ?? 512 });
