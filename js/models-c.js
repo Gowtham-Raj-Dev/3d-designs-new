@@ -68,6 +68,13 @@ const list = [
   prop(39, "nature", "coconut-tree", "Coconut Tree", "A tall palm with a bent trunk and long leaves like feathers. It grows beside lakes and fields.", "trees", "coconutTree", {
     sway: act("Sway", 4, (m, P) => { m.tree.rotation.z = sin(P) * 0.02; m.fronds.forEach((f, i) => { f.rotation.z += sin(P + i * 1.7) * 0.05; f.rotation.x += sin(P * 2 + i) * 0.03; }); }),
     storm: act("Strong wind", 3, (m, P) => { m.tree.rotation.z = -0.07 + sin(P) * 0.04; m.fronds.forEach((f, i) => { f.rotation.z += sin(P * 2 + i * 1.7) * 0.12; f.rotation.x += sin(P * 3 + i * 2.3) * 0.12; }); }),
+    drop: act("Drop a coconut", 4, (m, P, p) => {
+      const n = m.nuts[0], x0 = n.position.x, y0 = n.position.y, t = clamp01((p - 0.12) / 0.2), b = clamp01((p - 0.32) / 0.16), roll = clamp01((p - 0.32) / 0.4);
+      if (p > 0.86) { n.scale.setScalar(max(0.0001, clamp01((p - 0.88) / 0.09))); return; } // a new one grows
+      n.position.set(x0 + roll * 0.9, lerp(y0, 0.24, t * t) + (b > 0 && b < 1 ? sin(b * PI) * 0.8 : 0), n.position.z);
+      n.rotation.z = -roll * 4;
+      n.scale.setScalar(max(0.0001, 1 - clamp01((p - 0.8) / 0.05)));
+    }),
   }, [0.3, 0.1], ["sway", 0], { light: 2 }),
   // ───────────── 40 ─────────────
   prop(40, "nature", "palmyra-tree", "Palmyra Tree", "Rows of palmyra trees were planted on lake banks. People say their many roots hold the soil like a net.", "trees", "palmyraTree", {
@@ -87,10 +94,6 @@ const list = [
     door: act("Open the door", 4, (m, P, p) => { m.door.rotation.y = -1.75 * there(p); }),
     roof: act("Lift the roof", 5, (m, P, p) => { m.roof.position.y += 1.3 * there(p); }),
   }, [0.5, 0.16], ["door", 0]),
-  prop(41, "home", "clay-water-pot", "Clay Water Pot", "A round clay pot for carrying drinking water home from the pond.", "village", "clayPot", {
-    pour: act("Pour", 4, (m, P, p) => { const u = there(p); m.pot.position.y += u * 0.2; m.pot.rotation.z = -1.5 * ease(clamp01(u * 1.4 - 0.4)); }),
-    wobble: act("Wobble", 2.4, (m, P) => { m.pot.rotation.set(sin(P * 2) * 0.09, 0, cos(P * 2) * 0.09); }),
-  }, [0.3, 0.42], ["pour", 0]),
   prop(41, "history", "lever-well", "Lever Pole Well", "The etram: a heavy stone on one end of the pole helps you lift the full water pot on the other end.", "village", "leverWell", {
     draw: act("Draw water", 5, (m, P, p) => { const u = there(p, 0.05, 0.95, 0.3); m.pose(lerp(0.26, -0.22, u)); m.hang.rotation.z = sin(P * 3) * 0.03 * (1 - u); }),
     swing: act("Swing", 3, (m, P) => { m.pose(0.2 + sin(P) * 0.05); m.hang.rotation.z = sin(P) * 0.09; }),

@@ -83,10 +83,22 @@ function cleanMaterial(m) {
 }
 
 const SMALL = new Map();
+const UNIT = new WeakMap();
+/** Is it still the ball that SphereGeometry(1, 32, …) makes? A baked scale(), a bent or a half ball isn't. */
+function untouchedBall(geo) {
+  const P = geo.parameters;
+  if (geo.type !== "SphereGeometry" || P?.widthSegments !== 32 || P.radius !== 1 || P.phiLength < 6.283 || P.thetaLength < 3.1415) return false;
+  if (!UNIT.has(geo)) {
+    const p = geo.attributes.position;
+    let ok = true;
+    for (let i = 0; ok && i < p.count; i++) ok = Math.abs(Math.hypot(p.getX(i), p.getY(i), p.getZ(i)) - 1) < 1e-4;
+    UNIT.set(geo, ok);
+  }
+  return UNIT.get(geo);
+}
 /** The kit's balls are all 32×24: a 1 cm bead doesn't need that. */
 function lighterBall(geo, scale) {
-  const P = geo.parameters;
-  if (geo.type !== "SphereGeometry" || P?.widthSegments !== 32 || P.radius !== 1) return geo;
+  if (!untouchedBall(geo)) return geo;
   const [w, h] = scale < 0.02 ? [10, 8] : scale < 0.05 ? [18, 12] : [28, 20], k = `${w}`;
   if (!SMALL.has(k)) SMALL.set(k, new THREE.SphereGeometry(1, w, h));
   return SMALL.get(k);
@@ -194,6 +206,48 @@ function skinnedTree(rig) {
   return t;
 }
 
+/** The exporter writes the same picture, shape or list of times again for every use. Here equal pieces are kept once. */
+function shareEqual(buffer) {
+  const v = new DataView(buffer), len = v.getUint32(12, true), json = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 20, len)));
+  const bin = new Uint8Array(buffer, 28 + len), views = json.bufferViews, seen = new Map(), to = [], kept = [];
+  const bytes = (b) => bin.subarray(b.byteOffset ?? 0, (b.byteOffset ?? 0) + b.byteLength);
+  views.forEach((b, i) => {
+    const d = bytes(b), key = [b.byteLength, b.byteStride, b.target, d[0], d[d.length >> 1], d[d.length - 1]].join();
+    const same = (seen.get(key) ?? []).find((j) => bytes(views[j]).every((x, n) => x === d[n]));
+    if (same !== undefined) { to[i] = to[same]; return; }
+    seen.set(key, [...(seen.get(key) ?? []), i]);
+    to[i] = kept.push(b) - 1;
+  });
+  /** Drops equal entries of a list and gives the new number of each old one. */
+  const once = (name) => {
+    const list = json[name] ?? [], at = new Map(), out = [], num = list.map((x) => { const k = JSON.stringify(x); if (!at.has(k)) at.set(k, out.push(x) - 1); return at.get(k); });
+    if (list.length) json[name] = out;
+    return (i) => num[i];
+  };
+  for (const x of [...json.accessors, ...(json.images ?? [])]) x.bufferView = to[x.bufferView];
+  const acc = once("accessors"), img = once("images");
+  for (const t of json.textures ?? []) t.source = img(t.source);
+  const tx = once("textures");
+  for (const m of json.materials ?? []) JSON.stringify(m, function (k, x) { if (/Texture$/.test(k) && x) x.index = tx(x.index); return x; });
+  for (const m of json.meshes ?? []) for (const p of m.primitives) {
+    if (p.indices !== undefined) p.indices = acc(p.indices);
+    for (const a of [p.attributes, ...(p.targets ?? [])]) for (const k in a) a[k] = acc(a[k]);
+  }
+  for (const a of json.animations ?? []) for (const s of a.samplers) { s.input = acc(s.input); s.output = acc(s.output); }
+  for (const s of json.skins ?? []) if (s.inverseBindMatrices !== undefined) s.inverseBindMatrices = acc(s.inverseBindMatrices);
+  const parts = kept.map(bytes), pad = (n) => (n + 3) & ~3;
+  let at = 0;
+  kept.forEach((b) => { b.byteOffset = at; at += pad(b.byteLength); });
+  json.buffers[0].byteLength = at;
+  const text = new TextEncoder().encode(JSON.stringify(json)), T = pad(text.length), out = new Uint8Array(28 + T + at), w = new DataView(out.buffer);
+  [0x46546c67, 2, out.length, T, 0x4e4f534a].forEach((x, i) => w.setUint32(i * 4, x, true));
+  out.fill(32, 20, 20 + T).set(text, 20);
+  w.setUint32(20 + T, at, true);
+  w.setUint32(24 + T, 0x004e4942, true);
+  parts.forEach((d, i) => out.set(d, 28 + T + kept[i].byteOffset));
+  return out.buffer;
+}
+
 /** → { buffer: ArrayBuffer, tris, clips: [names] } */
 export async function toGLB(rig) {
   rig.setFur(false); // fur off = smooth skin, long hair as solid tufts
@@ -201,5 +255,5 @@ export async function toGLB(rig) {
   let tris = 0;
   tree.traverse((o) => { if (o.isMesh) tris += (o.geometry.index?.count ?? o.geometry.attributes.position.count) / 3; });
   const buffer = await new GLTFExporter().parseAsync(tree, { binary: true, trs: true, animations: clips, maxTextureSize: rig.entry.glbTexture ?? 512 });
-  return { buffer, tris: Math.round(tris), clips: clips.map((c) => c.name) };
+  return { buffer: shareEqual(buffer), tris: Math.round(tris), clips: clips.map((c) => c.name) };
 }

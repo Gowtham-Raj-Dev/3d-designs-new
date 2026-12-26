@@ -1,6 +1,6 @@
 /** Tube light, starter, choke and switch: from Short 21 (why a tube light blinks before it lights). */
 import { THREE, clamp01, lerp } from "/core.js";
-import { V3, std, mesh, box, group } from "/kit/shapes-a.js";
+import { V3, std, mesh, box, group, tex } from "/kit/shapes-a.js";
 
 const basic = (color, o = {}) => new THREE.MeshBasicMaterial({ color, ...o });
 let MAT = null;
@@ -144,11 +144,28 @@ function rig(scene, o = {}) {
   return R;
 }
 
+/** Light on the wall: strongest along the tube, gone at the edges. */
+const glowMap = () => tex(256, (c, s) => {
+  const d = c.createImageData(s, s);
+  for (let y = 0; y < s; y++) for (let x = 0; x < s; x++) {
+    const u = (x / s) * 0.98 - 0.35, v = Math.max(0, Math.abs((y / s) * 2.08 - 1.04) - 0.72), e = clamp01(Math.min(x, s - 1 - x, y, s - 1 - y) / 24), i = (y * s + x) * 4;
+    d.data[i] = 225; d.data[i + 1] = 242; d.data[i + 2] = 255;
+    d.data[i + 3] = 235 * Math.exp(-Math.hypot(u, v) * 3.6) * e;
+  }
+  c.putImageData(d, 0, 0);
+}, { png: true });
 /** The fitting as it hangs on a wall, lengthwise. lit = the bright tube, ends = the hot ends. */
 export function tubeLight() {
-  const out = group(), g = group(out), R = rig(g, { coat: true });
+  const out = group(), g = group(out), R = rig(g, { coat: true }), M = mats();
   g.rotation.z = Math.PI / 2;
-  g.position.set(YC, 0.1, 0.02);
+  g.position.set(YC, 0.39, 0.07);
+  R.coatM.color.set(0x8f9aa8);
+  // A piece of wall behind it. The glow on the wall is a picture that only shows while the tube is lit.
+  box(1.0, 2.1, 0.04, std(0x24476b, { roughness: 0.9 }), 0.14, 1.2, -0.04, g);
+  box(1.06, 2.16, 0.03, M.frame, 0.14, 1.2, -0.05, g);
+  const halo = mesh(new THREE.PlaneGeometry(0.98, 2.08), basic(0xffffff, { map: glowMap(), transparent: true, depthWrite: false }), false);
+  halo.position.set(0.14, 1.2, -0.016);
+  g.add(halo);
   const light = mesh(new THREE.CylinderGeometry(TR - 0.003, TR - 0.003, YT - YB - 0.03, 40, 1, true), basic(0xffffff), false);
   R.tube.add(light);
   R.plasma.visible = false;
@@ -159,7 +176,7 @@ export function tubeLight() {
     return e;
   });
   /** on, hot: 0 or 1. The bright skins hide inside the white tube when off. */
-  const set = (on, hot) => { light.scale.set(on ? 1 : 0.6, 1, on ? 1 : 0.6); ends.forEach((e) => e.scale.set(hot ? 1 : 0.55, 1, hot ? 1 : 0.55)); };
+  const set = (on, hot) => { halo.scale.setScalar(on ? 1 : 0.0001); light.scale.set(on ? 1 : 0.6, 1, on ? 1 : 0.6); ends.forEach((e) => e.scale.set(hot ? 1 : 0.55, 1, hot ? 1 : 0.55)); };
   set(1, 0);
   return { group: out, light, ends, set };
 }

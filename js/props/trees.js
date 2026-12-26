@@ -1,4 +1,4 @@
-/** Palmyra palm, coconut palm and mango tree: from Shorts 39 and 40. Metres. */
+/** Palmyra palm, coconut palm, mango tree and a round green tree: from Shorts 23, 39 and 40. Metres. */
 import { THREE, V3, lerp, hash } from "/core.js";
 import { pbr, worldUV } from "/kit/real.js";
 const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.8, metalness: 0, ...o });
@@ -53,9 +53,11 @@ function mats() {
     fruit: std(0x1e1816, { roughness: 0.45 }),
     coco: pbr("palm_tree_bark", { repeat: [1, 6], color: 0x8a7a68 }),
     frond: std(0x6f9a34, { side: THREE.DoubleSide, roughness: 0.6 }),
-    leaf: [0x47752a, 0x5e8c34].map((c) => std(c, { side: THREE.DoubleSide, roughness: 0.6 })),
+    mangoLeaf: [0x2f6420, 0x47832a, 0x6c9f38].map((c) => std(c, { side: THREE.DoubleSide, roughness: 0.55 })),
+    greenLeaf: [0x4a9a2c, 0x6cba38, 0x96d450].map((c) => std(c, { side: THREE.DoubleSide, roughness: 0.6 })),
     bark: pbr("bark_brown_02", { repeat: [1, 2], color: 0x9a8a7a }),
-    canopy: pbr("forest_leaves_02", { tile: 1.3, color: 0x5f8a3a }),
+    mangoIn: std(0x27501c, { roughness: 1 }),
+    greenIn: std(0x3b7d26, { roughness: 1 }),
   };
   return MAT;
 }
@@ -208,52 +210,14 @@ function coconut(parent, x, y, z, h = 9, rot = 0) {
   const g = new THREE.Group();
   g.add(mesh(PALMG.tr, M.coco));
   const top = new V3(0.012 * 121, 11, 0);
-  for (let j = 0; j < 12; j++) {
-    const f = mesh(PALMG.fr, M.frond);
+  for (let j = 0; j < 18; j++) { // a wide ring of old leaves, and young ones that stand up in the middle
+    const f = mesh(PALMG.fr, M.frond), young = j > 11, n = young ? 6 : 12;
     f.position.copy(top);
-    f.rotation.set(0, (j / 12) * Math.PI * 2 + hash(j, 3) * 0.4, (hash(j, 5) - 0.5) * 0.4, "YXZ");
+    f.rotation.set(0, ((j % 12) / n) * Math.PI * 2 + hash(j, 3) * 0.4, young ? 0.62 + hash(j, 5) * 0.35 : (hash(j, 5) - 0.5) * 0.4, "YXZ");
+    if (young) f.scale.setScalar(0.82);
     g.add(f);
   }
   g.scale.setScalar(h / 11);
-  g.position.set(x, y, z);
-  g.rotation.y = rot;
-  parent.add(g);
-  return g;
-}
-
-/** A mango tree (~8 m): short trunk, three limbs, a dense round leafy crown of lumpy blobs. */
-function mangoGeo() {
-  return cached("mango", () => {
-    const blobs = [[0, 5.0, 0, 2.2], [1.6, 4.4, 0.5, 1.7], [-1.5, 4.5, -0.4, 1.8], [0.4, 4.3, -1.6, 1.7], [-0.5, 4.2, 1.6, 1.7], [0.2, 6.2, 0.2, 1.6], [1.2, 5.7, -0.9, 1.4], [-1.1, 5.8, 0.9, 1.4]];
-    const parts = blobs.map(([x, y, z, r], b) => {
-      const s = new THREE.SphereGeometry(r, 22, 16);
-      const p = s.attributes.position;
-      for (let i = 0; i < p.count; i++) {
-        const vx = p.getX(i), vy = p.getY(i), vz = p.getZ(i);
-        const n = 1 + 0.1 * Math.sin(vx * 3.1 + b) * Math.sin(vy * 2.7 + 1.3) + 0.07 * Math.sin(vz * 4.3 + vx * 1.7 + b * 2);
-        p.setXYZ(i, x + vx * n, y + vy * n * 0.85, z + vz * n);
-      }
-      s.computeVertexNormals();
-      return s;
-    });
-    const canopy = worldUV(mergeGeos(parts));
-    const wood = [];
-    const t = new THREE.CylinderGeometry(0.24, 0.34, 3.2, 10);
-    t.translate(0, 1.6, 0);
-    wood.push(t);
-    for (const [ax, az] of [[0.8, 0.2], [-0.7, -0.3], [0.1, -0.8]]) {
-      const d = new V3(ax, 1.4, az).normalize();
-      wood.push(stalkGeo(d, 1.9, 0.2, 0.12).translate(0, 2.9, 0));
-    }
-    return { canopy, wood: mergeGeos(wood) };
-  });
-}
-function mango(parent, x, y, z, s = 1, rot = 0) {
-  const M = mats();
-  const G = mangoGeo();
-  const g = new THREE.Group();
-  g.add(mesh(G.wood, M.bark), mesh(G.canopy, M.canopy));
-  g.scale.setScalar(s);
   g.position.set(x, y, z);
   g.rotation.y = rot;
   parent.add(g);
@@ -268,66 +232,92 @@ export function coconutTree() {
   const g = new THREE.Group(), tree = coconut(g, 0, 0, 0, 7.5, 0.6), top = new V3(0.012 * 121, 11, 0);
   const fronds = tree.children.slice(1);
   const nut = std(0x7f8a36, { roughness: 0.5 }), ball = new THREE.SphereGeometry(0.2, 14, 10).scale(1, 1.2, 1);
+  const nuts = [];
   for (let i = 0; i < 8; i++) {
     const a = i * 2.4, o = mesh(ball, nut);
+    nuts.push(o);
     o.position.set(top.x + Math.cos(a) * (0.26 + 0.08 * (i % 2)), top.y - 0.28 - 0.22 * (i % 3), top.z + Math.sin(a) * (0.26 + 0.08 * (i % 2)));
     tree.add(o);
   }
-  return { group: g, tree, fronds };
+  return { group: g, tree, fronds, nuts };
 }
-/** Loose leaves all over the crown: n thin folded leaves that hang outwards. */
-function leafCover(blobGeo, n, seed) {
-  const inner = [[0, 5.0, 0, 2.2], [1.6, 4.4, 0.5, 1.7], [-1.5, 4.5, -0.4, 1.8], [0.4, 4.3, -1.6, 1.7], [-0.5, 4.2, 1.6, 1.7], [0.2, 6.2, 0.2, 1.6], [1.2, 5.7, -0.9, 1.4], [-1.1, 5.8, 0.9, 1.4]];
-  const all = blobGeo.attributes.position, out = []; // only the points that aren't inside another blob
-  for (let i = 0; i < all.count; i++) if (!inner.some(([x, y, z, r]) => ((all.getX(i) - x) ** 2 + ((all.getY(i) - y) / 0.85) ** 2 + (all.getZ(i) - z) ** 2) < (r * 0.86) ** 2)) out.push(i);
-  const p = blobGeo.attributes.position, nn = blobGeo.attributes.normal, pos = [], uv = [], idx = [], o = new V3(), d = new V3(), s = new V3();
-  for (let i = 0; i < n; i++) {
-    const v = out[Math.floor(hash(i, seed) * out.length)], k = pos.length / 3, len = 0.42 + 0.2 * hash(i, seed + 1);
-    d.fromBufferAttribute(nn, v);
-    o.fromBufferAttribute(p, v).add(new V3(hash(i, seed + 2) - 0.5, hash(i, seed + 3) - 0.5, hash(i, seed + 4) - 0.5).multiplyScalar(0.42)).addScaledVector(d, 0.02);
-    d.add(new V3((hash(i, seed + 5) - 0.5) * 1.6, -0.45 * hash(i, seed + 6), (hash(i, seed + 7) - 0.5) * 1.6)).normalize();
-    s.crossVectors(d, new V3(hash(i, seed + 8) - 0.5, 1, hash(i, seed + 9) - 0.5)).normalize().multiplyScalar(0.1);
-    const m = o.clone().addScaledVector(d, len * 0.45), tip = o.clone().addScaledVector(d, len);
-    pos.push(o.x, o.y, o.z, m.x + s.x, m.y + s.y + 0.02, m.z + s.z, m.x - s.x, m.y - s.y + 0.02, m.z - s.z, tip.x, tip.y - 0.05, tip.z);
-    uv.push(0.5, 0, 1, 0.5, 0, 0.5, 0.5, 1);
+/** One lumpy crown out of blobs [x, y, z, radius], squashed to 0.85 of their height. */
+function crownBlobs(blobs) {
+  return mergeGeos(blobs.map(([x, y, z, r], b) => {
+    const s = new THREE.SphereGeometry(r * 0.93, 16, 11), p = s.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const vx = p.getX(i), vy = p.getY(i), vz = p.getZ(i);
+      const n = 1 + 0.08 * Math.sin(vx * 3.1 + b) * Math.sin(vy * 2.7 + 1.3) + 0.05 * Math.sin(vz * 4.3 + vx * 1.7 + b * 2);
+      p.setXYZ(i, x + vx * n, y + vy * n * 0.85, z + vz * n);
+    }
+    s.computeVertexNormals();
+    return s;
+  }));
+}
+/** n folded leaves on the outside of the blobs, len long and wide wide, hanging by droop. They take the light like the crown does. */
+function leafCover(blobs, n, seed, { len, wide, droop }) {
+  const pos = [], nor = [], idx = [], c = new V3(), out = new V3(), d = new V3(), s = new V3(), area = blobs.map((b) => b[3] ** 2), sum = area.reduce((a, b) => a + b);
+  const inside = (o, me) => blobs.some(([x, y, z, r], j) => j !== me && (o.x - x) ** 2 + ((o.y - y) / 0.85) ** 2 + (o.z - z) ** 2 < (r * 0.9) ** 2);
+  for (let i = 0, made = 0; made < n && i < n * 6; i++) {
+    let j = 0, w = hash(i, seed) * sum;
+    while (w > area[j] && j < blobs.length - 1) w -= area[j++];
+    const [x, y, z, r] = blobs[j], up = 2 * hash(i, seed + 1) - 1, a = hash(i, seed + 2) * Math.PI * 2, q = Math.sqrt(1 - up * up);
+    out.set(q * Math.cos(a), up, q * Math.sin(a));
+    c.set(x + out.x * r, y + out.y * r * 0.85, z + out.z * r).addScaledVector(out, (hash(i, seed + 3) - 0.6) * 0.3);
+    if (inside(c, j)) continue;
+    made++;
+    const L = len * (0.75 + 0.5 * hash(i, seed + 4));
+    d.set(out.x + (hash(i, seed + 5) - 0.5) * 1.5, out.y * 0.5 - droop * (0.4 + hash(i, seed + 6)), out.z + (hash(i, seed + 7) - 0.5) * 1.5).normalize();
+    s.crossVectors(d, out).normalize().multiplyScalar(wide);
+    const k = pos.length / 3, m = c.clone().addScaledVector(d, L * 0.45), t = c.clone().addScaledVector(d, L);
+    pos.push(c.x, c.y, c.z, m.x + s.x, m.y + s.y, m.z + s.z, m.x - s.x, m.y - s.y, m.z - s.z, t.x, t.y - L * 0.12, t.z);
+    for (const e of [0, 0.5, -0.5, 0]) { const v = out.clone().addScaledVector(s, e / wide); v.y += 0.25; v.normalize(); nor.push(v.x, v.y, v.z); }
     idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2);
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-  g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
   g.setIndex(idx);
-  g.computeVertexNormals();
   return g;
 }
+const limb = (dir, y, len, r0, r1) => { const d = new V3(...dir).normalize(); return new THREE.CylinderGeometry(r1, r0, len, 8).translate(0, len / 2, 0).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new V3(0, 1, 0), d)).translate(0, y, 0); };
+/** Trunk and limbs, and a crown that sways about the height y0. */
+function leafyTree(blobs, wood, inner, leaves, n, y0, look) {
+  const g = new THREE.Group(), tree = new THREE.Group(), crown = new THREE.Group();
+  crown.position.y = y0;
+  const body = crownBlobs(blobs);
+  for (const [geo, m] of [[body.clone(), inner], ...leaves.map((l, i) => [leafCover(blobs, Math.round(n / leaves.length), 60 + i * 20, look), l])]) crown.add(mesh(geo.translate(0, -y0, 0), m));
+  tree.add(mesh(mergeGeos(wood), mats().bark), crown);
+  g.add(tree);
+  return { group: g, tree, crown, body };
+}
+const MANGO = [[0, 5.0, 0, 2.2], [1.6, 4.4, 0.5, 1.7], [-1.5, 4.5, -0.4, 1.8], [0.4, 4.3, -1.6, 1.7], [-0.5, 4.2, 1.6, 1.7], [0.2, 6.2, 0.2, 1.6], [1.2, 5.7, -0.9, 1.4], [-1.1, 5.8, 0.9, 1.4]];
 export function mangoTree() {
-  const M = mats(), G = mangoGeo(), g = new THREE.Group(), tree = new THREE.Group(), crown = new THREE.Group();
-  crown.position.y = 2.9;
-  const c = mesh(G.canopy, M.canopy);
-  c.position.y = -2.9;
-  crown.add(c);
-  [...M.leaf, ...M.leaf].forEach((m, i) => { const l = mesh(leafCover(G.canopy, 900, 60 + i * 20), m); l.position.y = -2.9; crown.add(l); });
-  // Mangoes on long stalks under the leaves.
-  const ripe = [std(0xf0a52a, { roughness: 0.45 }), std(0xb9b83a, { roughness: 0.45 })];
-  const fruit = new THREE.SphereGeometry(0.13, 14, 10).scale(0.85, 1.25, 0.75), stalk = new THREE.CylinderGeometry(0.012, 0.012, 0.5, 5);
-  const ray = new THREE.Raycaster(), down = new V3(0, 1, 0);
-  c.geometry.computeBoundingSphere();
-  const probe = new THREE.Mesh(G.canopy, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
-  const fruits = [];
-  for (let i = 0; i < 40 && fruits.length < 18; i++) {
-    const a = i * 2.39996, r = 1.0 + 1.9 * hash(i, 41);
-    ray.set(new V3(Math.cos(a) * r, 0, Math.sin(a) * r), down);
+  const M = mats();
+  const wood = [new THREE.CylinderGeometry(0.24, 0.36, 3.2, 12).translate(0, 1.6, 0), limb([0.8, 1.4, 0.2], 2.6, 2.1, 0.19, 0.11), limb([-0.7, 1.4, -0.3], 2.7, 2.1, 0.18, 0.1), limb([0.1, 1.4, -0.8], 2.8, 2.0, 0.17, 0.1)];
+  const t = leafyTree(MANGO, wood, M.mangoIn, M.mangoLeaf, 5400, 2.9, { len: 0.62, wide: 0.085, droop: 0.9 });
+  // Mangoes on long stalks, all round under the leaves.
+  const ripe = [std(0xf5a623, { roughness: 0.45 }), std(0xe8742c, { roughness: 0.45 }), std(0xb9c23a, { roughness: 0.45 })];
+  const fruit = new THREE.SphereGeometry(0.17, 14, 10).scale(0.85, 1.25, 0.75), stalk = new THREE.CylinderGeometry(0.014, 0.014, 0.5, 5);
+  const ray = new THREE.Raycaster(), probe = new THREE.Mesh(t.body, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })), fruits = [];
+  for (let i = 0; i < 60 && fruits.length < 26; i++) {
+    const a = i * 2.39996, r = 1.1 + 2.1 * hash(i, 41);
+    ray.set(new V3(Math.cos(a) * r, 0, Math.sin(a) * r), new V3(0, 1, 0));
     const hit = ray.intersectObject(probe)[0];
     if (!hit) continue;
-    const f = new THREE.Group();
-    f.position.copy(hit.point).add(new V3(0, 0.08 - 2.9, 0));
-    const s = mesh(stalk, M.bark), m = mesh(fruit, ripe[i % 3 ? 0 : 1]);
+    const f = new THREE.Group(), s = mesh(stalk, M.bark), m = mesh(fruit, ripe[i % 3]);
+    f.position.copy(hit.point).y += -0.12 - 2.9;
     s.position.y = -0.25;
-    m.position.y = -0.62;
+    m.position.y = -0.66;
     f.add(s, m);
-    crown.add(f);
+    t.crown.add(f);
     fruits.push(f);
   }
-  tree.add(mesh(G.wood, M.bark), crown);
-  g.add(tree);
-  return { group: g, tree, crown, fruits };
+  return { ...t, fruits };
+}
+const ROUND = [[0, 5.3, 0, 1.9], [1.25, 4.7, 0.5, 1.45], [-1.2, 4.6, -0.3, 1.5], [0.3, 4.6, -1.3, 1.4], [-0.3, 4.5, 1.3, 1.45], [0.15, 6.6, 0.1, 1.35], [0.8, 6.0, -0.6, 1.15], [-0.75, 6.1, 0.6, 1.2]];
+export function greenTree() {
+  const M = mats();
+  const wood = [new THREE.CylinderGeometry(0.2, 0.32, 3.6, 12).translate(0, 1.8, 0), limb([0.9, 1.3, 0.3], 2.5, 1.9, 0.14, 0.08), limb([-0.9, 1.3, -0.1], 2.8, 1.7, 0.13, 0.08)];
+  return leafyTree(ROUND, wood, M.greenIn, M.greenLeaf, 5400, 3.2, { len: 0.36, wide: 0.13, droop: 0.25 });
 }

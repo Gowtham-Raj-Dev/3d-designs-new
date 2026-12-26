@@ -1,4 +1,4 @@
-/** The terracotta ring well of Keezhadi, its ring, and a coconut palm: from Short 37. */
+/** The terracotta ring well of Keezhadi, and its ring: from Short 37. */
 import { THREE, V3, hash } from "/core.js";
 import { pbr } from "/kit/real.js";
 import { std, mesh, group, lat, FRONT, BACK, capGeo, Batch, cylUV, org, rockGeo } from "./b-kit.js";
@@ -17,10 +17,6 @@ const mats = () => (MAT ??= {
   wood: pbr("bark_brown_02", { tile: 0.5, color: 0xc49a74 }),
   rope: std(0xc9a978, { roughness: 1 }),
   pot: pbr("clay_plaster", { tile: 0.25, color: 0xb8643c }),
-  trunk: pbr("bark_brown_02", { tile: 1.4, color: 0xc8b49c }),
-  frond: std(0x4d8a35, { roughness: 0.7, side: THREE.DoubleSide }),
-  rib: std(0xa8a850, { roughness: 0.8 }),
-  nut: std(0x7da03c, { roughness: 0.5 }),
 });
 const RI = 0.335, RO = 0.385, RM = 0.36, RH = 0.44, SP = 0.05, CH = 0.007, NR = 5;
 const PROFILE = [[RM, 0], [RO - CH, 0], [RO, CH], [RO, RH - CH], [RO - CH, RH], [RM, RH], [RM, RH + SP], [RI + CH, RH + SP], [RI, RH + SP - CH], [RI, SP], [RM, SP], [RM, 0]];
@@ -80,33 +76,4 @@ export function ringWell() {
 export function clayRings() {
   const g = group(), rings = [0, 1, 2].map((j) => ring(g, j * RH, j));
   return { group: g, rings, RH };
-}
-
-/** A coconut palm with nuts. */
-export function coconutPalm() {
-  const M = mats(), g = group(), tr = new THREE.CylinderGeometry(0.16, 0.24, 8, 14, 40), p = tr.attributes.position, bend = (y) => 0.02 * y * y, b = new Batch();
-  for (let i = 0; i < p.count; i++) { const y = p.getY(i) + 4, f = 1 + 0.05 * Math.abs(Math.sin(y * 7.9)) + 0.5 * Math.exp(-y * 2.2); p.setXYZ(i, p.getX(i) * f + bend(y), y, p.getZ(i) * f); }
-  tr.computeVertexNormals();
-  b.geo(M.trunk, cylUV(tr, 0.3), { keepUV: true });
-  b.into(g);
-  const crown = group(g, bend(8), 7.95, 0), leaves = [];
-  for (let j = 0; j < 17; j++) {
-    const q = group(crown), up = j / 17, L = 3.6 - up * 0.7, rise = 0.5 + up * 1.25, fall = 2.7 - up * 1.0, N = 26, pos = [], rb = [];
-    const at = (u) => new V3(u * L * (1 - 0.12 * u), rise * u * 1.5 - fall * u * u, 0);
-    for (let i = 1; i < N; i++) { // split leaflets hang from the rib
-      const u = i / N, c = at(u), d = at(u + 0.02).sub(c).normalize(), w = 0.85 * Math.sin(Math.PI * Math.min(0.97, u * 0.82 + 0.16)) ** 0.8;
-      for (const s of [-1, 1]) pos.push(...c.clone().addScaledVector(d, -0.055).toArray(), ...c.clone().addScaledVector(d, 0.06).toArray(), c.x + d.x * 0.3 * w, c.y + d.y * 0.3 * w - 0.42 * w, s * w * 0.8);
-    }
-    for (let i = 0; i <= 8; i++) rb.push(at(i / 8));
-    const f = new THREE.BufferGeometry();
-    f.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-    f.computeVertexNormals();
-    mesh(f, M.frond, q);
-    mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rb), 10, 0.022, 5), M.rib, q);
-    q.rotation.y = j * 2.399;
-    leaves.push(q);
-  }
-  const nuts = [];
-  for (let i = 0; i < 7; i++) { const a = i * 0.9, n = group(g, bend(8) + Math.cos(a) * 0.3, 7.72 - (i % 2) * 0.2, Math.sin(a) * 0.3); mesh(new THREE.SphereGeometry(0.16, 14, 10).scale(1, 1.2, 1), M.nut, n); nuts.push(n); }
-  return { group: g, crown, leaves, nuts };
 }

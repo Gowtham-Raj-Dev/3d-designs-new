@@ -1,13 +1,12 @@
 /**
  * Animated people for the site: the CC0 figures of Quaternius' "Ultimate Animated Character Pack", recoloured as in
- * the videos. Files: assets/people/<Name>.glb. Every pose is set straight from the clip at one moment (no mixer), so
+ * the videos. Files: public/assets/people/<Name>.glb. Every pose is set straight from the clip at one moment (no mixer), so
  * the viewer and the GLB maker can jump to any time.
  */
-import { THREE } from "/core.js";
+import { THREE, asset } from "/core.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { clone } from "three/addons/utils/SkeletonUtils.js";
 
-const BASE = new URL("../../assets/people/", import.meta.url).href;
 const FILES = new Map();
 
 /** Warm Indian skin tones. */
@@ -15,7 +14,7 @@ export const SKIN = { light: 0xd6a27a, wheat: 0xb98058, brown: 0x8d5a3a, dark: 0
 
 function load(name) {
   if (!FILES.has(name)) {
-    const p = new GLTFLoader().loadAsync(`${BASE}${name}.glb`);
+    const p = new GLTFLoader().loadAsync(asset(`people/${name}.glb`));
     p.catch(() => FILES.delete(name));
     FILES.set(name, p);
   }

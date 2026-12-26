@@ -64,7 +64,8 @@ function smallWheel() {
   for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4, e = a + Math.PI / 8; b.geo(M.wheel, new THREE.BoxGeometry(0.5, 0.1, 0.09).rotateZ(a).translate(Math.cos(a) * 0.38, Math.sin(a) * 0.38, 0)); b.cyl(M.wheel, 0.09, 0.085, 0.12, Math.cos(a) * 0.4, Math.sin(a) * 0.4, 0, { seg: 8, r: X90 }); b.geo(M.dark, new THREE.BoxGeometry(0.5, 0.035, 0.06).rotateZ(e).translate(Math.cos(e) * 0.38, Math.sin(e) * 0.38, 0)); }
   return b;
 }
-function horse(parent) {
+/** carved = the big one on its own: more shape, harness and hair. */
+function horse(parent, carved = false) {
   const M = mats(), b = new Batch(), m = M.horse, V = (x, y, r) => [x, y, r];
   // Body and neck as one smooth tube, thicker at chest and rump.
   const spine = [V(-0.46, 0.8, 0.13), V(-0.4, 0.83, 0.2), V(-0.2, 0.82, 0.215), V(0, 0.79, 0.205), V(0.22, 0.83, 0.225), V(0.36, 0.95, 0.19), V(0.46, 1.13, 0.13), V(0.53, 1.3, 0.1), V(0.6, 1.39, 0.095)];
@@ -74,13 +75,38 @@ function horse(parent) {
   b.geo(m, t).ball(m, 0.135, -0.45, 0.8, 0, { seg: 10 });
   b.geo(m, new THREE.SphereGeometry(1, 12, 9).scale(0.13, 0.1, 0.085), { p: [0.66, 1.4, 0], r: [0, 0, -0.5] }).geo(m, new THREE.CapsuleGeometry(0.055, 0.16, 4, 10), { p: [0.78, 1.31, 0], r: [0, 0, 1.05] });
   for (const s of [-1, 1]) b.geo(m, new THREE.ConeGeometry(0.03, 0.12, 6), { p: [0.59, 1.52, s * 0.045] });
-  for (let i = 0; i < 7; i++) b.box(M.dark, 0.09, 0.12, 0.05, 0.56 - i * 0.045, 1.46 - i * 0.075, 0, { r: [0, 0, 0.6] });
+  if (carved) carve(b, M);
+  else for (let i = 0; i < 7; i++) b.box(M.dark, 0.09, 0.12, 0.05, 0.56 - i * 0.045, 1.46 - i * 0.075, 0, { r: [0, 0, 0.6] });
   b.geo(M.dark, new THREE.ConeGeometry(0.06, 0.55, 8), { p: [-0.62, 0.66, 0], r: [0, 0, Math.PI - 0.35] });
   b.geo(M.gold, new THREE.TorusGeometry(0.18, 0.018, 5, 18), { p: [0.4, 1.02, 0], r: [0, Math.PI / 2, 0.75] });
-  b.box(M.dark, 0.34, 0.03, 0.4, -0.05, 1.0, 0, { bevel: 0.012 });
+  if (!carved) b.box(M.dark, 0.34, 0.03, 0.4, -0.05, 1.0, 0, { bevel: 0.012 });
   const g = b.into(group(parent)), legs = [];
   for (const [x, s, up] of [[0.27, 1, 1], [0.27, -1, 0], [-0.36, 1, 0], [-0.36, -1, 0]]) { const l = group(g, x, 0.78, s * 0.11), q = new Batch(); q.rod(m, [0, 0, 0], [0.02, -0.38, 0], 0.085, 0.05, 9).rod(m, [0.02, -0.38, 0], [up ? -0.02 : 0, -0.72, 0], 0.048, 0.036, 8).cyl(M.dark, 0.055, 0.042, 0.08, 0, -0.74, 0, { seg: 9 }); q.into(l); legs.push(l); }
   return { g, legs };
+}
+/** Eyes, bridle, mane, saddle cloth, bead strings and muscles for the big stone horse. */
+function carve(b, M) {
+  const PI = Math.PI, m = M.horse, d = M.dark, gold = M.gold;
+  for (const s of [-1, 1]) {
+    // Shoulder, thigh and cheek.
+    b.geo(m, new THREE.SphereGeometry(1, 14, 10).scale(0.15, 0.2, 0.09), { p: [0.27, 0.82, s * 0.13], r: [0, 0, -0.25] }).geo(m, new THREE.SphereGeometry(1, 14, 10).scale(0.16, 0.2, 0.1), { p: [-0.37, 0.82, s * 0.12], r: [0, 0, 0.2] }).geo(m, new THREE.SphereGeometry(1, 12, 9).scale(0.075, 0.07, 0.03), { p: [0.64, 1.36, s * 0.07] });
+    // Eye with its lid, and the nostril.
+    b.ball(d, 0.021, 0.7, 1.425, s * 0.072, { seg: 10 }).geo(m, new THREE.TorusGeometry(0.024, 0.008, 6, 16), { p: [0.7, 1.427, s * 0.074], r: [0, s * 0.25, 0] }).ball(d, 0.013, 0.865, 1.28, s * 0.036, { seg: 8 });
+    // Reins and saddle strap end.
+    b.rod(gold, [0.76, 1.31, s * 0.06], [0.42, 1.17, s * 0.13], 0.009, 0.009, 6).rod(gold, [0.42, 1.17, s * 0.13], [0.1, 1.03, s * 0.12], 0.009, 0.009, 6);
+    // Saddle cloth down each side, with a border and tassels.
+    b.geo(M.trim, new THREE.BoxGeometry(0.4, 0.26, 0.02), { p: [-0.05, 0.88, s * 0.212], r: [s * -0.22, 0, 0] }).geo(gold, new THREE.BoxGeometry(0.42, 0.028, 0.026), { p: [-0.05, 0.755, s * 0.238], r: [s * -0.22, 0, 0] });
+    for (let i = 0; i < 7; i++) b.geo(gold, new THREE.ConeGeometry(0.018, 0.06, 7), { p: [-0.23 + i * 0.06, 0.715, s * 0.242] });
+    for (let i = 0; i < 3; i++) b.geo(gold, new THREE.CylinderGeometry(0.036, 0.036, 0.014, 18), { p: [-0.18 + i * 0.13, 0.885, s * 0.222], r: [PI / 2 - s * 0.22, 0, 0] });
+  }
+  // Bridle: round the nose and over the forehead.
+  b.geo(gold, new THREE.TorusGeometry(0.066, 0.011, 6, 20), { p: [0.78, 1.31, 0], r: [0, PI / 2, -0.52, "ZYX"] }).geo(gold, new THREE.TorusGeometry(0.098, 0.011, 6, 22), { p: [0.655, 1.405, 0], r: [0, PI / 2, -0.3, "ZYX"] });
+  // Mane: locks that fall to both sides of the crest; a tuft between the ears.
+  for (let i = 0; i < 12; i++) for (const s of [-1, 1]) { const x = 0.57 - i * 0.027, y = 1.5 - i * 0.047; b.geo(d, new THREE.ConeGeometry(0.036, 0.19, 7), { p: [x - 0.05, y - 0.06, s * 0.055], r: [s * -2.75, 0, 0.45] }); }
+  b.geo(d, new THREE.ConeGeometry(0.03, 0.14, 7), { p: [0.68, 1.5, 0], r: [0, 0, -2.2] });
+  // Saddle, and three strings of beads on the chest.
+  b.box(M.trim, 0.42, 0.035, 0.36, -0.05, 1.015, 0, { bevel: 0.015 }).box(d, 0.26, 0.06, 0.2, -0.05, 1.05, 0, { bevel: 0.028 });
+  for (const [k, n] of [[0, 22], [1, 24]]) for (let i = 0; i < n; i++) { const a = (i / n) * PI * 2, c = Math.cos(a), z = Math.sin(a); b.ball(gold, 0.017, 0.33 + k * 0.05 + c * 0.17, 0.98 + k * 0.05 - c * 0.13, z * (0.205 - k * 0.012), { seg: 7 }); }
 }
 /** The temple as the sun god's chariot: 24 wheels and 7 horses, at a small scale. */
 export function konarkTemple() {
@@ -113,10 +139,12 @@ export function konarkTemple() {
   for (let i = 0; i < 7; i++) { const h = group(g, PX + 5.1 + (i % 2) * 1.0, 0.12, (i - 3) * 1.2); h.scale.setScalar(1.75); horses.push({ h, legs: horse(h).legs }); }
   return { group: g, wheels, horses };
 }
-/** One of the temple's stone horses, on a base. */
+/** One of the temple's stone horses, on a carved base. */
 export function stoneHorse() {
-  const g = group();
-  new Batch().box(mats().wall, 1.7, 0.16, 0.7, 0.05, 0.08, 0, { bevel: 0.04 }).into(g);
-  const h = group(g, 0, 0.155, 0), o = horse(h);
+  const g = group(), M = mats(), b = new Batch();
+  b.box(M.wall, 1.8, 0.08, 0.8, 0.05, 0.04, 0, { bevel: 0.02 }).box(M.stone, 1.66, 0.12, 0.66, 0.05, 0.14, 0, { bevel: 0.01 }).box(M.wall, 1.8, 0.06, 0.8, 0.05, 0.23, 0, { bevel: 0.02 });
+  for (const s of [-1, 1]) for (let i = 0; i < 9; i++) b.geo(M.trim, new THREE.CylinderGeometry(0.045, 0.045, 0.03, 16), { p: [-0.67 + i * 0.18, 0.14, s * 0.335], r: [Math.PI / 2, 0, 0] });
+  b.into(g);
+  const h = group(g, 0, 0.255, 0), o = horse(h, true);
   return { group: g, horse: h, legs: o.legs };
 }

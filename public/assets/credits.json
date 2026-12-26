@@ -120,25 +120,6 @@
   "license": "CC0",
   "url": "https://polyhaven.com/a/brown_mud_dry"
  },
- "forest_leaves_02": {
-  "type": "texture",
-  "name": "Forest Leaves 02",
-  "authors": [
-   "Rob Tuytel"
-  ],
-  "license": "CC0",
-  "url": "https://polyhaven.com/a/forest_leaves_02"
- },
- "palm_tree_bark": {
-  "type": "texture",
-  "name": "Palm Tree Bark",
-  "authors": [
-   "Dimitrios Savva",
-   "Rico Cilliers"
-  ],
-  "license": "CC0",
-  "url": "https://polyhaven.com/a/palm_tree_bark"
- },
  "kloofendal_48d_partly_cloudy_puresky": {
   "type": "hdri",
   "name": "Kloofendal 48d Partly Cloudy (Pure Sky)",
@@ -176,5 +157,15 @@
   ],
   "license": "CC0",
   "url": "https://quaternius.com"
+ },
+ "palm_tree_bark": {
+  "type": "texture",
+  "name": "Palm Tree Bark",
+  "authors": [
+   "Dimitrios Savva",
+   "Rico Cilliers"
+  ],
+  "license": "CC0",
+  "url": "https://polyhaven.com/a/palm_tree_bark"
  }
 }

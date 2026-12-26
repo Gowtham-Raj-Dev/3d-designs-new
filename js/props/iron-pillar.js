@@ -5,7 +5,7 @@ import { std, mesh, group, lat, Batch, coals, cylUV } from "./b-kit.js";
 
 let MAT = null;
 const mats = () => (MAT ??= {
-  iron: pbr("rust_coarse_01", { tile: 1.1, color: 0x77747a, metalness: 0.55, roughness: 0.8, normalScale: 0.4 }),
+  iron: pbr("rust_coarse_01", { tile: 1.1, color: 0xffffff, metalness: 0.15, roughness: 0.75, normalScale: 0.5 }),
   stone: pbr("rock_01", { tile: 1.6, color: 0xf0d4ac }),
   rail: std(0x30353d, { roughness: 0.4, metalness: 0.5 }),
   film: new THREE.MeshStandardMaterial({ color: 0x2aa79a, roughness: 0.25, transparent: true, opacity: 0.62, depthWrite: false }),

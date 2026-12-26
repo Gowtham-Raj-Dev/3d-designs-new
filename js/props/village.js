@@ -244,21 +244,6 @@ export function villageHouse() {
   return { group: g, door, roof };
 }
 
-export function clayPot() {
-  const g = new THREE.Group(), p = potMesh(g, CLEAR);
-  // It rocks on its round belly: the pivot is at the middle of the belly.
-  const pot = new THREE.Group();
-  pot.position.y = 0.16;
-  p.group.position.y = -0.16;
-  pot.add(p.group);
-  // A twisted straw ring keeps it upright.
-  const ring = mesh(new THREE.TorusGeometry(0.125, 0.035, 10, 32).rotateX(Math.PI / 2), mats().straw);
-  ring.position.y = 0.034;
-  g.add(pot, ring);
-  pot.position.y += 0.02;
-  return { group: g, pot };
-}
-
 /** The lever pole over a small stone-ringed well. pose(a): pole angle, negative = pot in the water. */
 export function leverWell() {
   const M = mats(), g = new THREE.Group(), X = -1.25, L = 0.78;
@@ -290,8 +275,42 @@ export function leverWell() {
 }
 
 export function washingStone() {
-  const g = new THREE.Group();
-  const clothes = washStone(g, 0, 0, 0).children.slice(2);
+  const g = new THREE.Group(), M = mats(), std2 = (c, o) => std(c, { roughness: 0.6, ...o }), add = (geo, m, x, y, z, to = g) => { const o = mesh(geo, m); o.position.set(x, y, z); to.add(o); return o; };
+  // The bank with a stone step, and the water in front.
+  const suds = std2(0xffffff, { roughness: 0.35 }), H = 0.14;
+  rbox(2.3, H, 1.15, M.earth, 0, H / 2, -0.25, g, { bevel: 0.03 });
+  rbox(2.3, 0.03, 1.15, std2(0x7fae4c, { roughness: 1 }), 0, H + 0.005, -0.25, g, { bevel: 0.012 });
+  rbox(2.3, 0.09, 0.28, M.step, 0, 0.045, 0.45, g, { bevel: 0.02 });
+  add(new THREE.BoxGeometry(2.3, 0.05, 0.42), std2(0x3f9fc4, { roughness: 0.08 }), 0, 0.025, 0.8);
+  for (let i = 0; i < 12; i++) add(new THREE.SphereGeometry(0.022 + 0.022 * hash(i, 3), 10, 7).scale(1, 0.45, 1), suds, -0.45 + hash(i, 1) * 0.8, 0.052, 0.66 + hash(i, 2) * 0.24);
+  const st = washStone(g, 0, -0.12, 0);
+  st.position.y = H;
+  const clothes = st.children.slice(2);
+  // A wet cloth hangs over the low edge of the slab.
+  const pts = [];
+  for (let i = 0; i <= 14; i++) { const u = i / 14; pts.push(u < 0.55 ? [0.02 + u * 0.62, 0.448 - u * 0.62 * 0.29] : [0.361 + Math.sin(Math.min(1, (u - 0.55) / 0.12) * Math.PI / 2) * 0.03, 0.349 - (u - 0.55) * 0.55]); }
+  const wet = new THREE.PlaneGeometry(0.3, 1, 18, 14), p = wet.attributes.position;
+  for (let i = 0; i < p.count; i++) { const [z, y] = pts[Math.floor(i / 19)], f = Math.sin(p.getX(i) * 62) * 0.009; p.setXYZ(i, p.getX(i) + 0.37, y + 0.012 + Math.abs(f), z + f); }
+  wet.computeVertexNormals();
+  st.add(mesh(worldUV(wet), pbr("hessian_230", { tile: 0.25, color: 0xf0f0e8, side: THREE.DoubleSide })));
+  const soap = rbox(0.11, 0.045, 0.07, std2(0xf28ab2, { roughness: 0.35 }), -0.4, 0.42, 0.16, st, { bevel: 0.015 });
+  soap.rotation.set(0.28, 0.3, 0);
+  for (let i = 0; i < 9; i++) add(new THREE.SphereGeometry(0.012 + 0.014 * hash(i, 5), 9, 7), suds, -0.36 + hash(i, 6) * 0.14, 0.405, 0.18 + hash(i, 7) * 0.09, st);
+  // A steel bucket of soapy water and the wooden beater.
+  const steel = metal(0xb9c2ca, { roughness: 0.3 }), bk = new THREE.Group();
+  bk.position.set(0.85, H + 0.02, 0.02);
+  g.add(bk);
+  add(new THREE.LatheGeometry([[0, 0], [0.12, 0], [0.125, 0.01], [0.165, 0.27], [0.175, 0.275], [0.172, 0.285], [0.155, 0.275], [0.115, 0.02], [0, 0.02]].map(([r, y]) => new THREE.Vector2(r, y)), 32), steel, 0, 0, 0, bk);
+  add(new THREE.CylinderGeometry(0.148, 0.148, 0.01, 28), std2(0x9fd4ea, { roughness: 0.1 }), 0, 0.225, 0, bk);
+  for (let i = 0; i < 16; i++) { const a = i * 2.4, r = 0.125 * Math.sqrt(hash(i, 8)); add(new THREE.SphereGeometry(0.02 + 0.025 * hash(i, 9), 10, 8), suds, Math.cos(a) * r, 0.235, Math.sin(a) * r, bk); }
+  const bail = add(new THREE.TorusGeometry(0.17, 0.006, 6, 24, Math.PI), steel, 0, 0.27, 0, bk);
+  bail.rotation.x = 1.25;
+  const bat = new THREE.Group();
+  bat.position.set(-0.82, H + 0.045, 0.02);
+  bat.rotation.y = 0.5;
+  g.add(bat);
+  rbox(0.11, 0.04, 0.34, M.yoke, 0, 0, 0, bat, { bevel: 0.015 });
+  add(new THREE.CylinderGeometry(0.018, 0.022, 0.2, 10).rotateX(Math.PI / 2), M.yoke, 0, 0, 0.26, bat);
   return { group: g, clothes };
 }
 export function bathingThings() {

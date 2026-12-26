@@ -62,7 +62,7 @@ export const MODELS_B = [
   prop("iron-pillar", "history", 28, "Delhi Iron Pillar", "About 7 metres tall and 6 tonnes, made some 1,600 years ago, and still not rusted away.", "iron-pillar", "ironPillar", {
     shield: act("Show the shield", 5, (m, P, p) => { const u = win(p, 0.08, 0.92, 0.35, 0.18); m.film.scale.set(u > 0.01 ? 1 : TINY, max(TINY, u), u > 0.01 ? 1 : TINY); }),
     fence: act("Put up the fence", 4, (m, P, p) => { m.fence.scale.y = max(TINY, 1 - win(p, 0.05, 0.8, 0.2, 0.3)); }),
-  }, [0.35, 0.08], ["shield", 0], { light: 2.6 }),
+  }, [0.35, 0.08], ["shield", 0], { light: 1.7 }),
   prop("qutb-minar", "buildings", 28, "Qutb Minar", "The tall red tower in Delhi that stands next to the iron pillar.", "iron-pillar", "qutbMinar", {
     build: act("Stack the floors", 6, (m, P, p) => m.storeys.forEach((s, i) => { const u = out(p, 0.03 + (4 - i) * 0.05, 0.42 + i * 0.1, 0.1); s.position.y += u * (0.6 + i * 0.5); s.scale.setScalar(max(TINY, 1 - u)); })),
     apart: act("Pull apart", 4, (m, P, p) => { const u = win(p, 0.08, 0.92, 0.25, 0.25); m.storeys.forEach((s, i) => { s.position.y += u * i * 0.38; }); }),
@@ -183,7 +183,7 @@ export const MODELS_B = [
   prop("chand-baori", "buildings", 34, "Chand Baori Stepwell", "13 levels and 3,500 steps lead down to the water, so people can always walk to it.", "stepwell", "stepwell", {
     water: act("Fill and empty", 7, (m, P) => m.level(0.75 + ((1 - cos(P)) / 2) * 5.6)),
     apart: act("Pull the levels apart", 5, (m, P, p) => { const u = win(p, 0.08, 0.92, 0.28, 0.28); m.layers.forEach((l, i) => { l.position.y = u * (12 - i) * 0.45; }); }),
-  }, [0.22, 0.85], ["water", 0], { light: 1.3 }),
+  }, [2.75, 0.72], ["water", 0], { light: 1.05 }),
   prop("deep-well", "home", 34, "Deep Well with a Bucket", "In summer the water sinks far down, and pulling it up with a rope is hard work.", "stepwell", "deepWell", {
     draw: act("Draw water", 6, (m, P) => { const u = (1 - cos(P)) / 2; m.hang(lerp(5.75, 0.85, u)); m.wheel.rotation.z = u * 4.9 / 0.17; }),
     dry: act("Rain and summer", 6, (m, P) => { m.water.scale.y = 0.9 + ((1 - cos(P)) / 2) * 2.3; m.hang(5.75); }),
@@ -247,17 +247,6 @@ export const MODELS_B = [
     lock: act("Lock together", 5, (m, P, p) => { const u = win(p, 0.08, 0.92, 0.25, 0.3); m.rings.forEach((r, i) => { r.position.y += u * i * 0.24; r.rotation.y = u * i * 0.5; }); }),
     turn: act("Turn", 6, (m, P) => { m.rings.forEach((r, i) => { r.rotation.y = i % 2 ? P : -P; }); }),
   }, [0.4, 0.3], ["lock", 0.5], { light: 1.3 }),
-  prop("coconut-palm", "nature", 37, "Coconut Palm", "Tall palms like this grow by the Vaigai river near Keezhadi.", "ring-well", "coconutPalm", {
-    sway: act("Sway", 4, (m, P) => { m.crown.rotation.z = sin(P) * 0.035; m.leaves.forEach((l, i) => { l.rotation.z = sin(P + i * 0.8) * 0.05; }); }),
-    drop: act("Drop a coconut", 4, (m, P, p) => {
-      m.leaves.forEach((l, i) => { l.rotation.z = sin(P + i * 0.8) * 0.04; });
-      const n = m.nuts[0], y0 = n.position.y, t = clamp01((p - 0.12) / 0.2), b = clamp01((p - 0.32) / 0.16);
-      n.position.y = lerp(y0, 0.19, t * t) + (b > 0 && b < 1 ? sin(b * PI) * 0.7 : 0);
-      n.position.x += clamp01((p - 0.32) / 0.4) * 0.8;
-      n.rotation.z = -clamp01((p - 0.32) / 0.4) * 4;
-      if (p > 0.8) { const g = k(p, 0.8, 0.85); n.scale.setScalar(max(TINY, 1 - g)); if (p > 0.86) { n.position.y = y0; n.position.x -= 0.8; n.rotation.z = 0; n.scale.setScalar(max(TINY, k(p, 0.88, 0.97))); } }
-    }),
-  }, [0.2, 0.02], ["sway", 0], { light: 1.4 }),
 ];
 
 function drain(m, p) {

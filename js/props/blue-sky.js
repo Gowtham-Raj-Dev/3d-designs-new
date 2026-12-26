@@ -180,39 +180,28 @@ export function airMolecules() {
   return { group: out, molecules };
 }
 
-function treeGeo() {
-  return cached("tree", () => {
-    const blobs = [[0, 5.0, 0, 2.2], [1.6, 4.4, 0.5, 1.7], [-1.5, 4.5, -0.4, 1.8], [0.4, 4.3, -1.6, 1.7], [-0.5, 4.2, 1.6, 1.7], [0.2, 6.2, 0.2, 1.6], [1.2, 5.7, -0.9, 1.4], [-1.1, 5.8, 0.9, 1.4]];
-    const parts = blobs.map(([x, y, z, r], b) => {
-      const s = new THREE.SphereGeometry(r, 22, 14);
-      const p = s.attributes.position;
-      for (let i = 0; i < p.count; i++) {
-        const vx = p.getX(i), vy = p.getY(i), vz = p.getZ(i);
-        const n = 1 + 0.1 * Math.sin(vx * 3.1 + b) * Math.sin(vy * 2.7 + 1.3) + 0.07 * Math.sin(vz * 4.3 + vx * 1.7 + b * 2);
-        p.setXYZ(i, x + vx * n, y + vy * n * 0.85, z + vz * n);
-      }
-      s.computeVertexNormals();
-      return s;
-    });
-    const trunk = new THREE.CylinderGeometry(0.24, 0.36, 3.6, 10);
-    trunk.translate(0, 1.8, 0);
-    return { canopy: worldUV(mergeGeos(parts)), trunk };
-  });
-}
-export function greenTree() {
-  const out = group(), G = treeGeo();
-  const crown = group(out, mesh(G.canopy, pbr("forest_leaves_02", { tile: 1.3, color: 0xa6d470 })));
-  // Sways about the top of the trunk.
-  G.canopy.translate(0, -3.2, 0);
-  crown.position.y = 3.2;
-  out.add(mesh(G.trunk, pbr("bark_brown_02", { repeat: [1, 2], color: 0xa89484 })));
-  return { group: out, crown };
-}
-
 /** The small house, with the door and windows it only hints at in the Short. */
 export function smallHouse() {
   const out = group(), g = group(out), wall = std(0xfff3e0, { roughness: 0.8 }), red = std(0xe2456a, { roughness: 0.6 }), wood = std(0x8a5a32, { roughness: 0.8 }), white = std(0xffffff, { roughness: 0.5 }), glass = std(0x7cc4f2, { roughness: 0.15 });
-  box(0.9, 0.7, 0.8, wall, 0, 0.35, 0, g);
+  // Four walls round a room, with a real doorway.
+  for (const s of [-1, 1]) { box(0.04, 0.7, 0.8, wall, s * 0.43, 0.35, 0, g); box(0.34, 0.7, 0.04, wall, s * 0.26, 0.35, 0.38, g); }
+  box(0.82, 0.7, 0.04, wall, 0, 0.35, -0.38, g);
+  box(0.18, 0.25, 0.04, wall, 0, 0.575, 0.38, g);
+  // Inside: wooden floor, bed, table and chair, a rug and a picture.
+  const cloth = std(0x3b82d6, { roughness: 0.9 }), sun = std(0xffc531, { roughness: 0.8 });
+  box(0.82, 0.02, 0.72, std(0xc98f56, { roughness: 0.7 }), 0, 0.055, 0, g);
+  box(0.24, 0.07, 0.46, wood, 0.27, 0.1, -0.11, g);
+  box(0.22, 0.05, 0.44, white, 0.27, 0.155, -0.11, g);
+  box(0.23, 0.03, 0.28, cloth, 0.27, 0.175, -0.02, g);
+  box(0.16, 0.04, 0.09, sun, 0.27, 0.195, -0.27, g);
+  box(0.24, 0.015, 0.18, wood, -0.24, 0.22, -0.23, g);
+  for (const x of [-0.34, -0.14]) for (const z of [-0.3, -0.16]) box(0.018, 0.15, 0.018, wood, x, 0.14, z, g);
+  box(0.1, 0.012, 0.1, sun, -0.24, 0.14, -0.06, g);
+  box(0.1, 0.12, 0.012, sun, -0.24, 0.2, -0.015, g);
+  for (const x of [-0.28, -0.2]) for (const z of [-0.1, -0.02]) box(0.012, 0.075, 0.012, wood, x, 0.1, z, g);
+  box(0.24, 0.006, 0.2, red, 0, 0.068, 0.12, g);
+  box(0.2, 0.15, 0.012, sun, 0, 0.46, -0.355, g);
+  box(0.16, 0.11, 0.014, cloth, 0, 0.46, -0.354, g);
   box(0.96, 0.05, 0.86, std(0xb9ab98, { roughness: 0.9 }), 0, 0.025, 0, g);
   const roof = group(g), r = mesh(new THREE.ConeGeometry(0.75, 0.5, 4), red);
   r.position.y = 0.25;
@@ -226,8 +215,8 @@ export function smallHouse() {
   knob.position.set(0.15, 0.2, 0.022);
   door.add(knob);
   door.position.set(-0.09, 0.05, 0.402);
-  box(0.24, 0.46, 0.012, white, 0, 0.27, 0.4, g);
-  box(0.18, 0.4, 0.004, std(0x3b2a20, { roughness: 0.9 }), 0, 0.25, 0.4055, g); // the dark doorway
+  for (const s of [-1, 1]) box(0.03, 0.45, 0.05, white, s * 0.105, 0.27, 0.385, g);
+  box(0.24, 0.03, 0.05, white, 0, 0.465, 0.385, g);
   const win = (x, y, z, ry) => {
     const w = group(g);
     box(0.2, 0.2, 0.02, white, 0, 0, 0, w);

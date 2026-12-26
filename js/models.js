@@ -1,5 +1,6 @@
 /**
- * EVERY MODEL OF THE SITE. To add one: add an entry to MODELS (see README.md), then run
+ * EVERY MODEL OF THE SITE (those of Shorts 16 to 49 are in models-a.js, models-b.js and models-c.js, where `kind`
+ * gives the group). To add one: add an entry to MODELS (see README.md), then run
  *   node tools/build.mjs <id>
  * which makes its picture (public/thumbs/), its GLB (public/models/) and its line in public/models/manifest.json.
  *
@@ -18,6 +19,8 @@ import { penguin, monkey, dog, sitDog, raccoon, lionBoss, kid, fruit, flames, di
 import { pbr } from "/kit/real.js";
 import { trimFur, tufts } from "./rig.js";
 import { MODELS_A, VIDEOS_A } from "./models-a.js";
+import { MODELS_B, VIDEOS_B } from "./models-b.js";
+import { MODELS_C, VIDEOS_C } from "./models-c.js";
 
 const { sin, cos, abs, exp, PI, max } = Math;
 const act = (en, dur, pose) => ({ en, dur, pose });
@@ -37,6 +40,8 @@ export const GROUPS = [
 
 export const VIDEOS = {
   ...VIDEOS_A,
+  ...VIDEOS_B,
+  ...VIDEOS_C,
   24: "Why do trains go clickety-clack?",
   31: "Why pour water on sand to build a pyramid?",
   33: "Can the stone pillars of Nellaiappar temple sing?",
@@ -368,4 +373,5 @@ function flicker(m, P) {
   m.core.scale.set(0.5 / f, 0.5 * f, 0.5 / f);
 }
 
-export const MODELS = [...animals, ...characters, ...fruits, ...props, ...MODELS_A];
+const fromShorts = [...MODELS_A, ...MODELS_B, ...MODELS_C].map(({ kind, ...m }) => ({ ...m, group: m.group !== "props" ? m.group : kind === "people" ? "characters" : kind }));
+export const MODELS = [...animals, ...characters, ...fruits, ...props, ...fromShorts];

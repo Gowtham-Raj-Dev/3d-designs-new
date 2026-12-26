@@ -1,6 +1,6 @@
 /**
  * Objects and people of Shorts 16 to 26. Same entry shape as in models.js, plus
- *   kind   what sort of thing it is: transport, home, buildings, history, nature, science or people
+ *   kind   what sort of thing it is: one of GROUPS in models.js, or people (shown under Characters)
  */
 import { THREE, clamp01, ease, lerp, win } from "/core.js";
 import { person, SKIN } from "/kit/people.js";
@@ -28,7 +28,7 @@ export const VIDEOS_A = {
 
 // ───────────── 16. Grandma's house ─────────────
 const v16 = [
-  prop(16, "history", "clay-water-pot", "Clay Water Pot", "Water seeps through tiny holes in the clay and dries off, and that keeps the water inside cool.", from("village-home", "waterPot"), {
+  prop(16, "science", "clay-water-pot-cutaway", "Clay Water Pot, Cut Open", "Water seeps through tiny holes in the clay and dries off, and that keeps the water inside cool.", from("village-home", "waterPot"), {
     open: act("Look inside", 5, (m, P, p) => m.open(hold(p))),
     rock: act("Rock", 2.4, (m, P) => { m.pot.rotation.z = sin(P) * 0.07; m.pot.rotation.x = cos(P) * 0.04 - 0.04; }),
   }, [0.35, 0.3], ["open", 0]),
@@ -53,10 +53,6 @@ const v16 = [
     pour: act("Pour", 4, (m, P, p) => { const u = hold(p, 0.05, 0.95, 0.28); m.sombu.position.y = u * 0.21; m.sombu.position.x -= u * 0.03; m.sombu.position.z = u * 0.03; m.sombu.rotation.z = -u * 1.75; }),
     turn: act("Turn", 4, (m, P) => { m.sombu.rotation.y = P; m.sombu.rotation.z = sin(P * 3) * 0.05; m.tumbler.rotation.z = -sin(P * 3) * 0.05; }),
   }, [0.25, 0.28], ["pour", 0], { light: 1.2 }),
-  prop(16, "nature", "palm-tree", "Palm Tree", "The tall palm that stood beside the courtyard house.", from("village-home", "palmTree"), {
-    sway: act("Sway", 4, (m, P) => { m.crown.rotation.set(sin(P) * 0.05, sin(P) * 0.06, sin(P + 1) * 0.06); }),
-    wind: act("Strong wind", 2, (m, P) => { m.crown.rotation.set(sin(P * 2) * 0.05, 0.1 * sin(P), -0.2 + sin(P * 2 + 1) * 0.1); }),
-  }, [0.4, 0.06], ["sway", 0], { light: 1.2 }),
 ];
 
 // ───────────── 17. The flight window ─────────────
@@ -146,7 +142,7 @@ const v20 = [
     burn: act("Burn", 2, (m, P) => { const f = 1 + 0.1 * sin(P * 3) + 0.05 * sin(P * 7); m.flame.scale.set(1 / f, f, 1 / f); m.flame.rotation.z = sin(P) * 0.08; }),
     wind: act("In the wind", 2, (m, P) => { m.flame.rotation.z = -0.5 + sin(P * 3) * 0.2; m.flame.scale.y = 0.85 + 0.1 * sin(P * 5); }),
   }, [0.3, 0.1], ["burn", 0.1]),
-  prop(20, "nature", "orange-fish", "Orange Fish", "Under the ice the water stays at 4 degrees, so fish can swim all winter.", from("floating-ice", "orangeFish"), {
+  prop(20, "animals", "orange-fish", "Orange Fish", "Under the ice the water stays at 4 degrees, so fish can swim all winter.", from("floating-ice", "orangeFish"), {
     swim: act("Swim", 1.6, (m, P) => { m.tail.rotation.y = sin(P * 2) * 0.55; m.body.rotation.y += sin(P * 2 + 1) * 0.1; m.body.position.y += sin(P) * 0.02; }),
     jump: act("Jump", 2.4, (m, P, p) => { const u = clamp01((p - 0.1) / 0.8), y = sin(u * PI); m.body.position.y += y * 0.4; m.body.rotation.z = 0; m.body.rotation.x = 0; m.body.position.z = 0; m.tail.rotation.y = sin(P * 6) * 0.5; m.body.children[0].rotation.z = cos(u * PI) * 0.8 * min(1, y * 5); }),
   }, [1.15, 0.12], ["swim", 0.1]),
@@ -161,7 +157,7 @@ const v21 = [
   prop(21, "home", "tube-light", "Tube Light", "It blinks two or three times because the starter has to try again until the spark catches.", from("tube-light", "tubeLight"), {
     start: act("Blink, then light up", 5, (m, P, p) => { const on = (p > 0.2 && p < 0.23) || (p > 0.34 && p < 0.38) || (p > 0.5 && p < 0.94); m.set(on, p > 0.06 && p < 0.52 && !on); }),
     onoff: act("On and off", 2, (m, P, p) => m.set(p < 0.5, 0)),
-  }, [0.35, 0.2], ["onoff", 0]),
+  }, [0.3, 0.1], ["onoff", 0]),
   prop(21, "home", "tube-light-starter", "Tube Light Starter", "A small metal strip inside bends when it is hot, touches, cools down and lets go again.", from("tube-light", "tubeStarter"), {
     open: act("Look inside", 5, (m, P, p) => { m.cover.position.y = 0.2 * hold(p, 0.04, 0.96, 0.2); m.bend(win(p, 0.35, 0.65, 0.12, 0.08)); }),
     turn: act("Twist it in", 3, (m, P, p) => { m.group.children[0].rotation.y = hold(p) * PI / 2; }),
@@ -202,13 +198,13 @@ const v23 = [
     drift: act("Drift", 4, (m, P) => m.molecules.forEach((o, i) => { o.position.x += sin(P + i * 1.3) * 0.05; o.position.y += cos(P + i * 2.1) * 0.05; o.rotation.y += P * (i % 2 ? 1 : -1); })),
     shake: act("Bump", 1.4, (m, P) => m.molecules.forEach((o, i) => { o.position.x += sin(P * 3 + i) * 0.02; o.position.z += cos(P * 3 + i * 2) * 0.03; o.rotation.z += sin(P * 2 + i) * 0.3; })),
   }, [0.3, 0.1], ["drift", 0]),
-  prop(23, "nature", "green-tree", "Green Tree", "One of the leafy trees under the big blue sky.", from("blue-sky", "greenTree"), {
+  prop(23, "nature", "green-tree", "Green Tree", "One of the leafy trees under the big blue sky.", from("trees", "greenTree"), {
     sway: act("Sway", 4, (m, P) => { m.crown.rotation.set(sin(P) * 0.025, 0, cos(P) * 0.03); }),
     wind: act("Strong wind", 2, (m, P) => { m.crown.rotation.set(sin(P) * 0.03, sin(P * 2) * 0.03, -0.07 + sin(P * 2) * 0.05); }),
   }, [0.4, 0.06], ["sway", 0], { light: 1.4 }),
   prop(23, "buildings", "small-house", "Small House", "A little house from the town under the blue sky.", from("blue-sky", "smallHouse"), {
     door: act("Open the door", 3, (m, P, p) => { m.door.rotation.y = -1.7 * hold(p); }),
-    roof: act("Lift the roof", 4, (m, P, p) => { m.roof.position.y += 0.4 * hold(p); m.roof.rotation.y = hold(p) * PI / 2; }),
+    roof: act("Lift the roof", 4, (m, P, p) => { const u = hold(p); m.roof.position.y += 0.55 * u; m.roof.position.z -= 0.75 * u; m.roof.rotation.x = -0.5 * u; }),
   }, [0.5, 0.2], ["door", 0]),
   prop(23, "nature", "sun", "Sun", "Sunlight has every colour in it, but not much violet.", from("blue-sky", "toySun"), {
     shine: act("Shine", 2, (m, P) => { m.sun.scale.setScalar(1 + sin(P) * 0.03); m.ring.scale.setScalar(1.05 + sin(P + 0.8) * 0.06); }),

@@ -188,7 +188,7 @@ const PAINT = {
   M.plant = new THREE.MeshStandardMaterial({ color: 0x3d7a2c, roughness: 0.7, side: THREE.DoubleSide });
   },
   trunk(M) {
-  M.trunk = new THREE.MeshStandardMaterial({ color: 0x6a5238, roughness: 0.9 });
+
   },
   kolam(M) {
   T.kolam = tex(1024, (g, s) => {
@@ -477,43 +477,4 @@ export function brassSombu() {
   pivot.position.x = -0.07;
   cup.position.set(0.09, 0, 0.03);
   return { group: out, sombu: pivot, tumbler: cup };
-}
-
-function palm(scene, x, z, h = 6, lean = 0.4, seed = 1) {
-  const r = rng(seed);
-  const crown = new THREE.Group(); scene.add(crown); const top = new V3(x + lean, h, z + lean * 0.3);
-  const curve = new THREE.CatmullRomCurve3([new V3(x, 0, z), new V3(x + lean * 0.2, h * 0.4, z), new V3(x + lean * 0.6, h * 0.75, z + lean * 0.1), top]);
-  const trunk = new THREE.Mesh(new THREE.TubeGeometry(curve, 30, 0.13, 8), M.trunk);
-  trunk.castShadow = true;
-  scene.add(trunk);
-  const leafShape = new THREE.Shape();
-  leafShape.moveTo(0, 0);
-  leafShape.quadraticCurveTo(0.9, 0.28, 2.3, 0);
-  leafShape.quadraticCurveTo(0.9, -0.28, 0, 0);
-  const geo = palmLeaf(leafShape);
-  for (let i = 0; i < 18; i++) {
-    const f = new THREE.Mesh(geo, M.plant);
-    crown.position.copy(top);
-    f.rotation.set(-Math.PI / 2 + 0.1, (i / 18) * Math.PI * 2 + r(), -0.45 - r() * 0.35, "YZX");
-    f.castShadow = true;
-    crown.add(f);
-  }
-}
-/** The flat leaf cut into fingers, folded along its rib and hanging at the tip. */
-function palmLeaf() {
-  const pos = [], N = 26, at = (x, z) => [x, -0.1 * x * x - Math.abs(z) * 0.45, z];
-  for (let i = 0; i < N; i++) for (const s of [1, -1]) {
-    const x = 0.15 + (i / N) * 2.1, w = 0.55 * Math.sin(Math.PI * Math.min(1, 0.18 + (i / N) * 0.8)), tip = at(x + 0.2, s * w), a = at(x, 0), b = at(x + 0.07, 0);
-    pos.push(...a, ...b, ...tip);
-  }
-  for (const s of [1, -1]) for (let i = 0; i < 12; i++) { const a = (i / 12) * 2.3, b = ((i + 1) / 12) * 2.3; pos.push(...at(a, 0), ...at(b, 0), ...at((a + b) / 2, s * 0.03)); }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-  g.computeVertexNormals();
-  return g;
-}
-export function palmTree() {
-  const out = group();
-  palm(out, 0, 0, 5, 0.5, 4);
-  return { group: out, crown: out.children[0] };
 }
