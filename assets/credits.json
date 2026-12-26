@@ -1,0 +1,143 @@
+{
+ "rust_coarse_01": {
+  "type": "texture",
+  "name": "Rust Coarse 01",
+  "authors": [
+   "Dimitrios Savva",
+   "Rico Cilliers"
+  ],
+  "license": "CC0",
+  "url": "https://polyhaven.com/a/rust_coarse_01"
+ },
+ "rock_01": {
+  "type": "texture",
+  "name": "Rock 01",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "license": "CC0",
+  "url": "https://polyhaven.com/a/rock_01"
+ },
+ "sandstone_blocks_05": {
+  "type": "texture",
+  "name": "Sandstone Blocks 05",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "license": "CC0",
+  "url": "https://polyhaven.com/a/sandstone_blocks_05"
+ },
+ "raw_wooden_floor_01": {
+  "type": "texture",
+  "name": "Raw Wooden Floor 01",
+  "authors": [
+   "Charlotte Baglioni"
+  ],
+  "license": "CC0",
+  "url": "https://polyhaven.com/a/raw_wooden_floor_01"
+ },
+ "bark_brown_02": {
+  "type": "texture",
+  "name": "Bark Brown 02",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "license": "CC0",
+  "url": "https://polyhaven.com/a/bark_brown_02"
+ },
+ "bamboo_wall": {
+  "type": "texture",
+  "name": "Bamboo Wall",
+  "authors": [
+   "Amal Kumar"
+  ],
+  "license": "CC0",
+  "url": "https://polyhaven.com/a/bamboo_wall"
+ },
+ "hessian_230": {
+  "type": "texture",
+  "name": "Hessian 230",
+  "authors": [
+   "colormass",
+   "Rico Cilliers"
+  ],
+  "license": "CC0",
+  "url": "https://polyhaven.com/a/hessian_230"
+ },
+ "reed_roof_04": {
+  "type": "texture",
+  "name": "Reed Roof 04",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "license": "CC0",
+  "url": "https://polyhaven.com/a/reed_roof_04"
+ },
+ "granite_wall": {
+  "type": "texture",
+  "name": "Granite Wall",
+  "authors": [
+   "Dimitrios Savva"
+  ],
+  "license": "CC0",
+  "url": "https://polyhaven.com/a/granite_wall"
+ },
+ "rock_boulder_dry": {
+  "type": "texture",
+  "name": "Rock Boulder Dry",
+  "authors": [
+   "Dimitrios Savva",
+   "Rico Cilliers"
+  ],
+  "license": "CC0",
+  "url": "https://polyhaven.com/a/rock_boulder_dry"
+ },
+ "clay_floor_001": {
+  "type": "texture",
+  "name": "Clay Floor 001",
+  "authors": [
+   "Dimitrios Savva",
+   "Rico Cilliers"
+  ],
+  "license": "CC0",
+  "url": "https://polyhaven.com/a/clay_floor_001"
+ },
+ "clay_plaster": {
+  "type": "texture",
+  "name": "Clay Plaster",
+  "authors": [
+   "Amal Kumar"
+  ],
+  "license": "CC0",
+  "url": "https://polyhaven.com/a/clay_plaster"
+ },
+ "brown_mud_dry": {
+  "type": "texture",
+  "name": "Brown Mud Dry",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "license": "CC0",
+  "url": "https://polyhaven.com/a/brown_mud_dry"
+ },
+ "kloofendal_48d_partly_cloudy_puresky": {
+  "type": "hdri",
+  "name": "Kloofendal 48d Partly Cloudy (Pure Sky)",
+  "authors": [
+   "Greg Zaal",
+   "Jarod Guest"
+  ],
+  "license": "CC0",
+  "url": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky"
+ },
+ "qwantani_late_afternoon_puresky": {
+  "type": "hdri",
+  "name": "Qwantani Late Afternoon (Pure Sky)",
+  "authors": [
+   "Greg Zaal",
+   "Jarod Guest"
+  ],
+  "license": "CC0",
+  "url": "https://polyhaven.com/a/qwantani_late_afternoon_puresky"
+ }
+}

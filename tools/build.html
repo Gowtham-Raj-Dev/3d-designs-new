@@ -1,0 +1,67 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Build</title>
+<link rel="icon" href="data:,">
+<script type="importmap">
+{ "imports": { "three": "../vendor/three.module.js", "three/addons/": "../vendor/addons/", "/core.js": "../js/core.js", "/kit/": "../js/kit/" } }
+</script>
+<canvas id="c" style="width:640px;height:640px"></canvas>
+<script type="module">
+import { THREE } from "/core.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MODELS } from "../js/models.js";
+import { Viewer } from "../js/viewer.js";
+import { toGLB } from "../js/glb.js";
+
+const V = new Viewer(document.getElementById("c"), { dpr: 1, size: [640, 640] });
+const post = (path, body) => fetch(`../${path}`, { method: "POST", body });
+const find = (id) => MODELS.find((m) => m.id === id);
+window.ids = MODELS.map((m) => m.id);
+
+/** Picture for the grid. */
+window.thumb = async (id) => {
+  const e = find(id), t0 = performance.now(), rig = await V.load(e), made = performance.now() - t0;
+  const { action, p } = e.thumb;
+  V.setAction(action, false);
+  V.time = p * e.actions[action].dur;
+  V.pose();
+  V.resetView(rig.hasFur ? 0.87 : 0.92, -0.9);
+  await post(`thumbs/${id}.webp`, await V.picture({ width: 640, type: "image/webp", shadow: true, quality: 0.86 }));
+  // Does every action move something?
+  const still = Object.keys(e.actions).filter((k) => {
+    const at = (q) => { rig.pose(k, q * e.actions[k].dur); return JSON.stringify(rig.nodes.map((o) => [o.position.toArray(), o.quaternion.toArray(), o.scale.toArray(), o.morphTargetInfluences ?? 0])); };
+    const a = at(0);
+    return [0.13, 0.31, 0.5].every((q) => at(q) === a);
+  });
+  return { ms: Math.round(made), still };
+};
+/** The GLB, then a check: load it again like any other app would. */
+window.glb = async (id) => {
+  const e = find(id), rig = V.rig?.entry === e ? V.rig : await V.load(e);
+  const { buffer, tris, clips } = await toGLB(rig);
+  await post(`models/${id}.glb`, buffer);
+  const g = await new GLTFLoader().parseAsync(buffer.slice(0), "");
+  const names = g.animations.map((a) => a.name), mixer = new THREE.AnimationMixer(g.scene);
+  const pos = () => { let s = ""; g.scene.traverse((o) => { s += o.matrix.elements.map((x) => x.toFixed(4)).join() + (o.morphTargetInfluences?.[0]?.toFixed(4) ?? ""); }); return s; };
+  const dead = g.animations.filter((a) => {
+    mixer.stopAllAction();
+    mixer.clipAction(a).play();
+    const seen = new Set();
+    for (const q of [0.02, 0.15, 0.33, 0.5]) { mixer.setTime(q * a.duration); g.scene.traverse((o) => o.updateMatrix()); seen.add(pos()); }
+    return seen.size < 2;
+  }).map((a) => a.name);
+  // A picture of the reloaded GLB, in the pose of the grid picture.
+  mixer.stopAllAction();
+  const a = g.animations.find((x) => x.name === e.thumb.action);
+  if (a) { mixer.clipAction(a).play(); mixer.setTime(e.thumb.p * a.duration); }
+  g.scene.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+  V.scene.remove(rig.root);
+  V.scene.add(g.scene);
+  await post(`check/${id}.webp`, await V.picture({ width: 400, type: "image/webp", shadow: true })).catch(() => 0);
+  V.scene.remove(g.scene);
+  V.drop();
+  return { tris, bytes: buffer.byteLength, clips, fur: rig.hasFur, reload: names.join() === clips.join(), dead };
+};
+await V.setSky(null);
+window.ready = true;
+</script>
