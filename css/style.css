@@ -9,7 +9,7 @@
   --line: #c9dde8;
   --row: 300px;
   --cell: 200px;
-  --font: "Nirmala UI", "Noto Sans Tamil", "Tamil Sangam MN", "InaiMathi", system-ui, sans-serif;
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
 }
 [data-group="animals"] { --cloth: #1f8f5f; --deep: #176f49; --wall: #e9f7ee; }
 [data-group="characters"] { --cloth: #c81e4a; --deep: #9c1238; --wall: #fdeef2; }
@@ -68,8 +68,7 @@ button, a, input, canvas { touch-action: manipulation; }
 .card { position: relative; display: block; height: 100%; text-decoration: none; text-align: center; }
 .card img { position: absolute; left: 50%; top: 4px; width: 220px; height: 220px; translate: -50% 0; transform-origin: 50% 95%; transition: transform 0.22s ease-out; }
 .card div { position: absolute; inset: 219px 4px auto; color: #fff; }
-.card strong { display: block; height: 1.3rem; line-height: 1.3rem; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.card em { display: block; font-style: normal; font-size: 0.84rem; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card strong { display: block; height: 2.6rem; line-height: 2.6rem; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .card:hover img, .card:focus-visible img { transform: scale(1.08); }
 .card:focus-visible { outline-offset: -4px; }
 .none { padding: 60px 0 80px; }
@@ -112,10 +111,8 @@ footer { background: var(--ink); color: #fff; }
 .video b { color: var(--ink); }
 .acts { display: flex; flex-wrap: wrap; gap: 8px; }
 .acts button { min-height: 50px; padding: 5px 14px; border: 2px solid var(--line); border-radius: 12px; background: #fff; text-align: left; line-height: 1.3; font-weight: 700; cursor: pointer; }
-.acts button small { display: block; font-weight: 400; font-size: 0.8rem; color: var(--soft); }
 .acts button:hover { border-color: var(--cloth); }
 .acts button[aria-pressed="true"] { background: var(--cloth); border-color: var(--cloth); color: #fff; }
-.acts button[aria-pressed="true"] small { color: #fff; }
 .row { display: grid; grid-template-columns: 116px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 44px; }
 .row input[type="range"] { width: 100%; height: 30px; accent-color: var(--cloth); }
 .row output { min-width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; }
@@ -162,7 +159,6 @@ footer { background: var(--ink); color: #fff; }
   .card img { width: 162px; height: 162px; top: 2px; }
   .card div { inset: 162px 4px auto; }
   .card strong { font-size: 0.94rem; }
-  .card em { font-size: 0.8rem; }
   .shelf-head { padding-top: 22px; }
   .shelf-head h2 { font-size: 1.4rem; }
   .foot { grid-template-columns: 1fr; gap: 32px; }

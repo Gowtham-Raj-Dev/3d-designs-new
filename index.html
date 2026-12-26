@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ta">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>உலகம் இப்போ 3D: நம்ம Shorts-ல வந்த 3D பொம்மைகள்</title>
-<meta name="description" content="உலகம் இப்போ Shorts-ல வந்த 3D கேரக்டர்கள், மிருகங்கள், பொருட்கள். சுத்தி பாருங்க, ஆட வைங்க, இலவசமா download பண்ணுங்க.">
+<title>Ulagam Ippo 3D: free 3D models from our Shorts</title>
+<meta name="description" content="Free 3D characters, animals and props from the Ulagam Ippo Shorts. Turn them around, make them move and download them.">
 <meta name="theme-color" content="#ffc629">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
@@ -14,18 +14,18 @@
 <script type="module" src="js/app.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">நேரா மாடல்களுக்கு போக</a>
+<a class="skip" href="#main">Skip to the models</a>
 
 <div id="home">
   <header class="hero">
     <div class="wrap hero-in">
       <div class="hero-text">
-        <h1><span>உலகம் இப்போ</span> <b>3D</b></h1>
-        <p>நம்ம Shorts-ல வந்த எல்லாரும் இங்க இருக்காங்க. சுத்தி பாருங்க, ஆட வைங்க, download பண்ணிக்கோங்க. எல்லாமே இலவசம்.</p>
+        <h1><span>Ulagam Ippo</span> <b>3D</b></h1>
+        <p>Everyone from our Shorts is here. Turn them around, make them dance and download them. All free.</p>
         <form role="search" class="search" onsubmit="return false">
-          <label for="q" class="sr">மாடல் தேடு (Search)</label>
+          <label for="q" class="sr">Search models</label>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
-          <input id="q" type="search" placeholder="தேடுங்க: penguin, நாய், தூண்…" autocomplete="off" spellcheck="false">
+          <input id="q" type="search" placeholder="Search: penguin, dog, pillar…" autocomplete="off" spellcheck="false">
         </form>
       </div>
       <div class="cast" aria-hidden="true">
@@ -35,24 +35,24 @@
       </div>
     </div>
   </header>
-  <nav class="filters" aria-label="வகை (Groups)"><div class="wrap" id="filters"></div></nav>
+  <nav class="filters" aria-label="Groups"><div class="wrap" id="filters"></div></nav>
   <main id="main" tabindex="-1">
     <p id="count" class="sr" role="status"></p>
     <div id="shelves"></div>
-    <p id="none" class="wrap none" hidden>அப்படி ஒரு மாடல் இல்ல. வேற வார்த்தை போட்டு பாருங்க. <button type="button" id="clear">எல்லாத்தையும் காட்டு</button></p>
+    <p id="none" class="wrap none" hidden>No model matches that. Try another word. <button type="button" id="clear">Show all</button></p>
   </main>
   <footer>
     <div class="wrap foot">
       <div>
-        <h2>எல்லாத்தையும் ஒண்ணா வேணுமா?</h2>
+        <h2>Want them all?</h2>
         <p id="ziptext"></p>
-        <button type="button" class="big" id="zip">எல்லா GLB-யும் ZIP-ஆ</button>
+        <button type="button" class="big" id="zip">Download all GLBs (ZIP)</button>
         <p id="zipstate" role="status"></p>
       </div>
       <div>
-        <h2>யார் வேணும்னாலும் use பண்ணலாம்</h2>
-        <p>CodeLove உருவாக்கினது. உங்க video, game, school project எதுக்கும் இலவசம் (free to use).</p>
-        <p>கல், மரம், வானம் photo: <a href="https://polyhaven.com" rel="noopener">Poly Haven</a> (CC0). முழு பட்டியல்: <a href="assets/credits.json">credits</a>. 3D engine: <a href="vendor/THREE-LICENSE.txt">three.js (MIT)</a>.</p>
+        <h2>Free for anyone to use</h2>
+        <p>Made by CodeLove. Use them in your videos, games and school projects for free.</p>
+        <p>Stone, wood and sky photos: <a href="https://polyhaven.com" rel="noopener">Poly Haven</a> (CC0). Full list: <a href="assets/credits.json">credits</a>. 3D engine: <a href="vendor/THREE-LICENSE.txt">three.js (MIT)</a>.</p>
       </div>
     </div>
   </footer>
@@ -61,52 +61,51 @@
 <main id="model" hidden>
   <div class="stage" id="stage">
     <canvas id="view" tabindex="0" aria-describedby="keys"></canvas>
-    <a class="back" href="#/" id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>எல்லா மாடலும்</a>
-    <div class="wait" id="wait" role="status"><img id="waitimg" alt=""><span id="waittext">மாடல் தயாராகுது…</span></div>
+    <a class="back" href="#/" id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All models</a>
+    <div class="wait" id="wait" role="status"><img id="waitimg" alt=""><span id="waittext">Getting the model ready…</span></div>
     <div class="stagebar">
       <button type="button" id="play" aria-pressed="true"></button>
-      <button type="button" id="reset">முதல் view</button>
-      <span id="hint">விரலால இழுத்து சுத்துங்க</span>
+      <button type="button" id="reset">Reset view</button>
+      <span id="hint">Drag to turn</span>
     </div>
   </div>
   <section class="panel" id="panel">
     <div class="panel-head">
       <h1 id="title" tabindex="-1"></h1>
-      <p id="en" lang="en"></p>
     </div>
     <p id="about"></p>
     <p class="video" id="video"></p>
 
-    <h2 id="acth">என்ன பண்ணணும்?</h2>
+    <h2 id="acth">Actions</h2>
     <div class="acts" id="acts" role="group" aria-labelledby="acth"></div>
 
     <div class="row">
-      <label for="speed">வேகம் (Speed)</label>
+      <label for="speed">Speed</label>
       <input id="speed" type="range" min="0.25" max="2" step="0.25" value="1">
       <output id="speedv" for="speed">1×</output>
     </div>
     <div class="row" id="furrow">
-      <label for="fur">முடி (Fur)</label>
+      <label for="fur">Fur</label>
       <input id="fur" type="checkbox" role="switch" checked>
-      <span id="furv">இருக்கு</span>
+      <span id="furv">On</span>
     </div>
     <div class="row">
-      <span id="bgl">பின்னணி</span>
+      <span id="bgl">Background</span>
       <div class="bgs" id="bgs" role="group" aria-labelledby="bgl"></div>
     </div>
 
     <h2>Download</h2>
     <div class="dl">
       <a class="big" id="glb" download></a>
-      <button type="button" class="big alt" id="png">படம் (PNG)<small>பின்னணி இல்லாம</small></button>
+      <button type="button" class="big alt" id="png">Picture (PNG)<small>no background</small></button>
     </div>
     <p id="dlstate" role="status"></p>
     <ul class="notes" id="notes"></ul>
     <dl class="facts" id="facts"></dl>
-    <p class="sr" id="keys">அம்புக்குறி: சுத்த. + மற்றும் -: பெருசு, சின்னது. Space: நிறுத்த, ஓட்ட.</p>
-    <nav class="next" id="next" aria-label="அடுத்த மாடல்"></nav>
+    <p class="sr" id="keys">Arrow keys: turn. + and -: zoom. Space: pause or play.</p>
+    <nav class="next" id="next" aria-label="More models"></nav>
   </section>
 </main>
-<noscript><p class="none">இந்த பக்கம் ஓட JavaScript வேணும்.</p></noscript>
+<noscript><p class="none">This page needs JavaScript.</p></noscript>
 </body>
 </html>

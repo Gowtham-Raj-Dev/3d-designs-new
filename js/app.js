@@ -14,13 +14,13 @@ const TITLE = document.title;
 
 // ───────────── shelves ─────────────
 let group = null;
-const text = new Map(MODELS.map((m) => [m.id, [m.id, m.ta, m.en, m.about, groupOf(m.group).ta, groupOf(m.group).en, VIDEOS[m.video]].join(" ").toLowerCase()]));
+const text = new Map(MODELS.map((m) => [m.id, [m.id, m.en, m.about, groupOf(m.group).en, VIDEOS[m.video]].join(" ").toLowerCase()]));
 
 function filters() {
-  const all = [{ id: null, ta: "எல்லாம்" }, ...GROUPS];
+  const all = [{ id: null, en: "All" }, ...GROUPS];
   $("filters").replaceChildren(...all.map((g) => {
     const n = MODELS.filter((m) => !g.id || m.group === g.id).length;
-    const b = el("button", { type: "button", onclick: () => { location.hash = g.id ? `#/group/${g.id}` : "#/"; } }, g.ta, el("small", { textContent: n }));
+    const b = el("button", { type: "button", onclick: () => { location.hash = g.id ? `#/group/${g.id}` : "#/"; } }, g.en, el("small", { textContent: n }));
     b.setAttribute("aria-pressed", String(group === g.id));
     return b;
   }));
@@ -31,14 +31,14 @@ function shelves() {
   $("shelves").replaceChildren(...GROUPS.filter((g) => hit.some((m) => m.group === g.id)).map((g) => {
     const list = hit.filter((m) => m.group === g.id);
     const s = el("section", { className: "shelf" },
-      el("div", { className: "wrap shelf-head" }, el("h2", { textContent: g.ta }), el("span", { lang: "en", textContent: `${g.en} ${list.length}` })),
+      el("div", { className: "wrap shelf-head" }, el("h2", { textContent: g.en }), el("span", { textContent: list.length })),
       el("div", { className: "steps" }, el("ul", { className: "wrap grid" }, ...list.map(card))));
     s.dataset.group = g.id;
     return s;
   }));
   fitNames();
   $("none").hidden = hit.length > 0;
-  $("count").textContent = `${hit.length} மாடல்`;
+  $("count").textContent = `${hit.length} ${hit.length === 1 ? "model" : "models"}`;
 }
 /** Long names get smaller letters instead of being cut. */
 function fitNames() {
@@ -50,14 +50,14 @@ function fitNames() {
 addEventListener("resize", () => { if (!now) fitNames(); });
 const card = (m) => el("li", {}, el("a", { className: "card", href: `#/model/${m.id}` },
   el("img", { src: `thumbs/${m.id}.webp`, alt: "", loading: "lazy", width: 640, height: 640 }),
-  el("div", {}, el("strong", { textContent: m.ta }), el("em", { lang: "en", textContent: m.en }))));
+  el("div", {}, el("strong", { textContent: m.en }))));
 
 $("q").addEventListener("input", shelves);
 $("clear").onclick = () => { $("q").value = ""; if (group) location.hash = "#/"; else shelves(); $("q").focus(); };
 
 // ───────────── download all: a plain (stored) zip made in the browser ─────────────
 const glbs = MODELS.filter((m) => INFO[m.id]);
-$("ziptext").textContent = `${glbs.length} மாடல், மொத்தம் ${mb(glbs.reduce((s, m) => s + INFO[m.id].bytes, 0))}. ஒவ்வொண்ணுலயும் அசைவுகளும் இருக்கு.`;
+$("ziptext").textContent = `${glbs.length} models, ${mb(glbs.reduce((s, m) => s + INFO[m.id].bytes, 0))} in total. Each one comes with its animations.`;
 const CRC = Uint32Array.from({ length: 256 }, (_, n) => { for (let i = 0; i < 8; i++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n; });
 const crc = (b) => { let c = -1; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return ~c >>> 0; };
 function zip(files) {
@@ -87,15 +87,15 @@ $("zip").onclick = async () => {
   try {
     const files = [];
     for (const m of glbs) {
-      $("zipstate").textContent = `${files.length + 1} / ${glbs.length}: ${m.ta}`;
+      $("zipstate").textContent = `${files.length + 1} / ${glbs.length}: ${m.en}`;
       const r = await fetch(`models/${m.id}.glb`);
       if (!r.ok) throw new Error(m.id);
       files.push([`${m.id}.glb`, new Uint8Array(await r.arrayBuffer())]);
     }
     save(zip(files), "ulagam-ippo-3d.zip");
-    $("zipstate").textContent = "ZIP தயார். Downloads folder-ல பாருங்க.";
+    $("zipstate").textContent = "Your ZIP is ready. Look in your Downloads folder.";
   } catch {
-    $("zipstate").textContent = "ஒரு file வரல. Internet-ஐ பாத்துட்டு மறுபடியும் அழுத்துங்க.";
+    $("zipstate").textContent = "One file didn't arrive. Check your internet and press the button again.";
   }
   $("zip").disabled = false;
 };
@@ -103,9 +103,9 @@ $("zip").onclick = async () => {
 // ───────────── one model ─────────────
 let viewer = null, now = null;
 const BGS = [
-  { ta: "வெளிர் நிறம்", css: "var(--wall)" }, { ta: "வெள்ளை", css: "#ffffff" }, { ta: "மஞ்சள்", css: "#ffc629" }, { ta: "இளஞ்சிவப்பு", css: "#ff9db5" },
-  { ta: "பச்சை திரை (green screen)", css: "#00b140" }, { ta: "இருட்டு", css: "#141a2e" },
-  { ta: "பகல் வானம்", css: "linear-gradient(#5b9bdc 45%, #b9c59a 46%)", sky: "day" }, { ta: "சாயங்காலம்", css: "linear-gradient(#e9a867 45%, #cdb08c 46%)", sky: "evening" },
+  { en: "Light tint", css: "var(--wall)" }, { en: "White", css: "#ffffff" }, { en: "Yellow", css: "#ffc629" }, { en: "Pink", css: "#ff9db5" },
+  { en: "Green screen", css: "#00b140" }, { en: "Dark", css: "#141a2e" },
+  { en: "Day sky", css: "linear-gradient(#5b9bdc 45%, #b9c59a 46%)", sky: "day" }, { en: "Evening sky", css: "linear-gradient(#e9a867 45%, #cdb08c 46%)", sky: "evening" },
 ];
 function setBg(i) {
   $("bgs").childNodes.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
@@ -113,14 +113,14 @@ function setBg(i) {
   return viewer?.setSky(BGS[i].sky ?? null);
 }
 $("bgs").replaceChildren(...BGS.map((b, i) => {
-  const o = el("button", { type: "button", title: b.ta, onclick: () => setBg(i) });
-  o.setAttribute("aria-label", b.ta);
+  const o = el("button", { type: "button", title: b.en, onclick: () => setBg(i) });
+  o.setAttribute("aria-label", b.en);
   o.style.background = b.css;
   return o;
 }));
 function setPlay(on) {
   if (viewer) viewer.playing = on;
-  $("play").textContent = on ? "நிறுத்து" : "ஓட்டு";
+  $("play").textContent = on ? "Pause" : "Play";
   $("play").setAttribute("aria-pressed", String(on));
 }
 function setAct(key, soft = true) {
@@ -137,15 +137,14 @@ async function open(m) {
   $("model").hidden = false;
   $("model").dataset.group = m.group;
   scrollTo(0, 0);
-  document.title = `${m.ta} (${m.en}) | உலகம் இப்போ 3D`;
-  $("title").textContent = m.ta;
-  $("en").textContent = m.en;
+  document.title = `${m.en} | Ulagam Ippo 3D`;
+  $("title").textContent = m.en;
   $("about").textContent = m.about;
   $("video").replaceChildren(`Short ${m.video}: `, el("b", { textContent: VIDEOS[m.video] }));
-  $("view").setAttribute("aria-label", `${m.ta}, 3D`);
+  $("view").setAttribute("aria-label", `${m.en}, 3D`);
   $("back").href = group ? `#/group/${group}` : "#/";
   $("acts").replaceChildren(...Object.entries(m.actions).map(([key, a]) => {
-    const b = el("button", { type: "button", onclick: () => setAct(key) }, a.ta, el("small", { lang: "en", textContent: a.en }));
+    const b = el("button", { type: "button", onclick: () => setAct(key) }, a.en);
     b.dataset.key = key;
     return b;
   }));
@@ -153,25 +152,25 @@ async function open(m) {
   $("glb").hidden = !info;
   $("glb").href = `models/${m.id}.glb`;
   $("glb").download = `${m.id}.glb`;
-  $("glb").replaceChildren("3D மாடல் (GLB)", el("small", { textContent: info ? `${mb(info.bytes)}, அசைவுகளோட` : "" }));
+  $("glb").replaceChildren("3D model (GLB)", el("small", { textContent: info ? `${mb(info.bytes)}, with animations` : "" }));
   $("dlstate").textContent = "";
   $("furrow").hidden = !info?.fur;
   const notes = [];
-  if (info?.fur) notes.push(m.id === "sheru-bhai" ? "இங்க தெரியுற மெல்லிசு முடி GLB-ல வராது. பிடரி மட்டும் கட்டி முடியா இருக்கும், மீதி வழுவழுன்னு. 'முடி'-ஐ அணைச்சா download-ல என்ன வரும்னு பாக்கலாம்." : "இங்க தெரியுற மெல்லிசு முடி GLB-ல வராது. Download-ல அதே கலரோட வழுவழுப்பான தோல் தான் இருக்கும். மேல 'முடி'-ஐ அணைச்சா அது எப்படி இருக்கும்னு பாக்கலாம்.");
+  if (info?.fur) notes.push(m.id === "sheru-bhai" ? "The fine fur you see here can't be saved in a GLB. In the download his mane becomes solid tufts and the rest is smooth. Turn off Fur above to see it." : "The fine fur you see here can't be saved in a GLB. The download has smooth skin in the same colours. Turn off Fur above to see it.");
   if (m.note) notes.push(m.note);
-  notes.push("Blender, Unity, Godot, PowerPoint எல்லாத்துலயும் GLB திறக்கும்.");
+  notes.push("GLB files open in Blender, Unity, Godot and PowerPoint.");
   $("notes").replaceChildren(...notes.map((t) => el("li", { textContent: t })));
-  const facts = [["வகை", `${g.ta} (${g.en})`]];
-  if (info) facts.push(["முக்கோணங்கள் (triangles)", info.tris.toLocaleString("en-IN")], ["File அளவு", mb(info.bytes)], ["அசைவுகள் (clips)", info.clips.join(", ")]);
-  facts.push(["உரிமம்", "CodeLove உருவாக்கினது, இலவசமா use பண்ணலாம்"]);
+  const facts = [["Group", g.en]];
+  if (info) facts.push(["Triangles", info.tris.toLocaleString("en-IN")], ["File size", mb(info.bytes)], ["Animations", info.clips.join(", ")]);
+  facts.push(["Licence", "Made by CodeLove, free to use"]);
   $("facts").replaceChildren(...facts.flatMap(([a, b]) => [el("dt", { textContent: a }), el("dd", { textContent: b })]));
   const i = MODELS.indexOf(m), near = (d) => MODELS[(i + d + MODELS.length) % MODELS.length];
-  $("next").replaceChildren(...[[near(-1), "முன்னாடி"], [near(1), "அடுத்து"]].map(([x, t]) => el("a", { href: `#/model/${x.id}` }, el("img", { src: `thumbs/${x.id}.webp`, alt: "", width: 58, height: 58 }), el("span", {}, el("small", { textContent: t }), x.ta))));
+  $("next").replaceChildren(...[[near(-1), "Previous"], [near(1), "Next"]].map(([x, t]) => el("a", { href: `#/model/${x.id}` }, el("img", { src: `thumbs/${x.id}.webp`, alt: "", width: 58, height: 58 }), el("span", {}, el("small", { textContent: t }), x.en))));
 
   $("wait").hidden = false;
   $("wait").classList.remove("bad");
   $("waitimg").src = `thumbs/${m.id}.webp`;
-  $("waittext").textContent = "மாடல் தயாராகுது…";
+  $("waittext").textContent = "Getting the model ready…";
   // Let the page paint first: building a furry animal keeps the browser busy for a moment.
   await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 30)));
   if (now !== m) return;
@@ -192,18 +191,18 @@ async function open(m) {
     console.error(e);
     if (now !== m) return;
     $("wait").classList.add("bad");
-    $("waittext").textContent = viewer ? "மாடல் வரல. Internet-ஐ பாத்துட்டு பக்கத்தை refresh பண்ணுங்க." : "இந்த browser-ல 3D காட்ட முடியல. GLB-ஐ download பண்ணி பாக்கலாம்.";
+    $("waittext").textContent = viewer ? "The model didn't load. Check your internet and refresh the page." : "This browser can't show 3D. You can still download the GLB.";
   }
 }
 
 $("play").onclick = () => setPlay(!viewer?.playing);
 $("reset").onclick = () => viewer?.resetView();
 $("speed").oninput = (e) => { $("speedv").textContent = `${+e.target.value}×`; if (viewer) viewer.speed = +e.target.value; };
-$("fur").onchange = (e) => { viewer?.setFur(e.target.checked); $("furv").textContent = e.target.checked ? "இருக்கு" : "இல்ல (download-ல இப்படி தான்)"; };
+$("fur").onchange = (e) => { viewer?.setFur(e.target.checked); $("furv").textContent = e.target.checked ? "On" : "Off (how the download looks)"; };
 $("png").onclick = async () => {
   if (!viewer?.rig) return;
   save(await viewer.picture({ width: 1600 }), `${now.id}.png`);
-  $("dlstate").textContent = "படம் download ஆயிடுச்சு. இப்ப தெரியுற அதே கோணம் தான்.";
+  $("dlstate").textContent = "Picture saved, from the angle you see now.";
 };
 $("view").addEventListener("keydown", (e) => {
   const K = { ArrowLeft: [-0.15, 0], ArrowRight: [0.15, 0], ArrowUp: [0, -0.1], ArrowDown: [0, 0.1], "+": [0, 0, 0.9], "=": [0, 0, 0.9], "-": [0, 0, 1.1] }[e.key];

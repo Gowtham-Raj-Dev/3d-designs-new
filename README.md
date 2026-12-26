@@ -1,4 +1,4 @@
-# உலகம் இப்போ 3D
+# Ulagam Ippo 3D
 
 A gallery of the 3D characters and props made in code for the Ulagam Ippo Shorts. Each model can be turned, played
 (walk, wave, dance…) and downloaded as a GLB with its animations, or as a PNG without background.
@@ -21,10 +21,10 @@ work: browsers block JavaScript modules on `file://`.
 
    ```js
    {
-     id: "my-cat", group: "animals", ta: "பூனை", en: "Cat", about: "One plain Tamil sentence.", video: 50,
+     id: "my-cat", group: "animals", en: "Cat", about: "One plain sentence.", video: 50,
      make: async () => (await import("./props/my-cat.js")).myCat(),
      actions: {
-       idle: act("சும்மா நிக்குது", "Idle", 3, (m, P) => { m.tail.rotation.y = Math.sin(P) * 0.3; }),
+       idle: act("Idle", 3, (m, P) => { m.tail.rotation.y = Math.sin(P) * 0.3; }),
      },
      view: [0.4, 0.1], thumb: { action: "idle", p: 0 },
    }
