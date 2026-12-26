@@ -315,5 +315,411 @@
    "pull"
   ],
   "fur": false
+ },
+ "wooden-boat": {
+  "tris": 8404,
+  "bytes": 678684,
+  "clips": [
+   "float",
+   "wave"
+  ],
+  "fur": false
+ },
+ "sailing-catamaran": {
+  "tris": 2968,
+  "bytes": 77112,
+  "clips": [
+   "sail",
+   "turn"
+  ],
+  "fur": false
+ },
+ "coconut-tree": {
+  "tris": 6120,
+  "bytes": 504940,
+  "clips": [
+   "sway",
+   "storm"
+  ],
+  "fur": false
+ },
+ "palmyra-tree": {
+  "tris": 12928,
+  "bytes": 1077500,
+  "clips": [
+   "sway",
+   "storm"
+  ],
+  "fur": false
+ },
+ "mango-tree": {
+  "tris": 17476,
+  "bytes": 1487280,
+  "clips": [
+   "sway",
+   "shake"
+  ],
+  "fur": false
+ },
+ "ooruni-pond": {
+  "tris": 11118,
+  "bytes": 1458416,
+  "clips": [
+   "fill",
+   "fence"
+  ],
+  "fur": false
+ },
+ "village-house": {
+  "tris": 6964,
+  "bytes": 739584,
+  "clips": [
+   "door",
+   "roof"
+  ],
+  "fur": false
+ },
+ "clay-water-pot": {
+  "tris": 5272,
+  "bytes": 476836,
+  "clips": [
+   "pour",
+   "wobble"
+  ],
+  "fur": false
+ },
+ "lever-well": {
+  "tris": 5640,
+  "bytes": 1095464,
+  "clips": [
+   "draw",
+   "swing"
+  ],
+  "fur": false
+ },
+ "washing-stone": {
+  "tris": 1896,
+  "bytes": 789008,
+  "clips": [
+   "beat",
+   "stack"
+  ],
+  "fur": false
+ },
+ "towel-and-brass-pot": {
+  "tris": 3528,
+  "bytes": 459700,
+  "clips": [
+   "pour",
+   "lift"
+  ],
+  "fur": false
+ },
+ "ox-yoke": {
+  "tris": 1184,
+  "bytes": 741088,
+  "clips": [
+   "lift",
+   "pull"
+  ],
+  "fur": false
+ },
+ "toda-hut-frame": {
+  "tris": 14104,
+  "bytes": 1151440,
+  "clips": [
+   "build",
+   "apart"
+  ],
+  "fur": false
+ },
+ "pearl-diving-boat": {
+  "tris": 8360,
+  "bytes": 1406068,
+  "clips": [
+   "haul",
+   "float"
+  ],
+  "fur": false
+ },
+ "pearl-diver-stone": {
+  "tris": 2560,
+  "bytes": 623944,
+  "clips": [
+   "sink",
+   "swing"
+  ],
+  "fur": false
+ },
+ "oyster-basket": {
+  "tris": 6176,
+  "bytes": 886628,
+  "clips": [
+   "fill",
+   "swing"
+  ],
+  "fur": false
+ },
+ "pearl-oyster": {
+  "tris": 8808,
+  "bytes": 497580,
+  "clips": [
+   "open",
+   "pearl"
+  ],
+  "fur": false
+ },
+ "dharmaraja-ratha": {
+  "tris": 34196,
+  "bytes": 1246100,
+  "clips": [
+   "turn",
+   "carve"
+  ],
+  "fur": false
+ },
+ "bhima-ratha": {
+  "tris": 12300,
+  "bytes": 657996,
+  "clips": [
+   "turn",
+   "carve"
+  ],
+  "fur": false
+ },
+ "draupadi-ratha": {
+  "tris": 8916,
+  "bytes": 540344,
+  "clips": [
+   "turn",
+   "carve"
+  ],
+  "fur": false
+ },
+ "nakula-sahadeva-ratha": {
+  "tris": 11068,
+  "bytes": 686356,
+  "clips": [
+   "turn",
+   "carve"
+  ],
+  "fur": false
+ },
+ "mamallapuram-stone-elephant": {
+  "tris": 24204,
+  "bytes": 926016,
+  "clips": [
+   "turn",
+   "carve"
+  ],
+  "fur": false
+ },
+ "mamallapuram-stone-lion": {
+  "tris": 31032,
+  "bytes": 1131352,
+  "clips": [
+   "turn",
+   "carve"
+  ],
+  "fur": false
+ },
+ "palm-leaf-bundle": {
+  "tris": 17998,
+  "bytes": 1824712,
+  "clips": [
+   "open",
+   "lift"
+  ],
+  "fur": false
+ },
+ "iron-stylus": {
+  "tris": 3612,
+  "bytes": 261564,
+  "clips": [
+   "show",
+   "write"
+  ],
+  "fur": false
+ },
+ "soot-lamp": {
+  "tris": 4264,
+  "bytes": 206692,
+  "clips": [
+   "burn",
+   "plate"
+  ],
+  "fur": false
+ },
+ "soot-bowl": {
+  "tris": 1880,
+  "bytes": 404088,
+  "clips": [
+   "dab",
+   "wipe"
+  ],
+  "fur": false
+ },
+ "wax-figure": {
+  "tris": 8920,
+  "bytes": 355352,
+  "clips": [
+   "turn",
+   "carve"
+  ],
+  "fur": false
+ },
+ "wax-melting-pot": {
+  "tris": 3292,
+  "bytes": 471296,
+  "clips": [
+   "mix",
+   "oil"
+  ],
+  "fur": false
+ },
+ "clay-mould-on-fire": {
+  "tris": 11312,
+  "bytes": 1568540,
+  "clips": [
+   "drip",
+   "turn"
+  ],
+  "fur": false
+ },
+ "bronze-pouring": {
+  "tris": 4980,
+  "bytes": 1083700,
+  "clips": [
+   "pour",
+   "lift"
+  ],
+  "fur": false
+ },
+ "thanjavur-big-temple": {
+  "tris": 18956,
+  "bytes": 1526160,
+  "clips": [
+   "apart",
+   "build"
+  ],
+  "fur": false
+ },
+ "thanjavur-nandi": {
+  "tris": 28776,
+  "bytes": 936432,
+  "clips": [
+   "turn",
+   "place"
+  ],
+  "fur": false
+ },
+ "working-elephant": {
+  "tris": 13128,
+  "bytes": 729940,
+  "clips": [
+   "walk",
+   "idle",
+   "trunk"
+  ],
+  "fur": false
+ },
+ "stone-block-sled": {
+  "tris": 15608,
+  "bytes": 1634616,
+  "clips": [
+   "roll",
+   "jerk"
+  ],
+  "fur": false
+ },
+ "sabarimala-temple": {
+  "tris": 16126,
+  "bytes": 1301656,
+  "clips": [
+   "lamps",
+   "roof"
+  ],
+  "fur": false
+ },
+ "temple-flag-post": {
+  "tris": 3454,
+  "bytes": 328736,
+  "clips": [
+   "wave",
+   "wind"
+  ],
+  "fur": false
+ },
+ "brass-oil-lamp": {
+  "tris": 2832,
+  "bytes": 390584,
+  "clips": [
+   "burn",
+   "turn"
+  ],
+  "fur": false
+ },
+ "whole-lift": {
+  "tris": 23320,
+  "bytes": 783632,
+  "clips": [
+   "ride",
+   "turn"
+  ],
+  "fur": false
+ },
+ "lift-cabin": {
+  "tris": 10028,
+  "bytes": 249016,
+  "clips": [
+   "brake",
+   "ride"
+  ],
+  "fur": false
+ },
+ "lift-motor": {
+  "tris": 14076,
+  "bytes": 613896,
+  "clips": [
+   "run",
+   "brake"
+  ],
+  "fur": false
+ },
+ "lift-governor": {
+  "tris": 3000,
+  "bytes": 120180,
+  "clips": [
+   "spin",
+   "catch"
+  ],
+  "fur": false
+ },
+ "lift-buffer": {
+  "tris": 3620,
+  "bytes": 118576,
+  "clips": [
+   "press",
+   "bounce"
+  ],
+  "fur": false
+ },
+ "lift-door-lock": {
+  "tris": 5804,
+  "bytes": 366112,
+  "clips": [
+   "open",
+   "lock"
+  ],
+  "fur": false
+ },
+ "otis-safety-hoist-1854": {
+  "tris": 9132,
+  "bytes": 447636,
+  "clips": [
+   "cut",
+   "lift"
+  ],
+  "fur": false
  }
 }

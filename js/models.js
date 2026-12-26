@@ -17,6 +17,7 @@ import { THREE, clamp01, ease, lerp, win } from "/core.js";
 import { penguin, monkey, dog, sitDog, raccoon, lionBoss, kid, fruit, flames, digits } from "/kit/critters.js";
 import { pbr } from "/kit/real.js";
 import { trimFur, tufts } from "./rig.js";
+import { MODELS_C, VIDEOS_C } from "./models-c.js";
 
 const { sin, cos, abs, exp, PI, max } = Math;
 const act = (en, dur, pose) => ({ en, dur, pose });
@@ -39,6 +40,7 @@ export const VIDEOS = {
   45: "The book written without ink",
   46: "Why do they put Swamimalai statues in fire?",
   50: "Who broke the internet in 2026?",
+  ...VIDEOS_C,
 };
 
 const breathe = (g, P, a = 0.012) => { g.scale.y = 1 + sin(P) * a; };
@@ -360,4 +362,4 @@ function flicker(m, P) {
   m.core.scale.set(0.5 / f, 0.5 * f, 0.5 / f);
 }
 
-export const MODELS = [...animals, ...characters, ...fruits, ...props];
+export const MODELS = [...animals, ...characters, ...fruits, ...props, ...MODELS_C];
