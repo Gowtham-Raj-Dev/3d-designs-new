@@ -63,5 +63,5 @@ The fur is drawn as thin layers in the browser. A GLB can't hold that, so a down
 
 ## Licence
 
-Models made by CodeLove, free to use. Textures and skies: [Poly Haven](https://polyhaven.com), CC0. three.js: MIT
+Models made by CodeLove, free to use. Textures and skies: [Poly Haven](https://polyhaven.com), CC0. The three people in `assets/people/`: [Quaternius](https://quaternius.com), CC0. three.js: MIT
 (`vendor/THREE-LICENSE.txt`).

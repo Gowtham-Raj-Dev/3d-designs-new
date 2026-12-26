@@ -17,6 +17,7 @@ import { THREE, clamp01, ease, lerp, win } from "/core.js";
 import { penguin, monkey, dog, sitDog, raccoon, lionBoss, kid, fruit, flames, digits } from "/kit/critters.js";
 import { pbr } from "/kit/real.js";
 import { trimFur, tufts } from "./rig.js";
+import { MODELS_A, VIDEOS_A } from "./models-a.js";
 
 const { sin, cos, abs, exp, PI, max } = Math;
 const act = (en, dur, pose) => ({ en, dur, pose });
@@ -29,6 +30,7 @@ export const GROUPS = [
 ];
 
 export const VIDEOS = {
+  ...VIDEOS_A,
   24: "Why do trains go clickety-clack?",
   31: "Why pour water on sand to build a pyramid?",
   33: "Can the stone pillars of Nellaiappar temple sing?",
@@ -360,4 +362,4 @@ function flicker(m, P) {
   m.core.scale.set(0.5 / f, 0.5 * f, 0.5 / f);
 }
 
-export const MODELS = [...animals, ...characters, ...fruits, ...props];
+export const MODELS = [...animals, ...characters, ...fruits, ...props, ...MODELS_A];

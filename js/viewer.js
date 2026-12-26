@@ -130,6 +130,7 @@ export class Viewer {
         for (let i = q % step; i < p.count; i += step) {
           v.fromBufferAttribute(p, i);
           if (o.isInstancedMesh) v.applyMatrix4(im);
+          else if (o.isSkinnedMesh) o.applyBoneTransform(i, v);
           out.push(v.clone().applyMatrix4(o.matrixWorld));
         }
       }

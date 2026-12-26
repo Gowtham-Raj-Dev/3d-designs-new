@@ -315,5 +315,509 @@
    "pull"
   ],
   "fur": false
+ },
+ "airport-worker": {
+  "tris": 2524,
+  "bytes": 403656,
+  "clips": [
+   "carry",
+   "idle",
+   "walk",
+   "cheer",
+   "pick"
+  ],
+  "fur": false
+ },
+ "flight-passenger": {
+  "tris": 6614,
+  "bytes": 608312,
+  "clips": [
+   "idle",
+   "walk",
+   "sit",
+   "cheer"
+  ],
+  "fur": false
+ },
+ "sky-boy": {
+  "tris": 6492,
+  "bytes": 599308,
+  "clips": [
+   "idle",
+   "walk",
+   "cheer",
+   "sit"
+  ],
+  "fur": false
+ },
+ "clay-water-pot": {
+  "tris": 26752,
+  "bytes": 675596,
+  "clips": [
+   "open",
+   "rock"
+  ],
+  "fur": false
+ },
+ "pot-in-pot-cooler": {
+  "tris": 48862,
+  "bytes": 1239244,
+  "clips": [
+   "open",
+   "hop"
+  ],
+  "fur": false
+ },
+ "uri-hanging-pot": {
+  "tris": 30044,
+  "bytes": 822200,
+  "clips": [
+   "swing",
+   "turn"
+  ],
+  "fur": false
+ },
+ "kudhir-grain-bin": {
+  "tris": 33404,
+  "bytes": 1015640,
+  "clips": [
+   "open",
+   "lid",
+   "stopper"
+  ],
+  "fur": false
+ },
+ "courtyard-house": {
+  "tris": 1094,
+  "bytes": 332508,
+  "clips": [
+   "roof",
+   "parts"
+  ],
+  "fur": false
+ },
+ "brass-sombu": {
+  "tris": 7808,
+  "bytes": 156488,
+  "clips": [
+   "pour",
+   "turn"
+  ],
+  "fur": false
+ },
+ "palm-tree": {
+  "tris": 1848,
+  "bytes": 123456,
+  "clips": [
+   "sway",
+   "wind"
+  ],
+  "fur": false
+ },
+ "passenger-aeroplane": {
+  "tris": 16316,
+  "bytes": 402360,
+  "clips": [
+   "fly",
+   "takeoff"
+  ],
+  "fur": false
+ },
+ "aeroplane-window": {
+  "tris": 5444,
+  "bytes": 236736,
+  "clips": [
+   "layers",
+   "hole"
+  ],
+  "fur": false
+ },
+ "aeroplane-window-cutaway": {
+  "tris": 3212,
+  "bytes": 125132,
+  "clips": [
+   "air",
+   "spread"
+  ],
+  "fur": false
+ },
+ "scissor-lift": {
+  "tris": 1036,
+  "bytes": 149560,
+  "clips": [
+   "raise",
+   "drive"
+  ],
+  "fur": false
+ },
+ "railway-track-ballast": {
+  "tris": 8900,
+  "bytes": 943352,
+  "clips": [
+   "lift",
+   "train"
+  ],
+  "fur": false
+ },
+ "crushed-stones": {
+  "tris": 1124,
+  "bytes": 296756,
+  "clips": [
+   "pour",
+   "shake"
+  ],
+  "fur": false
+ },
+ "round-pebbles": {
+  "tris": 8640,
+  "bytes": 411544,
+  "clips": [
+   "roll",
+   "shake"
+  ],
+  "fur": false
+ },
+ "red-train-engine": {
+  "tris": 3844,
+  "bytes": 237288,
+  "clips": [
+   "drive",
+   "run"
+  ],
+  "fur": false
+ },
+ "pressure-cooker": {
+  "tris": 31216,
+  "bytes": 761520,
+  "clips": [
+   "whistle",
+   "open",
+   "backup"
+  ],
+  "fur": false
+ },
+ "pressure-cooker-cutaway": {
+  "tris": 40848,
+  "bytes": 1147028,
+  "clips": [
+   "cook",
+   "boil"
+  ],
+  "fur": false
+ },
+ "cooker-whistle": {
+  "tris": 5004,
+  "bytes": 177104,
+  "clips": [
+   "whistle",
+   "off"
+  ],
+  "fur": false
+ },
+ "pressure-gauge": {
+  "tris": 1836,
+  "bytes": 67536,
+  "clips": [
+   "rise",
+   "steady"
+  ],
+  "fur": false
+ },
+ "gas-stove": {
+  "tris": 1240,
+  "bytes": 159116,
+  "clips": [
+   "burn",
+   "onoff"
+  ],
+  "fur": false
+ },
+ "ice-water-glass": {
+  "tris": 21788,
+  "bytes": 458980,
+  "clips": [
+   "bob",
+   "drop"
+  ],
+  "fur": false
+ },
+ "water-molecule": {
+  "tris": 1560,
+  "bytes": 40108,
+  "clips": [
+   "turn",
+   "shake"
+  ],
+  "fur": false
+ },
+ "ice-crystal": {
+  "tris": 45312,
+  "bytes": 1234304,
+  "clips": [
+   "melt",
+   "turn"
+  ],
+  "fur": false
+ },
+ "ice-water-balance": {
+  "tris": 3632,
+  "bytes": 120912,
+  "clips": [
+   "weigh",
+   "sway"
+  ],
+  "fur": false
+ },
+ "candle": {
+  "tris": 1220,
+  "bytes": 38276,
+  "clips": [
+   "burn",
+   "wind"
+  ],
+  "fur": false
+ },
+ "orange-fish": {
+  "tris": 2656,
+  "bytes": 70752,
+  "clips": [
+   "swim",
+   "jump"
+  ],
+  "fur": false
+ },
+ "snowy-pine-tree": {
+  "tris": 752,
+  "bytes": 31396,
+  "clips": [
+   "sway",
+   "hop"
+  ],
+  "fur": false
+ },
+ "tube-light": {
+  "tris": 6448,
+  "bytes": 180552,
+  "clips": [
+   "start",
+   "onoff"
+  ],
+  "fur": false
+ },
+ "tube-light-starter": {
+  "tris": 1676,
+  "bytes": 61252,
+  "clips": [
+   "open",
+   "turn"
+  ],
+  "fur": false
+ },
+ "tube-light-choke": {
+  "tris": 9260,
+  "bytes": 262272,
+  "clips": [
+   "current",
+   "open"
+  ],
+  "fur": false
+ },
+ "wall-switch": {
+  "tris": 36,
+  "bytes": 6592,
+  "clips": [
+   "press",
+   "quick"
+  ],
+  "fur": false
+ },
+ "train-wheelset": {
+  "tris": 7532,
+  "bytes": 275684,
+  "clips": [
+   "centre",
+   "spin"
+  ],
+  "fur": false
+ },
+ "blue-train-coach": {
+  "tris": 30396,
+  "bytes": 1001232,
+  "clips": [
+   "roll",
+   "sway"
+  ],
+  "fur": false
+ },
+ "glass-prism": {
+  "tris": 1136,
+  "bytes": 215372,
+  "clips": [
+   "light",
+   "colours"
+  ],
+  "fur": false
+ },
+ "human-eye": {
+  "tris": 6080,
+  "bytes": 226524,
+  "clips": [
+   "look",
+   "pupil"
+  ],
+  "fur": false
+ },
+ "air-molecules": {
+  "tris": 7200,
+  "bytes": 190516,
+  "clips": [
+   "drift",
+   "shake"
+  ],
+  "fur": false
+ },
+ "green-tree": {
+  "tris": 4616,
+  "bytes": 816488,
+  "clips": [
+   "sway",
+   "wind"
+  ],
+  "fur": false
+ },
+ "small-house": {
+  "tris": 536,
+  "bytes": 36592,
+  "clips": [
+   "door",
+   "roof"
+  ],
+  "fur": false
+ },
+ "sun": {
+  "tris": 3728,
+  "bytes": 79868,
+  "clips": [
+   "shine",
+   "ring"
+  ],
+  "fur": false
+ },
+ "cloud": {
+  "tris": 7448,
+  "bytes": 165912,
+  "clips": [
+   "drift",
+   "puff"
+  ],
+  "fur": false
+ },
+ "rail-joint": {
+  "tris": 528,
+  "bytes": 85752,
+  "clips": [
+   "apart",
+   "heat"
+  ],
+  "fur": false
+ },
+ "rail-clip": {
+  "tris": 1204,
+  "bytes": 52600,
+  "clips": [
+   "clip",
+   "push"
+  ],
+  "fur": false
+ },
+ "expansion-joint": {
+  "tris": 576,
+  "bytes": 58460,
+  "clips": [
+   "slide",
+   "hot"
+  ],
+  "fur": false
+ },
+ "train-bogie": {
+  "tris": 7268,
+  "bytes": 255608,
+  "clips": [
+   "roll",
+   "bump"
+  ],
+  "fur": false
+ },
+ "ceiling-fan": {
+  "tris": 21740,
+  "bytes": 507512,
+  "clips": [
+   "spin",
+   "capacitor"
+  ],
+  "fur": false
+ },
+ "fan-capacitor": {
+  "tris": 2524,
+  "bytes": 97636,
+  "clips": [
+   "connect",
+   "hop"
+  ],
+  "fur": false
+ },
+ "fan-motor": {
+  "tris": 12916,
+  "bytes": 1007564,
+  "clips": [
+   "run",
+   "apart"
+  ],
+  "fur": false
+ },
+ "electric-train-engine": {
+  "tris": 2580,
+  "bytes": 165424,
+  "clips": [
+   "raise",
+   "drive"
+  ],
+  "fur": false
+ },
+ "pantograph": {
+  "tris": 508,
+  "bytes": 90516,
+  "clips": [
+   "raise",
+   "ride"
+  ],
+  "fur": false
+ },
+ "pantograph-strip": {
+  "tris": 620,
+  "bytes": 117684,
+  "clips": [
+   "zigzag",
+   "straight"
+  ],
+  "fur": false
+ },
+ "overhead-wire-mast": {
+  "tris": 788,
+  "bytes": 56608,
+  "clips": [
+   "pull",
+   "shake"
+  ],
+  "fur": false
+ },
+ "zigzag-train-wire": {
+  "tris": 3876,
+  "bytes": 516160,
+  "clips": [
+   "stagger",
+   "shake"
+  ],
+  "fur": false
  }
 }

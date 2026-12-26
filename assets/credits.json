@@ -139,5 +139,23 @@
   ],
   "license": "CC0",
   "url": "https://polyhaven.com/a/qwantani_late_afternoon_puresky"
+ },
+ "forest_leaves_02": {
+  "type": "texture",
+  "name": "Forest Leaves 02",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "license": "CC0",
+  "url": "https://polyhaven.com/a/forest_leaves_02"
+ },
+ "people": {
+  "type": "model",
+  "name": "Ultimate Animated Character Pack (Worker Male, Casual Male, Casual Female), recoloured",
+  "authors": [
+   "Quaternius"
+  ],
+  "license": "CC0",
+  "url": "https://quaternius.com"
  }
 }
