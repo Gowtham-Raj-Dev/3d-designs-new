@@ -315,5 +315,357 @@
    "pull"
   ],
   "fur": false
+ },
+ "kallanai-dam": {
+  "tris": 12888,
+  "bytes": 2278108,
+  "clips": [
+   "flow",
+   "build"
+  ],
+  "fur": false
+ },
+ "stone-raft": {
+  "tris": 5796,
+  "bytes": 1458356,
+  "clips": [
+   "float",
+   "drop"
+  ],
+  "fur": false
+ },
+ "iron-pillar": {
+  "tris": 8360,
+  "bytes": 547020,
+  "clips": [
+   "shield",
+   "fence"
+  ],
+  "fur": false
+ },
+ "qutb-minar": {
+  "tris": 8308,
+  "bytes": 819476,
+  "clips": [
+   "build",
+   "apart"
+  ],
+  "fur": false
+ },
+ "iron-forge": {
+  "tris": 3048,
+  "bytes": 939916,
+  "clips": [
+   "strike",
+   "stack"
+  ],
+  "fur": false
+ },
+ "yakhchal": {
+  "tris": 24296,
+  "bytes": 1057200,
+  "clips": [
+   "open",
+   "load"
+  ],
+  "fur": false
+ },
+ "ice-blocks": {
+  "tris": 5164,
+  "bytes": 603156,
+  "clips": [
+   "stack",
+   "melt"
+  ],
+  "fur": false
+ },
+ "ice-pool": {
+  "tris": 3156,
+  "bytes": 578184,
+  "clips": [
+   "freeze",
+   "cut"
+  ],
+  "fur": false
+ },
+ "date-palm": {
+  "tris": 5008,
+  "bytes": 607052,
+  "clips": [
+   "sway",
+   "wind"
+  ],
+  "fur": false
+ },
+ "desert-house": {
+  "tris": 1244,
+  "bytes": 592776,
+  "clips": [
+   "door",
+   "roof"
+  ],
+  "fur": false
+ },
+ "dragon-seismoscope": {
+  "tris": 42456,
+  "bytes": 1082844,
+  "clips": [
+   "drop",
+   "inside"
+  ],
+  "fur": false
+ },
+ "dragon-and-toad": {
+  "tris": 6474,
+  "bytes": 345388,
+  "clips": [
+   "drop",
+   "chomp"
+  ],
+  "fur": false
+ },
+ "bronze-toad": {
+  "tris": 2448,
+  "bytes": 58552,
+  "clips": [
+   "catch",
+   "hop"
+  ],
+  "fur": false
+ },
+ "han-hall": {
+  "tris": 9364,
+  "bytes": 551460,
+  "clips": [
+   "doors",
+   "roof"
+  ],
+  "fur": false
+ },
+ "great-pyramid": {
+  "tris": 11028,
+  "bytes": 1541208,
+  "clips": [
+   "build",
+   "apart"
+  ],
+  "fur": false
+ },
+ "wet-sand-grains": {
+  "tris": 40656,
+  "bytes": 844360,
+  "clips": [
+   "water",
+   "crumble"
+  ],
+  "fur": false
+ },
+ "konark-wheel": {
+  "tris": 19766,
+  "bytes": 810984,
+  "clips": [
+   "time",
+   "spin"
+  ],
+  "fur": false
+ },
+ "konark-temple": {
+  "tris": 35080,
+  "bytes": 2509676,
+  "clips": [
+   "ride",
+   "horses"
+  ],
+  "fur": false
+ },
+ "stone-horse": {
+  "tris": 2004,
+  "bytes": 365284,
+  "clips": [
+   "gallop",
+   "rear"
+  ],
+  "fur": false
+ },
+ "temple-gopuram": {
+  "tris": 28736,
+  "bytes": 1753516,
+  "clips": [
+   "doors",
+   "build"
+  ],
+  "fur": false
+ },
+ "stone-chariot": {
+  "tris": 20636,
+  "bytes": 778828,
+  "clips": [
+   "roll",
+   "apart"
+  ],
+  "fur": false
+ },
+ "musical-pillar-hall": {
+  "tris": 14352,
+  "bytes": 1267100,
+  "clips": [
+   "roof",
+   "play"
+  ],
+  "fur": false
+ },
+ "temple-bell": {
+  "tris": 5424,
+  "bytes": 256696,
+  "clips": [
+   "ring",
+   "sway"
+  ],
+  "fur": false
+ },
+ "pointing-hand": {
+  "tris": 23410,
+  "bytes": 560740,
+  "clips": [
+   "tap",
+   "no",
+   "turn"
+  ],
+  "fur": false
+ },
+ "chand-baori": {
+  "tris": 13500,
+  "bytes": 996476,
+  "clips": [
+   "water",
+   "apart"
+  ],
+  "fur": false
+ },
+ "deep-well": {
+  "tris": 10872,
+  "bytes": 1190172,
+  "clips": [
+   "draw",
+   "dry"
+  ],
+  "fur": false
+ },
+ "water-pot": {
+  "tris": 9664,
+  "bytes": 278284,
+  "clips": [
+   "pour",
+   "turn"
+  ],
+  "fur": false
+ },
+ "wootz-crucible": {
+  "tris": 16392,
+  "bytes": 678964,
+  "clips": [
+   "open",
+   "fill"
+  ],
+  "fur": false
+ },
+ "wootz-ingot": {
+  "tris": 6556,
+  "bytes": 437288,
+  "clips": [
+   "open",
+   "turn"
+  ],
+  "fur": false
+ },
+ "crucible-furnace": {
+  "tris": 35908,
+  "bytes": 1822896,
+  "clips": [
+   "blow",
+   "burn"
+  ],
+  "fur": false
+ },
+ "skin-bellows": {
+  "tris": 2052,
+  "bytes": 652600,
+  "clips": [
+   "blow",
+   "fast"
+  ],
+  "fur": false
+ },
+ "hammer-and-tongs": {
+  "tris": 1964,
+  "bytes": 649704,
+  "clips": [
+   "strike",
+   "grip"
+  ],
+  "fur": false
+ },
+ "spice-route-ship": {
+  "tris": 18628,
+  "bytes": 1180040,
+  "clips": [
+   "sail",
+   "turn"
+  ],
+  "fur": false
+ },
+ "covered-drain": {
+  "tris": 6872,
+  "bytes": 1358392,
+  "clips": [
+   "open",
+   "flow"
+  ],
+  "fur": false
+ },
+ "indus-street": {
+  "tris": 4272,
+  "bytes": 1362136,
+  "clips": [
+   "drains",
+   "roofs"
+  ],
+  "fur": false
+ },
+ "brick-kiln": {
+  "tris": 9686,
+  "bytes": 1315824,
+  "clips": [
+   "fire",
+   "stack"
+  ],
+  "fur": false
+ },
+ "ring-well": {
+  "tris": 13876,
+  "bytes": 1343260,
+  "clips": [
+   "open",
+   "rings"
+  ],
+  "fur": false
+ },
+ "clay-well-rings": {
+  "tris": 6480,
+  "bytes": 353548,
+  "clips": [
+   "lock",
+   "turn"
+  ],
+  "fur": false
+ },
+ "coconut-palm": {
+  "tris": 5462,
+  "bytes": 613100,
+  "clips": [
+   "sway",
+   "drop"
+  ],
+  "fur": false
  }
 }
