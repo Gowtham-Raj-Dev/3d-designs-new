@@ -2,8 +2,9 @@
 <meta charset="utf-8">
 <title>Build</title>
 <link rel="icon" href="data:,">
+<script>globalThis.ASSET_BASE = "/public/";</script>
 <script type="importmap">
-{ "imports": { "three": "../vendor/three.module.js", "three/addons/": "../vendor/addons/", "/core.js": "../js/core.js", "/kit/": "../js/kit/" } }
+{ "imports": { "three": "../node_modules/three/build/three.module.js", "three/addons/": "../node_modules/three/examples/jsm/", "/core.js": "../js/core.js", "/kit/": "../js/kit/" } }
 </script>
 <canvas id="c" style="width:640px;height:640px"></canvas>
 <script type="module">
@@ -14,7 +15,7 @@ import { Viewer } from "../js/viewer.js";
 import { toGLB } from "../js/glb.js";
 
 const V = new Viewer(document.getElementById("c"), { dpr: 1, size: [640, 640] });
-const post = (path, body) => fetch(`../${path}`, { method: "POST", body });
+const post = (path, body) => fetch(`/${path}`, { method: "POST", body });
 const find = (id) => MODELS.find((m) => m.id === id);
 window.ids = MODELS.map((m) => m.id);
 

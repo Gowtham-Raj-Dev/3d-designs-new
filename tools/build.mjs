@@ -1,5 +1,5 @@
 /**
- * Makes the grid picture (thumbs/), the download (models/*.glb) and models/manifest.json for the models named,
+ * Makes, in public/, the grid picture (thumbs/), the download (models/*.glb) and models/manifest.json for the models named,
  * or for all of them:
  *   node tools/build.mjs                 all models
  *   node tools/build.mjs penguin tomato  only these
@@ -22,9 +22,9 @@ const puppeteer = createRequire(FROM)("puppeteer-core");
 const args = process.argv.slice(2), onlyThumbs = args.includes("--thumbs"), want = args.filter((a) => !a.startsWith("--"));
 
 const server = await serve(0, (file, bytes) => {
-  if (/^(thumbs|models)\/[\w-]+\.(webp|glb)$/.test(file)) fs.writeFileSync(path.join(ROOT, file), bytes);
+  if (/^(thumbs|models)\/[\w-]+\.(webp|glb)$/.test(file)) fs.writeFileSync(path.join(ROOT, "public", file), bytes);
   else if (CHECK && /^check\/[\w-]+\.webp$/.test(file)) fs.writeFileSync(path.join(CHECK, path.basename(file)), bytes);
-});
+}, ROOT);
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), "ulagam3d-"));
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, userDataDir: profile, protocolTimeout: 0, args: ["--no-first-run", "--mute-audio", "--ignore-gpu-blocklist", "--enable-gpu-rasterization"] });
 let bad = 0;
@@ -34,7 +34,7 @@ try {
   page.on("console", (m) => { if (["error", "warn", "warning"].includes(m.type()) && !/X4122/.test(m.text())) { bad++; console.log(m.type(), m.text().slice(0, 300)); } });
   await page.goto(`http://127.0.0.1:${server.address().port}/tools/build.html`);
   await page.waitForFunction("window.ready", { timeout: 60000 });
-  const all = await page.evaluate("window.ids"), file = path.join(ROOT, "models", "manifest.json");
+  const all = await page.evaluate("window.ids"), file = path.join(ROOT, "public", "models", "manifest.json");
   const old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {};
   const unknown = want.filter((id) => !all.includes(id));
   if (unknown.length) throw new Error(`Not in js/models.js: ${unknown.join(", ")}`);

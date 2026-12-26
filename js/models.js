@@ -1,9 +1,9 @@
 /**
  * EVERY MODEL OF THE SITE. To add one: add an entry to MODELS (see README.md), then run
  *   node tools/build.mjs <id>
- * which makes its picture (thumbs/), its GLB (models/) and its line in models/manifest.json.
+ * which makes its picture (public/thumbs/), its GLB (public/models/) and its line in public/models/manifest.json.
  *
- *   id       file name and web address (#/model/<id>), a-z 0-9 and -
+ *   id       file name and web address (/model/<id>/), a-z 0-9 and -
  *   group    one of GROUPS
  *   en       name;  about = one plain sentence;  video = key of VIDEOS
  *   make     () => { group, …parts }: builds the object. Feet at y = 0, facing +z.
@@ -21,11 +21,17 @@ import { trimFur, tufts } from "./rig.js";
 const { sin, cos, abs, exp, PI, max } = Math;
 const act = (en, dur, pose) => ({ en, dur, pose });
 
+/** The kinds, in the order of the page. Their colours are in src/app/globals.css ([data-group]). */
 export const GROUPS = [
   { id: "animals", en: "Animals" },
   { id: "characters", en: "Characters" },
   { id: "fruits", en: "Fruits" },
-  { id: "props", en: "Props" },
+  { id: "transport", en: "Transport" },
+  { id: "home", en: "Home" },
+  { id: "buildings", en: "Buildings" },
+  { id: "history", en: "History" },
+  { id: "nature", en: "Nature" },
+  { id: "science", en: "Science" },
 ];
 
 export const VIDEOS = {
@@ -249,7 +255,7 @@ const pluck = (t) => (t < 0 ? 0 : exp(-t * 1.9) * sin(t * PI * 2 * 5));
 
 const props = [
   {
-    id: "campfire", group: "props", light: 1.3, en: "Fire", about: "The fire that burned behind the cool dog, with its logs.", video: 50, make: campfire,
+    id: "campfire", group: "nature", light: 1.3, en: "Fire", about: "The fire that burned behind the cool dog, with its logs.", video: 50, make: campfire,
     actions: {
       burn: act("Burn", 2, (m, P) => licks(m, P, 0.1)),
       big: act("Big fire", 2, (m, P) => { licks(m, P, 0.17); m.fire.scale.set(1.12, 1.4 + sin(P) * 0.08, 1.12); }),
@@ -258,15 +264,15 @@ const props = [
     note: "In the GLB each flame is a still picture that stretches and shrinks. The moving fire you see here works only on the web.",
   },
   {
-    id: "balloon-2026", group: "props", light: 1.2, en: "2026 Gold Balloons", about: "The gold balloons floating behind everyone at the start of the video.", video: 50,
+    id: "balloon-2026", group: "home", light: 1.2, en: "2026 Gold Balloons", about: "The gold balloons floating behind everyone at the start of the video.", video: 50,
     make: () => balloons([["2", -1.23], ["0", -0.41], ["2", 0.41], ["6", 1.23]]), actions: balloonActions, view: [0.3, 0.05], thumb: { action: "float", p: 0 },
   },
   {
-    id: "balloon-67", group: "props", light: 1.2, en: "Six Seven Balloons", about: "The balloons that danced above the Six Seven kids.", video: 50,
+    id: "balloon-67", group: "home", light: 1.2, en: "Six Seven Balloons", about: "The balloons that danced above the Six Seven kids.", video: 50,
     make: () => balloons([["6", -0.42, foil(0xff3b4e)], ["7", 0.42, foil(0x2f7bff)]]), actions: balloonActions, view: [0.3, 0.05], thumb: { action: "float", p: 0 },
   },
   {
-    id: "train-wheel", group: "props", light: 1.9, en: "Train Wheel on Rail", about: "A wheel rolling over the small gap between two rails.", video: 24,
+    id: "train-wheel", group: "transport", light: 1.9, en: "Train Wheel on Rail", about: "A wheel rolling over the small gap between two rails.", video: 24,
     make: async () => (await import("./props/train-wheel.js")).trainWheel(),
     actions: {
       roll: act("Roll", 5, (m, P) => { const x = -cos(P) * 0.75; m.wheel.position.set(x, m.rest - 0.007 * exp(-((x / 0.05) ** 2)), 0); m.wheel.rotation.z = -x / m.R; }),
@@ -275,7 +281,7 @@ const props = [
     view: [0.55, 0.16], thumb: { action: "roll", p: 0.25 },
   },
   {
-    id: "musical-pillar", group: "props", light: 1.9, en: "Singing Stone Pillar", about: "48 slim columns carved from a single stone. Tap one and it sounds.", video: 33,
+    id: "musical-pillar", group: "history", light: 1.9, en: "Singing Stone Pillar", about: "48 slim columns carved from a single stone. Tap one and it sounds.", video: 33,
     make: async () => (await import("./props/musical-pillar.js")).musicalPillar(),
     actions: {
       tap: act("Tap one", 3, (m, P, p) => { m.outer[0].morphTargetInfluences[0] = pluck(p * 3 - 0.1); }),
@@ -285,7 +291,7 @@ const props = [
     note: "The shaking is shown slower and bigger than real life, so that you can see it.",
   },
   {
-    id: "wootz-sword", group: "props", light: 1.5, en: "Wootz Steel Sword", about: "The wavy pattern of Kodumanal steel, along the whole blade.", video: 35,
+    id: "wootz-sword", group: "history", light: 1.5, en: "Wootz Steel Sword", about: "The wavy pattern of Kodumanal steel, along the whole blade.", video: 35,
     make: async () => (await import("./props/wootz-sword.js")).wootzSword(),
     actions: {
       show: act("Lift and turn", 5, (m, P, p) => { const u = win(p, 0.04, 0.96, 0.18, 0.18); m.sword.position.y += u * 0.16; m.sword.rotation.x = ease(clamp01((p - 0.2) / 0.6)) * PI * 2; }),
@@ -294,7 +300,7 @@ const props = [
     view: [0.25, 0.2], thumb: { action: "show", p: 0 },
   },
   {
-    id: "kattumaram", group: "props", light: 1.5, en: "Kattumaram Raft", about: "Five logs tied with rope. There is no hollow to fill with water, so it doesn't sink.", video: 38,
+    id: "kattumaram", group: "transport", light: 1.5, en: "Kattumaram Raft", about: "Five logs tied with rope. There is no hollow to fill with water, so it doesn't sink.", video: 38,
     make: async () => (await import("./props/kattumaram.js")).kattumaram(),
     actions: {
       float: act("Float", 4, (m, P) => { m.boat.position.y += sin(P) * 0.05; m.boat.rotation.set(sin(P + 1) * 0.035, 0, sin(P) * 0.03); }),
@@ -303,7 +309,7 @@ const props = [
     view: [0.55, 0.2], thumb: { action: "float", p: 0 },
   },
   {
-    id: "kumizhi-sluice", group: "props", light: 1.9, en: "Kumizhi Tank Sluice", about: "A stone box on the lake bed. Lift the stone plug and water and silt flow out.", video: 39,
+    id: "kumizhi-sluice", group: "buildings", light: 1.9, en: "Kumizhi Tank Sluice", about: "A stone box on the lake bed. Lift the stone plug and water and silt flow out.", video: 39,
     make: async () => (await import("./props/kumizhi-sluice.js")).kumizhiSluice(),
     actions: {
       open: act("Open the plug", 4, (m, P, p) => { m.plug.position.y = m.down + m.lift * win(p, 0.08, 0.92, 0.25, 0.25); }),
@@ -311,7 +317,7 @@ const props = [
     view: [0.5, 0.28], thumb: { action: "open", p: 0.5 },
   },
   {
-    id: "toda-hut", group: "props", light: 1.9, en: "Toda Hut", about: "The curved grass hut of the Toda people of the Nilgiris. The door is under 3 feet tall!", video: 42,
+    id: "toda-hut", group: "buildings", light: 1.9, en: "Toda Hut", about: "The curved grass hut of the Toda people of the Nilgiris. The door is under 3 feet tall!", video: 42,
     make: async () => (await import("./props/toda-hut.js")).todaHut(),
     actions: {
       door: act("Open the door", 4, (m, P, p) => { m.plank.position.x = 0.72 * win(p, 0.08, 0.92, 0.22, 0.22); }),
@@ -320,7 +326,7 @@ const props = [
     view: [0.6, 0.2], thumb: { action: "door", p: 0 },
   },
   {
-    id: "palm-leaf", group: "props", light: 1.5, en: "Palm Leaf Book", about: "A Tirukkural verse scratched with an iron stylus, then rubbed with soot.", video: 45, glbTexture: 2048,
+    id: "palm-leaf", group: "history", light: 1.5, en: "Palm Leaf Book", about: "A Tirukkural verse scratched with an iron stylus, then rubbed with soot.", video: 45, glbTexture: 2048,
     make: async () => (await import("./props/palm-leaf.js")).palmLeaf(),
     actions: {
       write: act("Write", 6, (m, P, p) => {
@@ -336,7 +342,7 @@ const props = [
     view: [0.12, 0.62], thumb: { action: "write", p: 0.28 },
   },
   {
-    id: "bronze-lady", group: "props", light: 1.9, en: "Bronze Lamp Lady", about: "A bronze statue made the Swamimalai way, inside a clay mould.", video: 46,
+    id: "bronze-lady", group: "history", light: 1.9, en: "Bronze Lamp Lady", about: "A bronze statue made the Swamimalai way, inside a clay mould.", video: 46,
     make: async () => { const m = (await import("./props/bronze-lady.js")).bronzeLady(); m.halves.forEach((h, i) => { h.position.x = (i ? 1 : -1) * 0.25; }); return m; },
     actions: {
       open: act("Open the mould", 5, (m, P, p) => { const u = win(p, 0.1, 0.95, 0.25, 0.15); m.halves.forEach((h, i) => { h.position.x = (i ? 1 : -1) * 0.25 * u; }); }),
@@ -345,7 +351,7 @@ const props = [
     view: [0.15, 0.12], thumb: { action: "turn", p: 0 },
   },
   {
-    id: "pyramid-sled", group: "props", light: 1.5, en: "Pyramid Stone Sled", about: "The wooden sled for hauling huge stones, with water poured on the sand in front.", video: 31,
+    id: "pyramid-sled", group: "history", light: 1.5, en: "Pyramid Stone Sled", about: "The wooden sled for hauling huge stones, with water poured on the sand in front.", video: 31,
     make: async () => (await import("./props/pyramid-sled.js")).pyramidSled(),
     actions: {
       pour: act("Tip the jar", 4, (m, P, p) => { m.jar.rotation.z = -1.85 * win(p, 0.08, 0.92, 0.25, 0.25); }),

@@ -1,10 +1,10 @@
 /** The 3D viewer: one canvas, one model at a time, in soft real daylight (small CC0 skies in assets/sky). */
-import { THREE, clamp01, ease } from "/core.js";
+import { THREE, asset, clamp01, ease } from "/core.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { HDRLoader } from "three/addons/loaders/HDRLoader.js";
 import { buildModel } from "./rig.js";
 
-const SKY = new URL("../assets/sky/", import.meta.url).href;
+const SKY = asset("sky/");
 /** Where the sun stands in each sky picture, its colour, and how the picture is lit here. */
 const SKIES = {
   day: { dir: [0.554, 0.742, 0.378], color: [1, 0.99, 0.93], sun: 3.2, env: 1.25, exposure: 0.92, floor: 0xb9c59a },
@@ -179,7 +179,10 @@ export class Viewer {
     if (soft && this.rig && this.action) {
       this.from = this.rig.nodes.map((o) => ({ p: o.position.clone(), q: o.quaternion.clone(), s: o.scale.clone(), w: o.morphTargetInfluences?.[0] }));
       this.blend = 0;
-    } else this.blend = 1;
+    } else {
+      this.blend = 1;
+      this.from = null; // it belongs to the parts of another model
+    }
     this.action = key;
     this.time = 0;
     if (!soft && this.rig) this.pose();
@@ -212,7 +215,7 @@ export class Viewer {
   draw() { this.renderer.render(this.scene, this.camera); }
   loop(now) {
     this.raf = requestAnimationFrame(this.loop);
-    const dt = Math.min(0.1, (now - this.last) / 1000);
+    const dt = Math.min(0.1, Math.max(0, now - this.last) / 1000); // the first frame can be older than start()
     this.last = now;
     if (!this.rig) return;
     this.resize();

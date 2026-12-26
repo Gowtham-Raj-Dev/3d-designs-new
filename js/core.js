@@ -1,10 +1,13 @@
 /**
  * The small set of helpers the 3D code expects from "/core.js" (the video engine has a bigger one).
- * index.html's import map points "/core.js" here, so files copied from the video project work unchanged.
+ * tsconfig.json (paths) and the import map of tools/build.html point "/core.js" here, so files copied from the video
+ * project work unchanged.
  */
 import * as THREE from "three";
 
 export { THREE };
+/** Address of a file in public/assets. The page sets ASSET_BASE before it loads the 3D code. */
+export const asset = (path) => `${globalThis.ASSET_BASE ?? "/"}assets/${path}`;
 export const V3 = THREE.Vector3;
 export const V2 = THREE.Vector2;
 export const clamp01 = (x) => Math.min(1, Math.max(0, x));

@@ -5,10 +5,10 @@
  * pbr() and metal() only note which photo they want. dress(object) then loads the photos that the object
  * really uses, so a page never downloads textures of other models. Photos: Poly Haven, CC0 (assets/credits.json).
  */
-import { THREE } from "/core.js";
+import { THREE, asset } from "/core.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
-const BASE = new URL("../../assets/tex/", import.meta.url).href;
+const BASE = asset("tex/");
 const loader = new THREE.TextureLoader();
 const TEX = new Map();
 
