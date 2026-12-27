@@ -22,6 +22,7 @@ import { MODELS_A, VIDEOS_A } from "./models-a.js";
 import { MODELS_B, VIDEOS_B } from "./models-b.js";
 import { MODELS_C, VIDEOS_C } from "./models-c.js";
 import { MODELS_NY } from "./models-ny.js";
+import { MODELS_SIGNS, VIDEOS_SIGNS } from "./models-signs.js";
 
 const { sin, cos, abs, exp, PI, max } = Math;
 const act = (en, dur, pose) => ({ en, dur, pose });
@@ -30,6 +31,7 @@ export const VIDEOS = {
   ...VIDEOS_A,
   ...VIDEOS_B,
   ...VIDEOS_C,
+  ...VIDEOS_SIGNS,
   24: "Why do trains go clickety-clack?",
   31: "Why pour water on sand to build a pyramid?",
   33: "Can the stone pillars of Nellaiappar temple sing?",
@@ -362,4 +364,4 @@ function flicker(m, P) {
 }
 
 const fromShorts = [...MODELS_A, ...MODELS_B, ...MODELS_C].map(({ kind, ...m }) => ({ ...m, group: m.group !== "props" ? m.group : kind === "people" ? "characters" : kind }));
-export const MODELS = [...animals, ...characters, ...fruits, ...MODELS_NY, ...props, ...fromShorts];
+export const MODELS = [...animals, ...characters, ...fruits, ...MODELS_NY, ...MODELS_SIGNS, ...props, ...fromShorts];
