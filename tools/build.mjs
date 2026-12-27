@@ -4,6 +4,7 @@
  *   node tools/build.mjs                 all models
  *   node tools/build.mjs penguin tomato  only these
  *   node tools/build.mjs --thumbs penguin   the picture only
+ *   node tools/build.mjs --gobkit           the pictures of the ready-made models (their GLBs come from tools/gobkit.mjs)
  * Needs Google Chrome and puppeteer-core. puppeteer-core is taken from PUPPETEER_FROM (a package.json next to a
  * node_modules that has it); without it, from the three-d-models project beside this one.
  */
@@ -20,6 +21,7 @@ const CHROME = process.env.CHROME ?? "C:/Program Files/Google/Chrome/Application
 const CHECK = process.env.CHECK_DIR; // pictures of the reloaded GLBs go here, if set
 const puppeteer = createRequire(FROM)("puppeteer-core");
 const args = process.argv.slice(2), onlyThumbs = args.includes("--thumbs"), want = args.filter((a) => !a.startsWith("--"));
+let ready = [];
 
 const server = await serve(0, (file, bytes) => {
   if (/^(thumbs|models)\/[\w-]+\.(webp|glb)$/.test(file)) fs.writeFileSync(path.join(ROOT, "public", file), bytes);
@@ -40,6 +42,7 @@ async function fresh() {
 }
 try {
   await fresh();
+  ready = await page.evaluate("window.glbs");
   const all = await page.evaluate("window.ids"), file = path.join(ROOT, "public", "models", "manifest.json");
   const old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {};
   const unknown = want.filter((id) => !all.includes(id));
@@ -48,7 +51,7 @@ try {
     const t = await page.evaluate((x) => window.thumb(x), id);
     let line = `${id}: picture, built in ${t.ms} ms`;
     if (t.still.length) throw new Error(`nothing moves in ${t.still}`);
-    if (!onlyThumbs) {
+    if (!onlyThumbs && !ready.includes(id)) {
       const g = await page.evaluate((x) => window.glb(x), id);
       if (!g.reload || g.dead.length) throw new Error(`GLB problem ${JSON.stringify(g)}`);
       old[id] = { tris: g.tris, bytes: g.bytes, clips: g.clips, fur: g.fur };
@@ -59,7 +62,7 @@ try {
     if (trouble.length) throw new Error(trouble.join(" | ").slice(0, 400));
     console.log(line);
   }
-  for (const id of want.length ? want : all) {
+  for (const id of want.length ? want : args.includes("--gobkit") ? ready : all) {
     if (used++ >= FRESH) await fresh();
     for (let attempt = 1; ; attempt++) {
       trouble = [];

@@ -13,8 +13,9 @@ export const generateStaticParams = () => models.map(({ id }) => ({ id }));
 const find = async ({ params }: Props) => { const { id } = await params; return models.find((m) => m.id === id)!; };
 
 const and = (l: string[]) => (l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} and ${l.at(-1)}`);
-const acts = (m: Model) => and(m.actions.map((a) => a.name.toLowerCase()));
+const acts = (m: Model) => { const l = m.actions.map((a) => a.name.toLowerCase()); return and(l.length > 9 ? [...l.slice(0, 7), `${l.length - 7} more`] : l); };
 const words = (m: Model) => `Free ${m.name} 3D model in GLB${m.info ? ` (${size(m.info.bytes)})` : ""} with ${m.clips === 1 ? "one animation" : `${m.clips} animations`}: ${acts(m)}. ${m.about}`;
+const GOBKIT = { "@type": "Organization", name: "Gobkit", url: "https://gobkit.com" };
 function title(m: Model) {
   for (const t of [`${m.name} 3D Model – Free GLB Download | 3D Designs`, `${m.name} 3D Model – Free GLB | 3D Designs`]) if (t.length <= 62) return t;
   return `${m.name} 3D Model – Free GLB`;
@@ -40,7 +41,7 @@ export default async function ModelPage(props: Props) {
         crumbs(["Home", "/"], ["Models", "/models/"], [m.kind, `/category/${m.group}/`], [m.name, path]),
         {
           "@type": "3DModel", name: `${m.name} 3D model`, description: words(m), url: abs(path), image: [abs(`/og/${m.id}.jpg`), abs(`/thumbs/${m.id}.webp`)], genre: m.kind,
-          isAccessibleForFree: true, license: abs("/license/"), creator: { "@id": BRAND.id, "@type": "Organization", name: BRAND.name, url: BRAND.url },
+          isAccessibleForFree: true, license: m.play ? "https://creativecommons.org/publicdomain/zero/1.0/" : abs("/license/"), creator: m.play ? GOBKIT : { "@id": BRAND.id, "@type": "Organization", name: BRAND.name, url: BRAND.url },
           ...(m.info && { encoding: [{ "@type": "MediaObject", contentUrl: abs(`/models/${m.id}.glb`), encodingFormat: "model/gltf-binary", contentSize: size(m.info.bytes) }] }),
         },
       ] }} />
@@ -50,7 +51,8 @@ export default async function ModelPage(props: Props) {
         <section className="use">
           <div>
             <h2>What is in the file</h2>
-            <p>The download is one GLB with the {m.name} model, its materials and {m.clips === 1 ? "one looping animation" : `${m.clips} looping animations`}: {acts(m)}.{m.info ? ` It has ${m.info.tris.toLocaleString("en-US")} triangles and takes ${size(m.info.bytes)}.` : ""}</p>
+            <p>The download is one GLB with the {m.name} model, its materials and {m.clips === 1 ? "one looping animation" : `${m.clips} ${m.play ? "" : "looping "}animations`}: {acts(m)}.{m.info ? ` It has ${m.info.tris.toLocaleString("en-US")} triangles and takes ${size(m.info.bytes)}.` : ""}</p>
+            {m.play && <p>This model was made by <a href="https://gobkit.com" rel="noopener">Gobkit</a> and given to everyone under CC0. We set its size, put its feet on the ground and tested every clip.</p>}
             {topics.length > 0 && <p>It is also part of {topics.map((t, n) => <span key={t.slug}>{n ? " and " : ""}<Link href={`/${t.slug}/`} prefetch={false}>{t.short}</Link></span>)}.</p>}
           </div>
           <div>

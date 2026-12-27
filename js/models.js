@@ -1,11 +1,11 @@
 /**
- * EVERY MODEL OF THE SITE (those of Shorts 16 to 49 are in models-a.js, models-b.js and models-c.js, where `kind`
+ * EVERY MODEL WE BUILT IN CODE (the ready-made ones are in js/gobkit.json; those of Shorts 16 to 49 are in models-a.js, models-b.js and models-c.js, where `kind`
  * gives the group). To add one: add an entry to MODELS (see README.md), then run
  *   node tools/build.mjs <id>
  * which makes its picture (public/thumbs/), its GLB (public/models/) and its line in public/models/manifest.json.
  *
  *   id       file name and web address (/model/<id>/), a-z 0-9 and -
- *   group    one of GROUPS
+ *   group    one of GROUPS (js/groups.js)
  *   en       name;  about = one plain sentence;  video = key of VIDEOS
  *   make     () => { group, …parts }: builds the object. Feet at y = 0, facing +z.
  *   actions  { key: act("Name", seconds, (m, P, p) => …) }: sets the parts of m for one moment.
@@ -24,19 +24,6 @@ import { MODELS_C, VIDEOS_C } from "./models-c.js";
 
 const { sin, cos, abs, exp, PI, max } = Math;
 const act = (en, dur, pose) => ({ en, dur, pose });
-
-/** The kinds, in the order of the page. Their colours are in src/app/globals.css ([data-group]). */
-export const GROUPS = [
-  { id: "animals", en: "Animals" },
-  { id: "characters", en: "Characters" },
-  { id: "fruits", en: "Fruits" },
-  { id: "transport", en: "Transport" },
-  { id: "home", en: "Home" },
-  { id: "buildings", en: "Buildings" },
-  { id: "history", en: "History" },
-  { id: "nature", en: "Nature" },
-  { id: "science", en: "Science" },
-];
 
 export const VIDEOS = {
   ...VIDEOS_A,

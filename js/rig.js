@@ -5,6 +5,7 @@
 import { THREE, hash, clamp01 } from "/core.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { dress } from "/kit/real.js";
+import { buildGlb } from "./glbrig.js";
 
 const isFur = (o) => o.isInstancedMesh && o.material.customProgramCacheKey?.() === "critter-fur";
 
@@ -55,6 +56,7 @@ export function tufts(furGroup, { count = 420, len = 0.13, width = 0.034, color 
 }
 
 export async function buildModel(entry) {
+  if (entry.glb) return buildGlb(entry);
   const m = await entry.make();
   await dress(m.group);
   const root = new THREE.Group();

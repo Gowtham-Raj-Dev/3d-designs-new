@@ -53,7 +53,7 @@ export function Footer() {
             ))}
           </div>
         </nav>
-        <p className="made">Made by <a href={AUTHOR.url}>{AUTHOR.name}</a> at <a href={BRAND.url} data-cl-keep>{BRAND.name}</a>. Stone, wood and sky photos by <a href="https://polyhaven.com" rel="noopener">Poly Haven</a> (CC0).</p>
+        <p className="made">Made by <a href={AUTHOR.url}>{AUTHOR.name}</a> at <a href={BRAND.url} data-cl-keep>{BRAND.name}</a>. Many characters by <a href="https://gobkit.com" rel="noopener">Gobkit</a> (CC0). Stone, wood and sky photos by <a href="https://polyhaven.com" rel="noopener">Poly Haven</a> (CC0).</p>
       </div>
     </footer>
   );

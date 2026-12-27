@@ -1,4 +1,4 @@
-import { kinds, models } from "@/lib/catalog";
+import { builtCount, kinds, models, readyCount } from "@/lib/catalog";
 import { abs, HOME_TEXT, NAME, size } from "@/lib/site";
 import { TOPICS } from "@/lib/topics";
 
@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 export function GET() {
   const lines = [
     `# ${NAME} by CodeLove`, "", `> ${HOME_TEXT}`, "",
-    `${models.length} original models. Each GLB (glTF 2.0 binary) holds the mesh, the materials and named, looping animation clips, with no extra decoder needed. Free for personal and commercial use, credit optional.`,
+    `${models.length} models: ${builtCount} built in code by CodeLove and ${readyCount} made by Gobkit (CC0 1.0). Each GLB (glTF 2.0 binary) holds the mesh, the materials and named animation clips, with no extra decoder needed. Free for personal and commercial use, credit optional.`,
     `Direct download: ${abs("/models/")}<id>.glb`, "",
     "## Pages", `- [All models](${abs("/models/")}): search with ?q=word`, `- [Licence](${abs("/license/")})`, "",
     "## Topics", ...TOPICS.map((t) => `- [${t.title}](${abs(`/${t.slug}/`)}): ${t.meta}`), "",

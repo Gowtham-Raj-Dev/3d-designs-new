@@ -1,0 +1,435 @@
+# The words for the ready-made models from Gobkit (https://gobkit.com, CC0 1.0). One line each:
+#   file name in the Gobkit packs | name on this site (its id is made from it) | one plain sentence
+# [group] is one of GROUPS in js/groups.js. After a change: node tools/gobkit.mjs (see README.md).
+
+[animals]
+corgi|Little Corgi|A cream and white corgi with big eyes, pointed ears and very short legs.
+chihuahua|Chihuahua|A tiny tan dog whose ears are almost as big as its head.
+dingo|Dingo|The wild dog of Australia, sandy brown with a long muzzle.
+fox|Fox|An orange fox with a white face, black paws and a bushy tail.
+red|Red Panda|A rust-red forest animal with white cheek marks and a round, curious face.
+squirrel|Red Squirrel|A red squirrel with tufted ears and a big curled tail.
+capegroundsquirrel|Cape Ground Squirrel|A brown squirrel of southern Africa that uses its tail as a sunshade.
+chinchilla|Chinchilla|A soft grey rodent from the Andes with large round ears.
+marmot|Marmot|A stout mountain rodent that whistles to warn its family.
+hedgehog|Hedgehog|A round hedgehog with a coat of brown spines and a pale face.
+hare|Hare|A brown hare with long black-tipped ears, always ready to run.
+rat|Rat|A blue-grey rat with pink ears and a pink nose.
+mole|Mole|A grey mole with a pink nose and broad paws made for digging.
+bat|Bat|A little yellow bat with tall purple ears and small wings.
+beaver|Beaver|A brown beaver with two big front teeth and a flat tail.
+chubbybeaver|Chubby Beaver|A rounder, heavier beaver that looks pleased with its dam.
+platypus|Platypus|The egg-laying mammal of Australia, with a duck-like bill and a beaver-like tail.
+koala|Koala|A grey koala with fluffy ears and a large black nose.
+tasmaniandevil|Tasmanian Devil|A small black hunter from Tasmania with a big mouth and a bigger temper.
+aye-aye|Aye-aye|A night lemur from Madagascar with huge ears and long fingers.
+tarsier|Tarsier|A tiny night primate that can turn its head almost right round.
+proboscismonkey|Proboscis Monkey|A monkey from Borneo, famous for its long hanging nose.
+babygorilla|Baby Gorilla|A young gorilla that throws both arms in the air to look big.
+elephant|Cartoon Elephant|A round grey elephant with pink ears and a short trunk.
+rhino|Rhino|A blue-grey rhinoceros with a horn on its nose and a solid walk.
+hippo|Hippo|A big brown hippopotamus with a wide mouth and tiny ears.
+lion|Lion|A golden lion with a chunky mane and a friendly face.
+tiger|Tiger|An orange tiger with black stripes, white cheeks and a raised tail.
+sumatrantiger|Sumatran Tiger|A golden tiger with black marks, named after the smallest tigers alive, from Sumatra.
+zebra|Zebra|A black and white zebra with a stiff striped mane.
+zebrafoal|Zebra Foal|A young zebra whose stripes are still brown.
+eland|Eland|A large African antelope with straight, spiral-ridged horns.
+doe|Doe|A light brown female deer with wide ears and no antlers.
+skulldeer|Skull Deer|A dark deer with a pale, skull-like face, good for a spooky forest.
+mouflon|Mouflon|A wild sheep with a red-brown coat and long curved horns.
+merinoram|Merino Ram|A cream ram with thick wool and curled brown horns.
+sheep|Sheep|A white woolly sheep with a grey face.
+blacksheep|Black Sheep|The odd one of the flock: dark wool and big curled horns.
+lamb|Lamb|A small white lamb with a pink nose and floppy ears.
+goat|Goat|A cream goat with yellow horns and a stubborn look.
+bull|Bull|A dark brown bull with short horns and a ring through its nose.
+calf|Calf|A young white cow with a pink nose, still learning to stand still.
+holsteincow|Holstein Cow|The black and white dairy cow, with a pink nose.
+highlandcow|Highland Cow|A shaggy orange cow from Scotland with hair over its eyes and wide horns.
+pig|Pig|A plain pink pig with a round snout.
+piglet|Piglet|A small pale piglet with big pink ears.
+spottedpig|Spotted Pig|A brown farm pig with a pink snout and spots.
+boar|Boar|A red-brown boar with small tusks and a rough back.
+wildboar|Wild Boar|A grey-brown wild boar with long tusks and a bristly neck.
+palominohorse|Palomino Horse|A golden horse with a white mane.
+poitoudonkey|Poitou Donkey|A shaggy brown donkey from France with very long ears.
+glassfrog|Glass Frog|A bright green frog whose real cousins have see-through bellies.
+
+[birds]
+eagle|Eagle|A brown eagle with a white head and a strong yellow beak.
+owl|Owl|An orange-brown owl with a white face and wide, watchful eyes.
+barnowl|Barn Owl|A pale owl with a heart-shaped face, the quietest flyer of the farm.
+redhornedowl|Red Horned Owl|A made-up red owl with tall horn-like feathers and a badge on its chest.
+agentowl|Agent Bird|A red bird in a black hat with a name badge, clearly on a secret job.
+blue|Blue Jay|A pale blue bird with a pointed crest and dark lines round its face.
+macaw|Macaw|A red parrot with a white cheek and a strong hooked beak.
+budgie|Budgie|A small green and yellow parakeet that people love to keep.
+toucan|Toucan|A black and white bird with a huge orange and yellow beak.
+greathornbill|Great Hornbill|A forest bird of India with a yellow casque on top of its beak.
+hoopoe|Hoopoe|An orange bird with a fan-shaped crest and a long thin beak.
+kingfisher|Kingfisher|A small fishing bird that waits above the water, then dives.
+hummingbird|Hummingbird|A tiny green bird with a long beak, made to hover at a flower.
+bird-of-paradise|Bird of Paradise|A brown and green bird from New Guinea with showy yellow feathers.
+turaco|Turaco|A green African forest bird with a tall crest.
+peacock|Peacock|A blue peacock with a fan of green tail feathers.
+goldenpheasant|Golden Pheasant|A red pheasant with a golden crest, from the forests of China.
+quail|Quail|A plump ground bird with a small plume on its head.
+pigeon|Pigeon|A grey city pigeon with a green shine on its neck.
+flamingo|Flamingo|A pink flamingo with a bent black-tipped beak.
+pelican|Pelican|A white pelican with a long pouch under its beak.
+seagull|Seagull|A white and black gull that has its eye on your chips.
+frigatebird|Frigatebird|A black sea bird whose throat swells into a red balloon.
+razorbill|Razorbill|A black and white sea bird with a thick, blunt beak.
+puffin|Puffin|A black and white sea bird with a bright orange beak.
+penguin|Cartoon Penguin|A round blue-black penguin with a white face and a waddling walk.
+rockhopperpenguin|Rockhopper Penguin|A penguin with long yellow eyebrows that hops from rock to rock.
+ostrich|Ostrich|The largest bird alive: it can't fly, but it runs very fast.
+kiwi|Kiwi|A brown bird from New Zealand with a long beak and almost no wings.
+duck|Duck|A yellow-green duck with an orange beak, ready for the pond.
+goose|Goose|A white goose with an orange beak and strong opinions.
+blueswan|Blue Swan|A pale blue swan with an orange beak and a small crest.
+chick|Chick|A yellow chick that has just come out of its egg.
+rooster|Rooster|A white rooster with a red comb, first to wake up on the farm.
+brahmachicken|Brahma Chicken|A big white chicken with a red comb and a black collar.
+sebrightbantam|Sebright Bantam|A small golden chicken whose feathers have dark edges.
+
+[sea]
+whale|Blue Whale|A bright blue whale with a wide smile.
+narwhal|Narwhal|An Arctic whale with one long spiral tusk.
+shark|Shark|A blue shark with a tall fin, gills and a row of small teeth.
+manatee|Manatee|A slow grey sea cow that eats plants all day.
+seal|Seal|A smooth pale seal with whiskers and dark eyes.
+seaotter|Sea Otter|A brown otter that floats on its back and opens shells with stones.
+jellyfish|Jellyfish|A light blue jellyfish that pulses along on soft arms.
+anglerfish|Anglerfish|A deep-sea fish that carries its own glowing lamp to bring food closer.
+fugu|Fugu Pufferfish|A dark, round pufferfish covered in small spikes.
+bluetang|Blue Tang|A bright blue reef fish with dark blue fins.
+moorishidol|Moorish Idol|A black, white and yellow reef fish with a long trailing fin.
+parrotfish|Parrotfish|A green and pink reef fish that bites coral with its beak.
+sweetlips|Sweetlips|A white fish with thick orange lips and yellow fins.
+archerfish|Archerfish|A silver fish that knocks insects down with a jet of water.
+elephantnosefish|Elephantnose Fish|A purple river fish that feels its way with a long, trunk-like chin.
+gruntsculpin|Grunt Sculpin|A small yellow fish that walks over the sea floor on its fins.
+largemouthbass|Largemouth Bass|A green lake fish, a favourite of anglers.
+sturgeon|Sturgeon|A grey, armoured river fish from a family older than most dinosaurs.
+sawfish|Sawfish|A brown ray with a long snout edged with teeth, like a saw.
+chimaera|Chimaera Ghost Shark|A pale deep-sea relative of the sharks, also called a ghost shark.
+
+[insects]
+bee|Honey Bee|A round yellow bee with black stripes and quick little wings.
+scorpion|Scorpion|An orange scorpion with two claws and a raised sting.
+antlionlarva|Antlion Larva|A sand trapper that digs a pit and waits for ants to slide in.
+aphid|Aphid|A soft green plant louse, small enough to sit on a leaf vein.
+beetlegrub|Beetle Grub|A curled white grub, the baby stage of a beetle.
+clickbeetle|Click Beetle|A slim beetle that snaps its body to flip back on its feet.
+cockroach|Cockroach|A flat brown cockroach with long feelers, as quick as you remember.
+cranefly|Crane Fly|A fly with a thin body and legs that look far too long.
+divingbeetle|Diving Beetle|A green water beetle that carries its own bubble of air.
+dungbeetle|Dung Beetle|A black beetle that rolls a ball bigger than itself.
+earwig|Earwig|A slim brown insect with a pair of pincers at the back.
+flea|Flea|A tiny jumper that can leap many times its own height.
+giantwaterbug|Giant Water Bug|A flat brown hunter of ponds with strong front legs.
+giraffeweevil|Giraffe Weevil|A black weevil from Madagascar with a very long neck and red wings.
+hawkmoth|Hawk Moth|A fast moth that hovers at flowers like a hummingbird.
+herculesbeetle|Hercules Beetle|One of the longest beetles in the world, with a horn like a pair of tongs.
+hoverfly|Hoverfly|A harmless fly that dresses like a wasp and hangs still in the air.
+katydid|Katydid|A green, leaf-like cricket that sings on summer nights.
+lacewing|Lacewing|A light green insect with clear, net-like wings.
+leafinsect|Leaf Insect|An insect that looks so much like a leaf that birds pass it by.
+leafcutterant|Leafcutter Ant|A red ant that carries a piece of leaf home over its head.
+mayfly|Mayfly|A pale insect that lives as an adult for about a day.
+molecricket|Mole Cricket|A brown cricket with front legs shaped like shovels.
+orchidmantis|Orchid Mantis|A pink and white mantis that hides by looking like a flower.
+silverfish|Silverfish|A small silver insect that loves old books and damp corners.
+soldiertermite|Soldier Termite|The guard of a termite nest, with a big head and strong jaws.
+stickinsect|Stick Insect|A thin brown insect that passes for a twig.
+swallowtail|Swallowtail Butterfly|A black and yellow butterfly with a small tail on each back wing.
+tigerbeetle|Tiger Beetle|A green beetle, one of the fastest runners among insects.
+tortoisebeetle|Tortoise Beetle|A golden beetle that pulls its legs under a clear shell.
+treehopper|Treehopper|A green insect with a thorn-shaped back, tipped in red.
+waterstrider|Water Strider|A thin black insect that walks on the skin of the water.
+acornweevil|Acorn Weevil|A brown weevil that drills into acorns with its long snout.
+asianlonghornedbeetle|Asian Longhorned Beetle|A black beetle with white spots and banded feelers longer than its body.
+asianladybeetle|Asian Lady Beetle|An orange ladybird with black spots and a pale collar.
+atlasbeetle|Atlas Beetle|A dark beetle from Southeast Asia with three horns.
+cardinalbeetle|Cardinal Beetle|A black beetle with bright red wing covers.
+caucasusbeetle|Caucasus Beetle|A large horned beetle from Asia, a strong wrestler.
+deerhornedflowerbeetle|Deer Horned Flower Beetle|A pale flower beetle with red-brown horns like small antlers.
+elephantbeetle|Elephant Beetle|A heavy brown beetle whose long front horn curves up like a trunk.
+eyedclickbeetle|Eyed Click Beetle|A click beetle with two false eyes that scare birds away.
+fivehornedrhinocerosbeetle|Five Horned Rhinoceros Beetle|A black and gold beetle that carries five horns.
+flowerchafer|Flower Chafer|A shiny green beetle that visits flowers for pollen.
+giraffestagbeetle|Giraffe Stag Beetle|A stag beetle with the longest jaws of its family.
+goldenstagbeetle|Golden Stag Beetle|A stag beetle that shines like polished gold.
+golofabeetle|Golofa Beetle|A slim beetle with a tall front horn, able to take off, glide and land.
+harlequinbeetle|Harlequin Beetle|A black, red and yellow beetle with very long front legs.
+jewelbeetle|Jewel Beetle|A green and red beetle whose wing covers shine like a gem.
+leafrollingweevil|Leaf Rolling Weevil|A red and black weevil that rolls a leaf into a cradle for its egg.
+leafbeetle|Leaf Beetle|A small blue and green beetle that lives on what it eats.
+lesserstagbeetle|Lesser Stag Beetle|A plain black stag beetle with short, strong jaws.
+manticora|Manticora Beetle|A big black tiger beetle from Africa with heavy jaws.
+minotaurbeetle|Minotaur Beetle|A black beetle with three horns that point forward like a bull's.
+moonhorneddungbeetle|Moon Horned Dung Beetle|A black dung beetle with one curved horn.
+neptunebeetle|Neptune Beetle|A tall black beetle with long horns, named after the sea god.
+rainbowscarab|Rainbow Scarab|A dung beetle in shining red with one tall horn.
+rosalialonghorn|Rosalia Longhorn|A pale blue beetle with black spots and long, tufted feelers.
+rosechafer|Rose Chafer|A bright green beetle with a golden shine, often found in roses.
+sacredscarab|Sacred Scarab|The black beetle that ancient Egypt linked with the rising sun.
+spottedcucumberbeetle|Spotted Cucumber Beetle|A dark beetle with yellow-green marks, no friend of the vegetable garden.
+titanbeetle|Titan Beetle|A giant brown beetle from the Amazon with jaws that can snap a pencil.
+twentyeightspotladybird|Twenty-eight Spot Ladybird|An orange ladybird with 28 spots that eats leaves instead of aphids.
+
+[dinosaurs]
+trex|T. rex|An orange Tyrannosaurus with a huge head, tiny arms and a heavy step.
+triceratops|Triceratops|A plant eater with three horns and a bony frill round its neck.
+stegosaurus|Stegosaurus|A slow plant eater with plates along its back and spikes on its tail.
+spinosaurus|Spinosaurus|A long-snouted hunter with a tall sail on its back.
+carnotaurus|Carnotaurus|A fast meat eater with two short horns above its eyes.
+ankylosaurus|Ankylosaurus|A green, armoured dinosaur with a bony club at the end of its tail.
+pachycephalosaurus|Pachycephalosaurus|A two-legged dinosaur with a thick dome on its skull.
+oviraptor|Oviraptor|A blue, bird-like dinosaur with a crest and a feathered tail.
+pterodactylus|Pterodactylus|A small flying reptile that lived beside the dinosaurs.
+plesiosaurus|Plesiosaurus|A sea reptile with a long neck and four paddles.
+
+[people]
+cashier|Cashier|A shop cashier in a green cap and apron with a barcode scanner.
+stockclerk|Stock Clerk|A supermarket worker carrying a box to the shelf.
+storemanager|Store Manager|The person who runs the shop floor, with a megaphone and a checklist.
+grandmashopper|Grandma Shopper|A grandmother in glasses with a full shopping basket.
+schoolkid|Schoolkid with Snack|A pupil in uniform with a rice ball and a cold drink.
+shoplifter|Shoplifter|A masked thief in a striped shirt, caught with a snack.
+officelady|Office Lady|An office worker with a badge, a coffee and a tablet.
+foodcourier|Food Courier|A food delivery rider in a green helmet with a packed lunch.
+accountant|Accountant|A grey-haired accountant with glasses, a calculator and 28 different moves.
+companyceo|Company CEO|A white-haired boss in a dark suit who can give a full speech.
+itengineer|IT Engineer|A computer engineer in a blue shirt who types, thinks and explains.
+officeintern|Office Intern|A new office helper with a cup in each hand and a lot to learn.
+officemanager|Office Manager|A manager with a chart, able to present, point and talk.
+receptionist|Receptionist|A front desk worker with a headset who greets visitors and rings the bell.
+salesrep|Sales Rep|A salesperson in a blue suit and red tie who calls, texts and walks at once.
+securityguard|Security Guard|A guard in a blue uniform who patrols, salutes and uses a radio.
+officeworker|Office Worker|An office worker in a dark suit with coffee and a briefcase.
+bowtiesec_retary|Bow Tie Secretary|A secretary with a red bow tie and an open notebook.
+callcentreagent|Call Centre Agent|A phone helper in a red vest with a headset on.
+filingclerk|Filing Clerk|An office clerk carrying a thick blue file.
+hrdirector|HR Director|The head of the people team, with red glasses and a stamp.
+projectmanager|Project Manager|A manager in blue with a progress chart in hand and a deadline in mind.
+suitedcolleague|Suited Colleague|A coworker in a blue suit with a laptop under one arm.
+totebagsaleswoman|Tote Bag Saleswoman|A saleswoman in a red top with a big black tote bag.
+waterjugintern|Water Jug Intern|A tall intern in a blue shirt and red badge, the one who changes the water bottle.
+chiefsurgeon|Chief Surgeon|A surgeon in a green gown, cap and mask.
+whitecoatdoctor|White Coat Doctor|A doctor in a white coat, checking notes on the round.
+hospitaldirector|Hospital Director|The head of the hospital, with a giant syringe as a joke prop.
+wardnurse|Ward Nurse|A nurse in white and blue with a tray of medicine.
+wardorderly|Ward Orderly|A hospital helper in pale blue with a crutch in hand.
+wardpatient|Ward Patient|A bandaged patient who walks the corridor with a drip stand.
+paramedic|Paramedic|An ambulance worker in a red vest with a first aid box.
+pharmacist|Pharmacist|A pharmacist in a white coat with a large red capsule.
+firechief|Fire Chief|The chief in a white helmet, giving orders through a megaphone.
+firefighter|Firefighter|A firefighter in a red helmet with an axe.
+forcibleentryfirefighter|Forcible Entry Firefighter|The firefighter who opens locked doors, in a black number 1 helmet.
+ladderfirefighter|Ladder Firefighter|A firefighter in a yellow helmet who brings the ladder.
+extinguisheroperator|Extinguisher Operator|A fire worker in a red helmet with an extinguisher.
+rescuecaptain|Rescue Captain|A rescue leader in a red helmet with a tool for tight spots.
+waterrescuer|Water Rescuer|A rescuer in goggles with a lifebuoy, trained for rivers and floods.
+hazmattech|Hazmat Technician|A specialist in a gas mask who handles dangerous spills.
+probie|Probie Firefighter|The newest member of the fire crew, still with a small axe.
+airlinecaptain|Airline Captain|A pilot in a navy uniform and cap with a flight bag.
+cabinattendant|Cabin Attendant|A cabin crew member in navy who shows how the yellow life vest works.
+airtraveller|Air Traveller|A passenger in blue with a small orange suitcase.
+baggagehandler|Baggage Handler|An airport worker in an orange helmet and bright vest who loads the suitcases.
+customsofficer|Customs Officer|An officer in a dark uniform who checks your passport.
+rampagent|Ramp Agent|A ground worker in orange who gets a plane ready to leave.
+rampmarshaller|Ramp Marshaller|The person with bright wands who guides a plane to its gate.
+securityscreener|Airport Security Screener|An officer in blue with a hand-held metal detector.
+bluecandidate|Blue Candidate|An election candidate in a blue suit with a number 1 sash.
+bluecampaignmanager|Blue Campaign Manager|The planner of the blue team, with a megaphone.
+bluecanvasser|Blue Canvasser|A volunteer in blue who hands out leaflets from door to door.
+bluecornervolunteer|Blue Corner Volunteer|A cheerful volunteer who holds up the blue number 1 sign.
+greencandidate|Green Candidate|An election candidate in green with a number 2 sash.
+greencampaignmanager|Green Campaign Manager|The planner of the green team, with a sign for the voters.
+greencornervolunteer|Green Corner Volunteer|A volunteer who waves the green number 2 flag.
+greensupporterschair|Green Supporters Chair|The leader of the green fan club, with a megaphone.
+deliveryrider|Delivery Rider|A delivery rider in an orange helmet and goggles with a parcel.
+headchef|Head Chef|A chef in a very tall white hat with a frying pan.
+hotdogvendor|Hot Dog Vendor|A street seller in a red cap with a tray of hot dogs.
+policeofficer|Police Officer|A police officer in a blue uniform with a baton and a clear shield.
+streetmime|Street Mime|A mime in a striped shirt with a red flower on the hat.
+student|Student with Pencil|A student with a blue vest, a backpack and a giant pencil.
+farmowner|Farm Owner|A farmer in a straw hat who holds the pitchfork.
+farmhand|Farm Hand|A farm worker in a brown hat with a green watering can.
+cornharvester|Corn Harvester|A farmer in a sun hat with an armful of ripe corn.
+marketvendor|Market Vendor|A seller in a straw hat with a crate of fresh vegetables.
+pumpkingrower|Pumpkin Grower|A gardener in a straw hat with a prize pumpkin.
+shepherd|Shepherd with Crook|A shepherd in a flat cap with a long wooden crook.
+sunflowergrower|Sunflower Grower|A grower with a sunflower taller than the person holding it.
+tractordriver|Tractor Driver|A driver in a green cap who brought along a spare tyre.
+classteacher|Class Teacher|A teacher in navy with a globe for the geography lesson.
+artteacher|Art Teacher|An art teacher in a blue beret with a paint palette.
+homeroomteacher|Homeroom Teacher|A teacher in glasses and a red jacket with a pointer.
+schoolprincipal|School Principal|The head of the school, grey-haired, with a brass bell.
+schoolboy|Schoolboy|A schoolboy in a navy uniform with a paper plane.
+schoolgirl|Schoolgirl|A schoolgirl in a navy uniform with a stack of books.
+banddrummer|Band Drummer|A marching band player in a tall blue hat with a drum.
+cheerleader|Cheerleader|A cheerleader in a red uniform with a sparkling pom-pom.
+craneoperator|Crane Operator|A crane driver in a yellow helmet and ear protection with a crane hook.
+landsurveyor|Land Surveyor|A surveyor in an orange helmet with a measuring rod.
+sitebricklayer|Bricklayer|A builder in a yellow helmet with a brick and a trowel.
+sitecarpenter|Carpenter|A site carpenter in a blue helmet with a tool belt and a hammer.
+siteengineer|Site Engineer|An engineer in a striped white helmet with the building plan.
+siteforeman|Site Foreman|The person in charge of the building site, in a white helmet.
+sitepainter|House Painter|A painter in an orange helmet with a long roller.
+sitewelder|Welder|A welder in brown leather with a raised mask.
+bartender|Bartender|A bartender in a red vest with a shaker, ready to mix.
+waitress|Waitress|A waitress in a red uniform with a full tray.
+dishwasher|Dishwasher|The kitchen helper with a stack of clean white plates.
+executivechef|Executive Chef|The boss of the kitchen, in a tall hat with a covered dish.
+souschef|Sous Chef|The second in the kitchen, with a white headband and a big knife.
+pizzaiolo|Pizzaiolo|A pizza maker in a red checked apron with a pizza on the peel.
+floormanager|Restaurant Floor Manager|The manager who knows every table, in a dark suit with the menu.
+restaurantguest|Restaurant Guest|A happy guest who came mostly for the dessert.
+backpackpupil|Backpack Pupil|A little pupil in yellow with a school bag on both shoulders.
+ballkid|Ball Kid|A child in a blue cap with a red and white ball.
+bottlebaby|Bottle Baby|A baby in a blue hooded suit with a bow tie.
+bugnetgirl|Bug Net Girl|A girl in a straw hat with a red net for catching bugs.
+dinohoodkid|Dino Hood Kid|A child in a blue dinosaur hood with a red bucket.
+pinwheelgirl|Pinwheel Girl|A girl in a blue dress with a pinwheel that loves the wind.
+teddygirl|Teddy Girl|A child in yellow who takes a teddy bear everywhere.
+toytruckkid|Toy Truck Kid|A child in a propeller cap with a toy truck.
+cocoastallgirl|Cocoa Stall Girl|A seller in a red knitted hat with a mug of hot cocoa.
+firtreeseller|Fir Tree Seller|A bearded seller in a red hat with a small Christmas tree.
+giftpiledad|Gift Pile Dad|A dad in reindeer antlers with an armful of presents.
+gingerbreadbaker|Gingerbread Baker|A baker in a red beret with fresh gingerbread.
+kettlevolunteer|Kettle Volunteer|A winter volunteer who collects coins in a red kettle.
+marketcaroler|Christmas Market Caroler|A singer in a big red hood with a song sheet.
+nutcrackerbusker|Nutcracker Busker|A street drummer dressed as a nutcracker with a tall red hat.
+rinkskater|Rink Skater|A skater in a green top and red scarf with white ear muffs, steady on the ice.
+flowerseller|Flower Seller|A flower seller in teal with blossoms in the hair and a pot of tulips.
+cheesemonger|Cheesemonger|A cheese seller with a wedge-shaped hat and a wheel of cheese.
+marketbaker|Market Baker|A baker in a white hat with a tray of warm bread.
+marketcoachman|Market Coachman|A coach driver in a green top hat with a long whip.
+gemmerchant|Gem Merchant|A jewel trader in a tall green hat with a box of blue gems.
+bellhop|Bellhop|A hotel porter in a red uniform and round cap with a suitcase.
+frontdeskclerk|Front Desk Clerk|The person who hands over the room key at a hotel.
+hoteldoorman|Hotel Doorman|A doorman in a red hat who holds the umbrella for you.
+hotelguest|Hotel Guest|A guest in a white bathrobe with a do-not-disturb sign the size of a door.
+hotelhousekeeper|Hotel Housekeeper|A housekeeper in a blue dress with a feather duster.
+hotelmanager|Hotel Manager|The manager of the hotel, with a large golden key.
+poollifeguard|Pool Lifeguard|A lifeguard in a red visor with a lifebuoy.
+roomservicewaiter|Room Service Waiter|A waiter in a red jacket who brings tea to the door.
+
+[army]
+armygeneral|Army General|A general in a peaked green cap with a red and gold baton.
+armyofficer|Army Officer|An officer in a green uniform with a map.
+armysniper|Army Sniper|A soldier in a leafy green hood who keeps very still.
+combatengineer|Combat Engineer|A soldier with a wrench and a shield who builds bridges and clears roads.
+combatmedic|Combat Medic|A field medic with a red cross on the helmet.
+machinegunner|Machine Gunner|A soldier in a sand-coloured helmet with a heavy weapon.
+reconscout|Recon Scout|A light, quick soldier who goes ahead to look.
+rifleman|Rifleman|A foot soldier in a green helmet with a rifle.
+assaultteamleader|Assault Team Leader|A bearded squad leader with night vision goggles pushed up.
+blackopsoperator|Black Ops Operator|A special forces soldier in black behind a large shield.
+convictcommando|Convict Commando|A mohawked fighter with a leafy headband and a second chance.
+dropzoneparatrooper|Drop Zone Paratrooper|A paratrooper in green who has just landed.
+fieldradiooperator|Field Radio Operator|A soldier who keeps the squad in touch by radio.
+frontlinerifleman|Frontline Rifleman|A soldier in a round green helmet, first in the line.
+ghilliesniper|Ghillie Sniper|A marksman under a cloak of leaves.
+nightreconscout|Night Recon Scout|A scout in dark clothes with a headset, at work after sunset.
+bookedsuspect|Booked Suspect|A suspect holding up a number for the police photo.
+escapedconvict|Escaped Convict|A prisoner in orange with a spoon, clearly the digging tool.
+toughinmate|Tough Inmate|A big inmate in orange who has been here a while.
+highwaypatrol|Highway Patrol Officer|A road officer in a wide hat with a wanted poster.
+patrolconstable|Patrol Constable|A constable in a tall blue helmet with handcuffs.
+policechief|Police Chief|The white-haired head of the station, in full uniform.
+raidofficer|Raid Officer|A police officer in a vest, first through the door.
+stationdetective|Station Detective|A detective in blue with a magnifying glass.
+bikepatrolcop|Bike Patrol Cop|A city officer in a blue helmet who works from a bicycle.
+harborpolicechief|Harbor Police Chief|The officer in charge of the port, with a white cap.
+swatbreacher|SWAT Breacher|A special police officer with a shield and a visor.
+vicedetective|Vice Detective|A plain-clothes detective in a red bandana and sunglasses.
+powersuitenforcer|Power Suit Enforcer|A tall figure in pink glasses and a very sharp suit.
+gangkingpin|Gang Kingpin|The boss of the street, in a pink hat and jacket with a stack of cash.
+neonbiker|Neon Biker|A biker in pink with a matching helmet.
+skatelookout|Skate Lookout|A kid with two hair buns and binoculars who watches the corner on skates.
+
+[fantasy]
+king|King|A white-bearded king with a tall crown and a sceptre.
+knightcaptain|Knight Captain|A knight in steel armour with a red plume and a long sword.
+archer|Archer|An archer in a blue hood with a bow and quick hands.
+footman|Footman|A castle guard with a sword and a blue shield.
+heavywarrior|Heavy Warrior|A fighter in full plate armour with a large hammer.
+peasantmilitia|Peasant Militia|A farmer in a straw hat who went to war with a pitchfork.
+priestess|Priestess|A healer in white and gold with a tall hat.
+scout|Royal Scout|A light fighter in a blue hood, sent ahead of the army.
+courtcrossbowman|Court Crossbowman|A guard in a pink hood with a crossbow.
+courtjester|Court Jester|A joker in a pink cap with bells.
+crownedprincess|Crowned Princess|A princess in a pink dress with a golden crown.
+prince|Prince|A prince in white and gold with a jewelled crown and a sword.
+fairygodmother|Fairy Godmother|A white-haired fairy in pink with wings and a wand.
+ladyknight|Lady Knight|A knight in golden armour with pink feathers and a shield.
+palacehalberdier|Palace Halberdier|A palace guard in pink and gold with a long halberd.
+royalherald|Royal Herald|A herald who announces the king with a golden trumpet.
+axethrower|Axe Thrower|A red-haired Viking with an axe in each hand.
+berserker|Berserker|A wild fighter in a bear hood with two axes.
+boarhelmspearman|Boar Helm Spearman|A bearded Viking in a tusked helmet with a spear and a red shield.
+clansmith|Clan Smith|The Viking smith who makes and mends the clan's weapons.
+longshipcaptain|Longship Captain|An old Viking captain with a carved dragon staff.
+meadmaiden|Mead Maiden|A Viking woman with fair braids and a drinking horn.
+torchraider|Torch Raider|A Viking in a big horned helmet, ready for a night raid.
+wolfqueen|Wolf Queen|A warrior queen in a wolf helmet with a long blade.
+gongoverlord|Gong Overlord|A warlord in a red headdress with a golden gong for a shield.
+ironfanfighter|Iron Fan Fighter|A dancer and fighter in red with iron fans.
+kendoheavyweight|Kendo Heavyweight|A kendo fighter in a barred mask with a bamboo sword.
+ringboxer|Ring Boxer|A boxer in red gloves and a red head guard.
+shadowkunoichi|Shadow Kunoichi|A ninja in black and red with a throwing star.
+streetbrawler|Street Brawler|A karate fighter in black with a red headband.
+sumochampion|Sumo Champion|A sumo wrestler with a topknot, solid as a rock.
+tasselspearmaster|Tassel Spear Master|A spear fighter in red with long feathers on the helmet.
+armsdealer|Arms Dealer|A weapon seller with swords for every hero.
+potionseller|Potion Seller|A trader in a feathered hat with a flask of purple potion.
+questgranny|Quest Granny|A villager in green with round glasses who always has a task for you.
+
+[monsters]
+orcironguard|Orc Iron Guard|A heavy orc in dark iron with a hammer and a saw-edged blade.
+orclegionarcher|Orc Legion Archer|A green orc with a bow and a fur hood.
+orclegionary|Orc Legionary|A foot soldier of the orc army with a long spear.
+orclegioncommander|Orc Legion Commander|The crowned leader of the orc army, with a skull and a red cape.
+orcshieldbearer|Orc Shield Bearer|An orc who stands in front with a big red shield.
+orcwarbandchampion|Orc Warband Champion|The strongest orc of the band, in a horned helmet with an axe.
+orcwardrummer|Orc War Drummer|An orc who beats the war drum.
+orcwarshaman|Orc War Shaman|An orc magician with a skull staff and a red banner.
+orcchainbrute|Orc Chain Brute|A large orc who fights with a heavy chain.
+orcpyromancer|Orc Pyromancer|An orc fire mage with a burning torch.
+bloodirongrunt|Bloodiron Grunt|A green orc in red armour with a rough blade.
+bloodironhalberdier|Bloodiron Halberdier|A red-armoured orc with a long halberd.
+bloodironjuggernaut|Bloodiron Juggernaut|A huge orc in red plates with a spiked club.
+bloodironknight|Bloodiron Knight|An orc knight with a sword as wide as a door.
+bloodironshieldwall|Bloodiron Shieldwall|A red orc who blocks the way with a wall-sized shield.
+bloodironsmith|Bloodiron Smith|The orc who hammers out the red armour.
+cleaverbutcher|Cleaver Butcher|A Halloween butcher with a cleaver stuck in the hat.
+nightwitch|Night Witch|A small witch in a purple hat with her broom.
+pumpkinscarecrow|Pumpkin Scarecrow|A scarecrow with a grinning pumpkin head and a straw hat.
+sheetghost|Sheet Ghost|A ghost under a white bed sheet, with only the eyes showing.
+stitchedbrute|Stitched Brute|A stitched-together giant with bolts, in the spirit of old horror films.
+tombmummy|Tomb Mummy|A mummy wrapped from head to toe in old bandages.
+vampirecountess|Vampire Countess|A vampire in a purple cape with a pale face and a golden candlestick.
+werewolfcaptain|Werewolf Captain|A dark werewolf with long claws and torn clothes.
+minion-a01|Green Flyer Monster|A small green monster with one big eye and two fists that float beside it.
+minion-a02|Green Flyer Monster 2|The second form of the green flyer, wider and with longer fins.
+minion-b01|Red Rock Monster|A chunky red monster with one eye and heavy floating fists.
+minion-b02|Red Rock Monster 2|The second form of the red rock monster, taller and rounder.
+minion-c01|Yellow Dart Monster|A quick yellow monster with one eye and a pointed tail fin.
+minion-c02|Yellow Dart Monster 2|The second form of the yellow dart monster, with a slimmer fin.
+minion-d01|Purple Crystal Monster|A low purple monster with one eye that looks cut from crystal.
+minion-d02|Purple Crystal Monster 2|The second form of the purple crystal monster, taller and brighter.
+
+[robots]
+androidcommander|Android Commander|A white robot leader with a screen for a face and a hexagon hammer.
+goatneckmech|Goat Neck Mech|A mech with golden horns, a ringed body and a drill lance.
+monoeyeracer|Mono Eye Racer|A white racing robot with one red eye and a light blade.
+robocathelper|Robo Cat Helper|A cat-shaped robot with whiskers, soft paws and a smiling screen.
+tintoyrobot|Tin Toy Robot|A boxy tin robot with yellow eyes, like the wind-up toys of the 1950s.
+treadtrooperbot|Tread Trooper Bot|A small orange robot trooper with one round lens.
+trucktitan|Truck Titan|An orange robot built from a truck, with exhaust pipes on its back.
+weldarmbot|Weld Arm Bot|A round yellow work robot with a welding arm and a shield.

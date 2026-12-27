@@ -108,4 +108,116 @@ export const TOPICS: Topic[] = [
       { q: "Are the trees light enough for a game?", a: "Each model page shows the triangle count and the file size. For a whole forest, make a simpler copy in Blender for the trees far away." },
     ],
   },
+  {
+    slug: "christmas-3d-characters", short: "Christmas 3D characters", title: "Free Christmas 3D Characters",
+    meta: "Free Christmas 3D characters in GLB: a caroler, a tree seller, a gingerbread baker, a nutcracker and more, all animated. Download with no login.",
+    intro: "A whole winter market: someone sells the tree, someone bakes the gingerbread and someone carries far too many presents.",
+    text: ["All eight share one style, so you can place them together as a Christmas market scene.", "For a greeting video, let them walk in one after another, then use their special move at the end."],
+    ids: ["fir-tree-seller", "gift-pile-dad", "gingerbread-baker", "christmas-market-caroler", "nutcracker-busker", "cocoa-stall-girl", "rink-skater", "kettle-volunteer", "snowy-pine-tree"],
+    faq: [
+      { q: "Can I use them in a Christmas card or advert?", a: "Yes, for free, also for a business. For a card, turn the character on its page and save a PNG with no background." },
+    ],
+  },
+  {
+    slug: "halloween-3d-characters", short: "Halloween 3D characters", title: "Free Halloween 3D Characters",
+    meta: "Free Halloween 3D characters with animations: witch, sheet ghost, mummy, vampire, werewolf and pumpkin scarecrow. Preview and download as GLB.",
+    intro: "A witch, a ghost under a bed sheet, a mummy, a vampire and their friends. Spooky, but fine for children.",
+    text: ["Each one walks, runs, attacks and falls over, so they work as party guests or as enemies in a game.", "Try the evening sky on a model page for a quick Halloween picture."],
+    ids: ["night-witch", "sheet-ghost", "pumpkin-scarecrow", "tomb-mummy", "vampire-countess", "werewolf-captain", "stitched-brute", "cleaver-butcher", "skull-deer", "bat"],
+    faq: [
+      { q: "Are these characters too scary for kids?", a: "No. They have big eyes and toy-like shapes, with no blood." },
+    ],
+  },
+  {
+    slug: "doctor-hospital-3d-characters", short: "Doctor and hospital 3D characters", title: "Free Doctor and Hospital 3D Characters",
+    meta: "Free doctor, nurse, surgeon, paramedic and patient 3D characters in GLB with walk, idle and special animations. No login, free for any project.",
+    intro: "Surgeon, doctor, nurse, paramedic, pharmacist and the patient they all look after.",
+    text: ["Use them to explain a hospital visit to children, or to fill a clinic game with staff.", "They have the same skeleton style and size as the office and airport people, so visitors can walk in too."],
+    ids: ["white-coat-doctor", "chief-surgeon", "ward-nurse", "paramedic", "pharmacist", "ward-patient", "ward-orderly", "hospital-director", "combat-medic", "human-eye"],
+    faq: [
+      { q: "Can I use the doctor in a health video?", a: "Yes. The model is free for videos, posters and apps, also commercial ones." },
+    ],
+  },
+  {
+    slug: "school-3d-characters", short: "School and teacher 3D characters", title: "Free School, Teacher and Student 3D Characters",
+    meta: "Free school 3D characters in GLB: teachers, students, a principal and a band drummer, each with walk, run and idle animations. No login needed.",
+    intro: "Teachers with a globe and a paint palette, pupils with paper planes and pencils, and the principal with the bell.",
+    text: ["They suit lesson videos, school websites and learning games.", "Add a character to a slide: PowerPoint opens the GLB and plays its movement."],
+    ids: ["class-teacher", "art-teacher", "homeroom-teacher", "school-principal", "schoolboy", "schoolgirl", "student-with-pencil", "schoolkid-with-snack", "backpack-pupil", "band-drummer", "cheerleader"],
+    faq: [
+      { q: "Can teachers use these in class?", a: "Yes, for free and without an account." },
+    ],
+  },
+  {
+    slug: "office-3d-characters", short: "Office 3D characters", title: "Free Office Worker 3D Characters",
+    meta: "Free office 3D characters: CEO, accountant, IT engineer, receptionist and more, with up to 28 animations such as talk, wave and sit. GLB download.",
+    intro: "The whole office, from the new intern to the CEO. The first eight can talk, wave, point, sit and give a speech.",
+    text: ["These are the models with the most moves for presentations and explainer videos: the accountant alone has 28 clips.", "Talk clips come in several moods, so a dialogue between two of them doesn't repeat itself."],
+    ids: ["accountant", "company-ceo", "it-engineer", "office-intern", "office-manager", "receptionist", "sales-rep", "security-guard", "hr-director", "project-manager", "call-centre-agent", "bow-tie-secretary"],
+    faq: [
+      { q: "Which characters can talk?", a: "The accountant, CEO, IT engineer, intern, office manager, receptionist, sales rep and security guard have talk clips. The body moves; the mouth is part of the texture." },
+    ],
+  },
+  {
+    slug: "firefighter-3d-characters", short: "Firefighter 3D characters", title: "Free Firefighter 3D Characters",
+    meta: "Free firefighter 3D characters in GLB: fire chief, ladder firefighter, rescue captain, water rescuer and more, all rigged and animated.",
+    intro: "A complete crew: the chief with a megaphone, the ladder, the axe, the extinguisher and the water rescue.",
+    text: ["Made for fire safety lessons, children's games and station open days.", "Each member holds a different tool, so you can show who does what at a fire."],
+    ids: ["firefighter", "fire-chief", "ladder-firefighter", "forcible-entry-firefighter", "extinguisher-operator", "rescue-captain", "water-rescuer", "hazmat-technician", "probie-firefighter"],
+    faq: [
+      { q: "Can I use them in a fire safety video?", a: "Yes. They are free for training material, videos and print." },
+    ],
+  },
+  {
+    slug: "chef-restaurant-3d-characters", short: "Chef and restaurant 3D characters", title: "Free Chef and Restaurant 3D Characters",
+    meta: "Free chef, waitress, bartender and pizza maker 3D characters in GLB with animations. Use them in games, menus and food videos, no login needed.",
+    intro: "Everyone from the kitchen to the table: chefs, a pizza maker, a waitress, a bartender and one happy guest.",
+    text: ["Good for a cooking game, a menu screen or a food channel's opening.", "Turn a chef to the angle you like and save a PNG with no background for a logo or a thumbnail."],
+    ids: ["head-chef", "executive-chef", "sous-chef", "pizzaiolo", "waitress", "bartender", "dishwasher", "restaurant-floor-manager", "restaurant-guest", "hot-dog-vendor", "gingerbread-baker", "market-baker"],
+    faq: [
+      { q: "Can my restaurant use a chef model in its logo?", a: "Yes, commercial use is free. The same model is open to everyone, so you can't claim it as only yours." },
+    ],
+  },
+  {
+    slug: "construction-worker-3d-characters", short: "Construction worker 3D characters", title: "Free Construction Worker 3D Characters",
+    meta: "Free construction worker 3D characters: engineer, bricklayer, welder, carpenter, painter and crane operator with animations. Download as GLB.",
+    intro: "The people of a building site, each with their own tool: brick, plan, mask, roller, rod and crane hook.",
+    text: ["Use them for site safety videos, building games or a company presentation.", "They wear different helmets, so roles are easy to tell apart from far away."],
+    ids: ["site-engineer", "site-foreman", "bricklayer", "carpenter", "welder", "house-painter", "crane-operator", "land-surveyor", "scissor-lift", "crushed-stones"],
+    faq: [
+      { q: "Do they work in a safety training?", a: "Yes. They are free for training, also inside a company." },
+    ],
+  },
+  {
+    slug: "viking-knight-3d-characters", short: "Viking and knight 3D characters", title: "Free Viking and Knight 3D Characters",
+    meta: "Free Viking and medieval knight 3D characters, rigged and animated: king, archer, berserker, longship captain and more. GLB download, no login.",
+    intro: "Two worlds that meet well in a game: the king's castle and the longship crew.",
+    text: ["All of them are rigged with the same seven basic moves, which makes them easy to swap in a game engine.", "Add the orcs from Monsters and the traders from Fantasy and you have a full cast."],
+    ids: ["knight-captain", "king", "lady-knight", "archer", "footman", "heavy-warrior", "longship-captain", "berserker", "axe-thrower", "torch-raider", "wolf-queen", "boar-helm-spearman", "mead-maiden"],
+    faq: [
+      { q: "Are they low poly?", a: "Yes, from about 1,500 to 4,500 triangles each, with one texture." },
+    ],
+  },
+  {
+    slug: "farm-3d-models", short: "Farm 3D models", title: "Free Farm Animal and Farmer 3D Models",
+    meta: "Free farm 3D models with animations: cow, sheep, pig, goat, rooster and the farmers who look after them. View in 3D and download as GLB.",
+    intro: "Cows, sheep, pigs and hens, with the farmers, the shepherd and the tractor driver.",
+    text: ["The animals share one round cartoon style, and the farmers fit next to them.", "Loop the idle clips with different start times and a field of cows looks alive."],
+    ids: ["holstein-cow", "highland-cow", "bull", "calf", "sheep", "lamb", "goat", "pig", "piglet", "rooster", "chick", "farm-owner", "shepherd-with-crook", "tractor-driver", "pumpkin-grower", "corn-harvester"],
+    faq: [
+      { q: "Do the farm animals walk?", a: "Yes. All of them have walk and idle clips, plus an attack and a fall for games." },
+    ],
+  },
+  {
+    slug: "kids-3d-characters", short: "Kids 3D characters", title: "Free Kids 3D Characters with Animations",
+    meta: "Free kids 3D characters in GLB: a child with a ball, a dino hood, a teddy, a pinwheel and more. Animated and free for videos and games.",
+    intro: "Children with a ball, a teddy, a bug net and a dinosaur hood, all ready to run.",
+    text: ["They work well in nursery rhyme videos, storybooks and games for small children.", "Each one has walk, run, idle and a special move with the toy in hand."],
+    ids: ["dino-hood-kid", "teddy-girl", "ball-kid", "pinwheel-girl", "bug-net-girl", "toy-truck-kid", "backpack-pupil", "bottle-baby", "schoolboy", "schoolgirl"],
+    faq: [
+      { q: "Can I use them in a kids YouTube channel?", a: "Yes. You can use them in videos that earn money, with no credit needed." },
+    ],
+  },
 ];
+/** The ones with a picture on the front page; the others follow as links. */
+export const HOME_TOPICS = ["farm-3d-models", "doctor-hospital-3d-characters", "train-3d-models", "viking-knight-3d-characters", "indian-temple-3d-models", "office-3d-characters", "halloween-3d-characters", "science-3d-models-for-school", "kids-3d-characters", "meme-3d-characters"];

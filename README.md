@@ -1,6 +1,6 @@
 # 3D Designs
 
-Free 3D models with animations, made in code by CodeLove. Each model can be turned, played (walk, wave, open…) and
+Free 3D models with animations: our own, made in code by CodeLove, and a set of ready-made ones by Gobkit (CC0). Each model can be turned, played (walk, wave, open…) and
 downloaded as a GLB with its animations, or as a PNG without background. Many were first made for the Ulagam Ippo Shorts.
 
 Next.js (App Router, TypeScript) exported to plain static files. No ads, no server. The layout loads the CodeLove visit
@@ -42,7 +42,7 @@ Settings (see `src/lib/site.ts`, which also names the ones for Google Analytics 
 
    `P` runs 0 → 2π over the loop, `p` runs 0 → 1. The model is put back in its rest pose before each frame, so set only
    what moves, and use whole multiples of `P` so that the loop has no jump. Every field is explained at the top of the file.
-   `group` is one of `GROUPS` (animals, characters, fruits, transport, home, buildings, history, nature, science); `video`
+   `group` is one of `GROUPS` (`js/groups.js`); `video`
    is optional, and a new Short needs a line in `VIDEOS`.
 3. **Make its picture and its GLB:**
 
@@ -61,6 +61,18 @@ words) in Node during `next build`, so don't touch `document` or `window` at the
 A new kind needs a line in `GROUPS`, its texts in `src/lib/kinds.ts`, and its colour in `src/app/globals.css` and `tools/og.mjs`.
 The topic pages (Indian temples, trains…) are listed in `src/lib/topics.ts`.
 
+## Ready-made models
+
+`tools/gobkit.txt` lists the models we took from the free [Gobkit](https://gobkit.com) packs (CC0 1.0): file name, our name and
+one sentence. The original GLBs are not in this repo; they lie in `~/.cache/three-d-designs/gobkit` (another place: `GOBKIT_DIR`).
+After a change in the list:
+
+    node tools/gobkit.mjs             # GLBs with a sensible size, js/gobkit.json, manifest lines
+    pnpm models --thumbs --gobkit     # their pictures
+
+The first page shows a parade of twelve of them (`js/walkers.js`, `js/parade.js`). After a change there, run
+`node tools/parade.mjs` for its first picture, `public/parade.webp`.
+
 ## What is where
 
 | Path | What |
@@ -69,6 +81,7 @@ The topic pages (Indian temples, trains…) are listed in `src/lib/topics.ts`.
 | `src/lib/site.ts`, `src/lib/catalog.ts` | name and address; model texts for the pages |
 | `src/lib/seo.ts`, `src/lib/kinds.ts`, `src/lib/topics.ts` | titles and structured data; category and topic pages |
 | `js/models.js` | every model, its text and its actions |
+| `js/gobkit.json`, `js/glbrig.js` | the ready-made models; how a GLB is posed |
 | `js/viewer.js`, `js/rig.js`, `js/glb.js` | the 3D view; parts and rest pose; model → GLB with baked clips |
 | `js/kit/critters.js` | unchanged copy of the video project's character kit |
 | `js/kit/real.js`, `js/core.js` | materials and helpers, cut down for the web |
@@ -76,7 +89,7 @@ The topic pages (Indian temples, trains…) are listed in `src/lib/topics.ts`.
 | `tools/` | makes the pictures, GLBs and share pictures (`og.mjs`) |
 
 The model code imports `/core.js` and `/kit/…`; `tsconfig.json` (`paths`) and the import map in `tools/build.html` point
-those to `js/`. three.js is only loaded on model pages.
+those to `js/`. three.js is only loaded when a 3D view opens: a model page, the front page, or the mouse on a card.
 
 ## Fur
 
@@ -85,5 +98,5 @@ The fur is drawn as thin layers in the browser. A GLB can't hold that, so a down
 
 ## Licence
 
-Models made by CodeLove, free to use. Textures and skies: [Poly Haven](https://polyhaven.com), CC0. three.js: MIT
+Models made by CodeLove, free to use. Those in `js/gobkit.json`: [Gobkit](https://gobkit.com), CC0 1.0. Textures and skies: [Poly Haven](https://polyhaven.com), CC0. three.js: MIT
 (`public/THREE-LICENSE.txt`).

@@ -7,7 +7,7 @@ import type { Model } from "@/lib/catalog";
 import { save } from "@/lib/save";
 import { file, size, thumb } from "@/lib/site";
 import { visit } from "@/lib/visit";
-import { getViewer, type Viewer3D } from "./viewer3d";
+import { getEntry, getViewer, type Viewer3D } from "./viewer3d";
 
 const BGS: { name: string; css: string; sky?: "day" | "evening" }[] = [
   { name: "Studio", css: "var(--tile)" }, { name: "White", css: "#ffffff" }, { name: "Yellow", css: "#ffc629" }, { name: "Pink", css: "#ff9db5" },
@@ -30,9 +30,9 @@ export default function ModelView({ model: m, prev, next }: { model: Model; prev
     const frame = requestAnimationFrame(() => setTimeout(async () => {
       try {
         if (off) return;
-        const got = await getViewer(), entry = got.models.find((x) => x.id === m.id);
+        const [got, entry] = await Promise.all([getViewer.main(), getEntry(m.id, m.play ? m.actions.map((a) => a.key) : null)]);
         if (off || !entry) return;
-        viewer = view.current = got.viewer;
+        viewer = view.current = got;
         viewer.canvas.setAttribute("aria-label", `${m.name}, 3D`);
         viewer.canvas.setAttribute("aria-describedby", "keys");
         host.current!.prepend(viewer.canvas);
@@ -83,8 +83,9 @@ export default function ModelView({ model: m, prev, next }: { model: Model; prev
   const info = m.info, notes: string[] = [];
   if (info?.fur) notes.push(m.id === "sheru-bhai" ? "The fine fur you see here can't be saved in a GLB. In the download his mane becomes solid tufts and the rest is smooth. Turn off Fur above to see it." : "The fine fur you see here can't be saved in a GLB. The download has smooth skin in the same colours. Turn off Fur above to see it.");
   if (m.note) notes.push(m.note);
-    const facts: [string, string][] = [["Category", m.kind]];
-  if (info) facts.push(["Triangles", info.tris.toLocaleString("en-IN")], ["File size", size(info.bytes)], ["Animations", info.clips.join(", ")]);
+  const facts: [string, string][] = [["Category", m.kind]];
+  if (info) facts.push(["Triangles", info.tris.toLocaleString("en-IN")], ["File size", size(info.bytes)], ["Animations", m.play ? String(info.clips.length) : info.clips.join(", ")]);
+  if (m.play) facts.push(["Made by", "Gobkit (CC0)"]);
   facts.push(["Licence", "Free for personal and commercial use"]);
 
   return (

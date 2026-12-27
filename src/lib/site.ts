@@ -13,7 +13,7 @@ export const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "";
 export const GOOGLE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "";
 
 export const HOME_TITLE = "Free Animated 3D Models – GLB Download, No Login | CodeLove";
-export const HOME_TEXT = "Free animated 3D models to preview in your browser and download as GLB: animals, characters, trains, temples, history and science. No login needed.";
+export const HOME_TEXT = "Free animated 3D models to preview in your browser and download as GLB: animals, people, dinosaurs, robots, trains and temples. No login needed.";
 
 /** Address of a file in public/ for a plain <img> or <a>: Next adds the base path only to its own links. */
 export const file = (path: string) => `${BASE}/${path}`;

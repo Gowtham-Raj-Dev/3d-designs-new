@@ -1,0 +1,21 @@
+/** The kinds, in the order of the page. Their colours are in src/app/globals.css ([data-group]), their words in src/lib/kinds.ts. */
+export const GROUPS = [
+  { id: "animals", en: "Animals" },
+  { id: "people", en: "People and jobs" },
+  { id: "transport", en: "Transport" },
+  { id: "birds", en: "Birds" },
+  { id: "sea", en: "Sea life" },
+  { id: "insects", en: "Insects" },
+  { id: "dinosaurs", en: "Dinosaurs" },
+  { id: "fantasy", en: "Knights and fantasy" },
+  { id: "monsters", en: "Monsters" },
+  { id: "army", en: "Police and army" },
+  { id: "robots", en: "Robots" },
+  { id: "characters", en: "Characters" },
+  { id: "fruits", en: "Fruits" },
+  { id: "buildings", en: "Buildings" },
+  { id: "home", en: "Home" },
+  { id: "history", en: "History" },
+  { id: "nature", en: "Nature" },
+  { id: "science", en: "Science" },
+];

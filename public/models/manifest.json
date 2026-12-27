@@ -1551,5 +1551,6396 @@
    "lift"
   ],
   "fur": false
+ },
+ "little-corgi": {
+  "tris": 508,
+  "bytes": 107068,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "chihuahua": {
+  "tris": 484,
+  "bytes": 96020,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "dingo": {
+  "tris": 414,
+  "bytes": 93972,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "fox": {
+  "tris": 450,
+  "bytes": 95424,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "red-panda": {
+  "tris": 470,
+  "bytes": 110640,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "red-squirrel": {
+  "tris": 584,
+  "bytes": 99536,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "cape-ground-squirrel": {
+  "tris": 640,
+  "bytes": 96060,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "chinchilla": {
+  "tris": 624,
+  "bytes": 100504,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "marmot": {
+  "tris": 370,
+  "bytes": 165996,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "hedgehog": {
+  "tris": 660,
+  "bytes": 102892,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "hare": {
+  "tris": 596,
+  "bytes": 99940,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "rat": {
+  "tris": 308,
+  "bytes": 155192,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "mole": {
+  "tris": 576,
+  "bytes": 99876,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "bat": {
+  "tris": 376,
+  "bytes": 96844,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "beaver": {
+  "tris": 660,
+  "bytes": 101792,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "chubby-beaver": {
+  "tris": 660,
+  "bytes": 96612,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "platypus": {
+  "tris": 504,
+  "bytes": 108156,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "koala": {
+  "tris": 732,
+  "bytes": 104820,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "tasmanian-devil": {
+  "tris": 606,
+  "bytes": 100508,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "aye-aye": {
+  "tris": 810,
+  "bytes": 107116,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "tarsier": {
+  "tris": 766,
+  "bytes": 100868,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "proboscis-monkey": {
+  "tris": 680,
+  "bytes": 102884,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "baby-gorilla": {
+  "tris": 720,
+  "bytes": 99656,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "cartoon-elephant": {
+  "tris": 528,
+  "bytes": 97484,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "rhino": {
+  "tris": 464,
+  "bytes": 103904,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "hippo": {
+  "tris": 382,
+  "bytes": 99844,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "lion": {
+  "tris": 588,
+  "bytes": 99432,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "tiger": {
+  "tris": 778,
+  "bytes": 106908,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "sumatran-tiger": {
+  "tris": 782,
+  "bytes": 101808,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "zebra": {
+  "tris": 668,
+  "bytes": 102616,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "zebra-foal": {
+  "tris": 668,
+  "bytes": 97424,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "eland": {
+  "tris": 784,
+  "bytes": 101328,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "doe": {
+  "tris": 450,
+  "bytes": 94848,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "skull-deer": {
+  "tris": 684,
+  "bytes": 98512,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "mouflon": {
+  "tris": 652,
+  "bytes": 96488,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "merino-ram": {
+  "tris": 856,
+  "bytes": 103176,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "sheep": {
+  "tris": 828,
+  "bytes": 107524,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "black-sheep": {
+  "tris": 840,
+  "bytes": 107928,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "lamb": {
+  "tris": 760,
+  "bytes": 105340,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "goat": {
+  "tris": 396,
+  "bytes": 166140,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "bull": {
+  "tris": 612,
+  "bytes": 100656,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "calf": {
+  "tris": 634,
+  "bytes": 101676,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "holstein-cow": {
+  "tris": 676,
+  "bytes": 103044,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "highland-cow": {
+  "tris": 678,
+  "bytes": 103732,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "pig": {
+  "tris": 486,
+  "bytes": 95996,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "piglet": {
+  "tris": 470,
+  "bytes": 95496,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "spotted-pig": {
+  "tris": 850,
+  "bytes": 108192,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "boar": {
+  "tris": 380,
+  "bytes": 164340,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "wild-boar": {
+  "tris": 542,
+  "bytes": 93424,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "palomino-horse": {
+  "tris": 550,
+  "bytes": 93392,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "poitou-donkey": {
+  "tris": 698,
+  "bytes": 98824,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "glass-frog": {
+  "tris": 844,
+  "bytes": 103880,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "eagle": {
+  "tris": 440,
+  "bytes": 90676,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "owl": {
+  "tris": 310,
+  "bytes": 156780,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "barn-owl": {
+  "tris": 520,
+  "bytes": 91896,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "red-horned-owl": {
+  "tris": 812,
+  "bytes": 102712,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "agent-bird": {
+  "tris": 832,
+  "bytes": 103088,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "blue-jay": {
+  "tris": 384,
+  "bytes": 165012,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "macaw": {
+  "tris": 510,
+  "bytes": 92756,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "budgie": {
+  "tris": 830,
+  "bytes": 102180,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "toucan": {
+  "tris": 432,
+  "bytes": 89904,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "great-hornbill": {
+  "tris": 470,
+  "bytes": 90640,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "hoopoe": {
+  "tris": 598,
+  "bytes": 101108,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "kingfisher": {
+  "tris": 436,
+  "bytes": 89432,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "hummingbird": {
+  "tris": 256,
+  "bytes": 83868,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "bird-of-paradise": {
+  "tris": 528,
+  "bytes": 92568,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "turaco": {
+  "tris": 694,
+  "bytes": 98240,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "peacock": {
+  "tris": 734,
+  "bytes": 100608,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "golden-pheasant": {
+  "tris": 682,
+  "bytes": 97532,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "quail": {
+  "tris": 508,
+  "bytes": 96612,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "pigeon": {
+  "tris": 554,
+  "bytes": 92876,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "flamingo": {
+  "tris": 390,
+  "bytes": 89448,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "pelican": {
+  "tris": 394,
+  "bytes": 88792,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "seagull": {
+  "tris": 330,
+  "bytes": 90816,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "frigatebird": {
+  "tris": 404,
+  "bytes": 87848,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "razorbill": {
+  "tris": 500,
+  "bytes": 91216,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "puffin": {
+  "tris": 494,
+  "bytes": 90960,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "cartoon-penguin": {
+  "tris": 424,
+  "bytes": 89612,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "rockhopper-penguin": {
+  "tris": 464,
+  "bytes": 90628,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "ostrich": {
+  "tris": 542,
+  "bytes": 93952,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "kiwi": {
+  "tris": 426,
+  "bytes": 90744,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "duck": {
+  "tris": 508,
+  "bytes": 103648,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "goose": {
+  "tris": 384,
+  "bytes": 92124,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "blue-swan": {
+  "tris": 406,
+  "bytes": 88084,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "chick": {
+  "tris": 316,
+  "bytes": 90212,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "rooster": {
+  "tris": 580,
+  "bytes": 94900,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "brahma-chicken": {
+  "tris": 684,
+  "bytes": 97856,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "sebright-bantam": {
+  "tris": 644,
+  "bytes": 95748,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "blue-whale": {
+  "tris": 272,
+  "bytes": 151520,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "narwhal": {
+  "tris": 572,
+  "bytes": 99032,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "shark": {
+  "tris": 286,
+  "bytes": 95156,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "manatee": {
+  "tris": 394,
+  "bytes": 92300,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "seal": {
+  "tris": 398,
+  "bytes": 165820,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "sea-otter": {
+  "tris": 696,
+  "bytes": 103004,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "jellyfish": {
+  "tris": 428,
+  "bytes": 100524,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "anglerfish": {
+  "tris": 266,
+  "bytes": 91192,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "fugu-pufferfish": {
+  "tris": 256,
+  "bytes": 152440,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "blue-tang": {
+  "tris": 542,
+  "bytes": 97716,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "moorish-idol": {
+  "tris": 576,
+  "bytes": 93192,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "parrotfish": {
+  "tris": 602,
+  "bytes": 99792,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "sweetlips": {
+  "tris": 770,
+  "bytes": 100376,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "archerfish": {
+  "tris": 646,
+  "bytes": 96460,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "elephantnose-fish": {
+  "tris": 604,
+  "bytes": 94304,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "grunt-sculpin": {
+  "tris": 464,
+  "bytes": 90024,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "largemouth-bass": {
+  "tris": 754,
+  "bytes": 99512,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "sturgeon": {
+  "tris": 440,
+  "bytes": 89656,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "sawfish": {
+  "tris": 428,
+  "bytes": 94164,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "chimaera-ghost-shark": {
+  "tris": 402,
+  "bytes": 87824,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "honey-bee": {
+  "tris": 328,
+  "bytes": 157000,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "scorpion": {
+  "tris": 720,
+  "bytes": 104820,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "antlion-larva": {
+  "tris": 800,
+  "bytes": 359480,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "aphid": {
+  "tris": 480,
+  "bytes": 351604,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "beetle-grub": {
+  "tris": 628,
+  "bytes": 353028,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "click-beetle": {
+  "tris": 728,
+  "bytes": 360084,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "cockroach": {
+  "tris": 776,
+  "bytes": 358908,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "crane-fly": {
+  "tris": 742,
+  "bytes": 372796,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "diving-beetle": {
+  "tris": 624,
+  "bytes": 352804,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "dung-beetle": {
+  "tris": 644,
+  "bytes": 353340,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "earwig": {
+  "tris": 768,
+  "bytes": 357704,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "flea": {
+  "tris": 718,
+  "bytes": 360360,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "giant-water-bug": {
+  "tris": 476,
+  "bytes": 347872,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "giraffe-weevil": {
+  "tris": 502,
+  "bytes": 348704,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "hawk-moth": {
+  "tris": 866,
+  "bytes": 391860,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "hercules-beetle": {
+  "tris": 770,
+  "bytes": 357800,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "hoverfly": {
+  "tris": 772,
+  "bytes": 370108,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "katydid": {
+  "tris": 672,
+  "bytes": 354428,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "lacewing": {
+  "tris": 712,
+  "bytes": 356548,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "leaf-insect": {
+  "tris": 690,
+  "bytes": 355748,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "leafcutter-ant": {
+  "tris": 658,
+  "bytes": 360556,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "mayfly": {
+  "tris": 806,
+  "bytes": 359748,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "mole-cricket": {
+  "tris": 716,
+  "bytes": 356680,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "orchid-mantis": {
+  "tris": 808,
+  "bytes": 359528,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "silverfish": {
+  "tris": 642,
+  "bytes": 353792,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "soldier-termite": {
+  "tris": 608,
+  "bytes": 352280,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "stick-insect": {
+  "tris": 654,
+  "bytes": 353872,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "swallowtail-butterfly": {
+  "tris": 798,
+  "bytes": 390316,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "tiger-beetle": {
+  "tris": 756,
+  "bytes": 363372,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "tortoise-beetle": {
+  "tris": 708,
+  "bytes": 355088,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "treehopper": {
+  "tris": 560,
+  "bytes": 354392,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "water-strider": {
+  "tris": 440,
+  "bytes": 352432,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "jump",
+   "attack",
+   "groom",
+   "alert",
+   "crawl",
+   "sting",
+   "eat",
+   "threat",
+   "perch",
+   "buzz",
+   "sing",
+   "carry",
+   "dart",
+   "sway",
+   "curl",
+   "pounce",
+   "flip",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "acorn-weevil": {
+  "tris": 770,
+  "bytes": 413532,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "asian-longhorned-beetle": {
+  "tris": 804,
+  "bytes": 416664,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "asian-lady-beetle": {
+  "tris": 804,
+  "bytes": 415388,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "atlas-beetle": {
+  "tris": 542,
+  "bytes": 405928,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "cardinal-beetle": {
+  "tris": 568,
+  "bytes": 407400,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "caucasus-beetle": {
+  "tris": 646,
+  "bytes": 409780,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "deer-horned-flower-beetle": {
+  "tris": 626,
+  "bytes": 409412,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "elephant-beetle": {
+  "tris": 518,
+  "bytes": 405176,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "eyed-click-beetle": {
+  "tris": 784,
+  "bytes": 414956,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "five-horned-rhinoceros-beetle": {
+  "tris": 614,
+  "bytes": 408620,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "flower-chafer": {
+  "tris": 750,
+  "bytes": 413748,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "giraffe-stag-beetle": {
+  "tris": 568,
+  "bytes": 407100,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "golden-stag-beetle": {
+  "tris": 592,
+  "bytes": 407756,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "golofa-beetle": {
+  "tris": 578,
+  "bytes": 525348,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "fly",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "dart",
+   "buzz",
+   "perch",
+   "takeoff",
+   "land",
+   "glide",
+   "fall",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "harlequin-beetle": {
+  "tris": 864,
+  "bytes": 418652,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "jewel-beetle": {
+  "tris": 682,
+  "bytes": 411488,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "leaf-rolling-weevil": {
+  "tris": 542,
+  "bytes": 406052,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "leaf-beetle": {
+  "tris": 500,
+  "bytes": 404260,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "lesser-stag-beetle": {
+  "tris": 568,
+  "bytes": 407004,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "manticora-beetle": {
+  "tris": 688,
+  "bytes": 411632,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "minotaur-beetle": {
+  "tris": 686,
+  "bytes": 410964,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "moon-horned-dung-beetle": {
+  "tris": 694,
+  "bytes": 411688,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "neptune-beetle": {
+  "tris": 702,
+  "bytes": 411676,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "rainbow-scarab": {
+  "tris": 458,
+  "bytes": 403052,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "rosalia-longhorn": {
+  "tris": 836,
+  "bytes": 417652,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "rose-chafer": {
+  "tris": 824,
+  "bytes": 416828,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "sacred-scarab": {
+  "tris": 828,
+  "bytes": 416640,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "spotted-cucumber-beetle": {
+  "tris": 640,
+  "bytes": 410252,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "titan-beetle": {
+  "tris": 656,
+  "bytes": 410192,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "twenty-eight-spot-ladybird": {
+  "tris": 788,
+  "bytes": 415236,
+  "clips": [
+   "walk",
+   "idle",
+   "run",
+   "attack",
+   "alert",
+   "eat",
+   "groom",
+   "turnL",
+   "turnR",
+   "back",
+   "sense",
+   "sleep",
+   "tripod",
+   "push",
+   "dig",
+   "flip",
+   "threat",
+   "hit",
+   "dead"
+  ],
+  "fur": false
+ },
+ "t-rex": {
+  "tris": 520,
+  "bytes": 154792,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "triceratops": {
+  "tris": 741,
+  "bytes": 164776,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "stegosaurus": {
+  "tris": 982,
+  "bytes": 170524,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "spinosaurus": {
+  "tris": 612,
+  "bytes": 158452,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "carnotaurus": {
+  "tris": 656,
+  "bytes": 161180,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "ankylosaurus": {
+  "tris": 624,
+  "bytes": 159572,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "pachycephalosaurus": {
+  "tris": 600,
+  "bytes": 158804,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "oviraptor": {
+  "tris": 1058,
+  "bytes": 186932,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "pterodactylus": {
+  "tris": 758,
+  "bytes": 190580,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "plesiosaurus": {
+  "tris": 644,
+  "bytes": 157136,
+  "clips": [
+   "walk",
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "cashier": {
+  "tris": 2328,
+  "bytes": 469620,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "stock-clerk": {
+  "tris": 2652,
+  "bytes": 483572,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "store-manager": {
+  "tris": 2532,
+  "bytes": 461900,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "grandma-shopper": {
+  "tris": 2984,
+  "bytes": 533208,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "schoolkid-with-snack": {
+  "tris": 1700,
+  "bytes": 357504,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "shoplifter": {
+  "tris": 3284,
+  "bytes": 574188,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "office-lady": {
+  "tris": 2372,
+  "bytes": 444216,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "food-courier": {
+  "tris": 2886,
+  "bytes": 510536,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "accountant": {
+  "tris": 2208,
+  "bytes": 610756,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Wave",
+   "Talk",
+   "Cheer",
+   "Attack",
+   "Bow",
+   "Listen",
+   "Nod",
+   "Point",
+   "Scratch",
+   "Shake",
+   "Shrug",
+   "Sit",
+   "SitCalc",
+   "Speech",
+   "TalkAngry",
+   "TalkAsk",
+   "TalkExcited",
+   "TalkSit",
+   "TalkWhisper",
+   "Think",
+   "WalkTalk",
+   "Calculate",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "company-ceo": {
+  "tris": 2664,
+  "bytes": 643104,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Wave",
+   "Talk",
+   "Cheer",
+   "Attack",
+   "Bow",
+   "Command",
+   "Laugh",
+   "Listen",
+   "Nod",
+   "Point",
+   "Shake",
+   "Shrug",
+   "Sit",
+   "TalkAngry",
+   "TalkAsk",
+   "TalkExcited",
+   "TalkSit",
+   "TalkWhisper",
+   "Think",
+   "WalkTalk",
+   "Watch",
+   "Speech",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "it-engineer": {
+  "tris": 2858,
+  "bytes": 702184,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Wave",
+   "Talk",
+   "Cheer",
+   "Attack",
+   "Bow",
+   "Listen",
+   "Nod",
+   "Point",
+   "Scratch",
+   "Shake",
+   "Shrug",
+   "Sit",
+   "SitType",
+   "Speech",
+   "TalkAngry",
+   "TalkAsk",
+   "TalkExcited",
+   "TalkSit",
+   "TalkWhisper",
+   "Think",
+   "WalkTalk",
+   "Type",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "office-intern": {
+  "tris": 2514,
+  "bytes": 637332,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Wave",
+   "Talk",
+   "Cheer",
+   "Attack",
+   "Bow",
+   "Listen",
+   "Nod",
+   "Point",
+   "Shake",
+   "Shrug",
+   "Sit",
+   "Speech",
+   "TalkAngry",
+   "TalkAsk",
+   "TalkExcited",
+   "TalkSit",
+   "TalkWhisper",
+   "Think",
+   "WalkTalk",
+   "Wobble",
+   "Serve",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "office-manager": {
+  "tris": 2726,
+  "bytes": 676852,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Wave",
+   "Talk",
+   "Cheer",
+   "Attack",
+   "Bow",
+   "Explain",
+   "Listen",
+   "Nod",
+   "Point",
+   "Shake",
+   "Shrug",
+   "Sit",
+   "Speech",
+   "TalkAngry",
+   "TalkAsk",
+   "TalkExcited",
+   "TalkSit",
+   "TalkWhisper",
+   "Think",
+   "WalkTalk",
+   "Present",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "receptionist": {
+  "tris": 2355,
+  "bytes": 640608,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Wave",
+   "Talk",
+   "Cheer",
+   "Attack",
+   "Bow",
+   "Greet",
+   "Listen",
+   "Nod",
+   "Point",
+   "Shake",
+   "Shrug",
+   "Sit",
+   "Speech",
+   "TalkAngry",
+   "TalkAsk",
+   "TalkExcited",
+   "TalkSit",
+   "TalkWhisper",
+   "Think",
+   "WalkTalk",
+   "Ring",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "sales-rep": {
+  "tris": 2560,
+  "bytes": 686200,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Wave",
+   "Talk",
+   "Cheer",
+   "Attack",
+   "Bow",
+   "Listen",
+   "Nod",
+   "Point",
+   "Shake",
+   "Shrug",
+   "Sit",
+   "SitCall",
+   "Speech",
+   "TalkAngry",
+   "TalkAsk",
+   "TalkExcited",
+   "TalkSit",
+   "TalkWhisper",
+   "Text",
+   "Think",
+   "WalkCall",
+   "WalkTalk",
+   "Call",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "security-guard": {
+  "tris": 2820,
+  "bytes": 709148,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Wave",
+   "Talk",
+   "Cheer",
+   "Attack",
+   "Bow",
+   "Listen",
+   "Nod",
+   "Patrol",
+   "Point",
+   "Salute",
+   "Shake",
+   "Shrug",
+   "Sit",
+   "SitRadio",
+   "Speech",
+   "TalkAngry",
+   "TalkAsk",
+   "TalkExcited",
+   "TalkSit",
+   "TalkWhisper",
+   "Think",
+   "WalkTalk",
+   "Radio",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "office-worker": {
+  "tris": 2176,
+  "bytes": 410504,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "bow-tie-secretary": {
+  "tris": 2504,
+  "bytes": 462740,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "call-centre-agent": {
+  "tris": 2216,
+  "bytes": 449008,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "filing-clerk": {
+  "tris": 2904,
+  "bytes": 508248,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "hr-director": {
+  "tris": 2432,
+  "bytes": 451748,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "project-manager": {
+  "tris": 2640,
+  "bytes": 461196,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "suited-colleague": {
+  "tris": 2754,
+  "bytes": 482488,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "tote-bag-saleswoman": {
+  "tris": 2640,
+  "bytes": 465916,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "water-jug-intern": {
+  "tris": 2382,
+  "bytes": 443988,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "chief-surgeon": {
+  "tris": 2224,
+  "bytes": 409172,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "white-coat-doctor": {
+  "tris": 3036,
+  "bytes": 494400,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "hospital-director": {
+  "tris": 3564,
+  "bytes": 551272,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "ward-nurse": {
+  "tris": 2296,
+  "bytes": 423424,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "ward-orderly": {
+  "tris": 1784,
+  "bytes": 361468,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "ward-patient": {
+  "tris": 2348,
+  "bytes": 420008,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "paramedic": {
+  "tris": 2312,
+  "bytes": 423624,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "pharmacist": {
+  "tris": 2460,
+  "bytes": 440592,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "fire-chief": {
+  "tris": 5632,
+  "bytes": 857400,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "firefighter": {
+  "tris": 3936,
+  "bytes": 642968,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "forcible-entry-firefighter": {
+  "tris": 4568,
+  "bytes": 772904,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "ladder-firefighter": {
+  "tris": 3916,
+  "bytes": 672008,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "extinguisher-operator": {
+  "tris": 5458,
+  "bytes": 839976,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "rescue-captain": {
+  "tris": 4060,
+  "bytes": 685452,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "water-rescuer": {
+  "tris": 3392,
+  "bytes": 574568,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "hazmat-technician": {
+  "tris": 2780,
+  "bytes": 485328,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "probie-firefighter": {
+  "tris": 2300,
+  "bytes": 424660,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "airline-captain": {
+  "tris": 3008,
+  "bytes": 499732,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "cabin-attendant": {
+  "tris": 3472,
+  "bytes": 641072,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "air-traveller": {
+  "tris": 4752,
+  "bytes": 802324,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "baggage-handler": {
+  "tris": 3490,
+  "bytes": 610872,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "customs-officer": {
+  "tris": 2832,
+  "bytes": 484844,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "ramp-agent": {
+  "tris": 3120,
+  "bytes": 599776,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "ramp-marshaller": {
+  "tris": 4040,
+  "bytes": 690068,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "airport-security-screener": {
+  "tris": 3734,
+  "bytes": 647656,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "blue-candidate": {
+  "tris": 4216,
+  "bytes": 689516,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "blue-campaign-manager": {
+  "tris": 3450,
+  "bytes": 574208,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "blue-canvasser": {
+  "tris": 2588,
+  "bytes": 480348,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "blue-corner-volunteer": {
+  "tris": 3592,
+  "bytes": 602400,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "green-candidate": {
+  "tris": 3128,
+  "bytes": 553460,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "green-campaign-manager": {
+  "tris": 2468,
+  "bytes": 449556,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "green-corner-volunteer": {
+  "tris": 3218,
+  "bytes": 552464,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "green-supporters-chair": {
+  "tris": 2752,
+  "bytes": 468692,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "delivery-rider": {
+  "tris": 2918,
+  "bytes": 508280,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "head-chef": {
+  "tris": 2992,
+  "bytes": 538088,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "hot-dog-vendor": {
+  "tris": 2228,
+  "bytes": 426384,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "police-officer": {
+  "tris": 2388,
+  "bytes": 434064,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "street-mime": {
+  "tris": 3548,
+  "bytes": 668764,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "student-with-pencil": {
+  "tris": 2116,
+  "bytes": 424884,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "farm-owner": {
+  "tris": 4096,
+  "bytes": 668696,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "farm-hand": {
+  "tris": 3432,
+  "bytes": 586020,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "corn-harvester": {
+  "tris": 3448,
+  "bytes": 599128,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "market-vendor": {
+  "tris": 3076,
+  "bytes": 566152,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "pumpkin-grower": {
+  "tris": 3930,
+  "bytes": 682048,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "shepherd-with-crook": {
+  "tris": 4436,
+  "bytes": 753120,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "sunflower-grower": {
+  "tris": 4032,
+  "bytes": 631952,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "tractor-driver": {
+  "tris": 4506,
+  "bytes": 768068,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "class-teacher": {
+  "tris": 3332,
+  "bytes": 619788,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "art-teacher": {
+  "tris": 3472,
+  "bytes": 606692,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "homeroom-teacher": {
+  "tris": 3210,
+  "bytes": 555392,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "school-principal": {
+  "tris": 3756,
+  "bytes": 657136,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "schoolboy": {
+  "tris": 2684,
+  "bytes": 482524,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "schoolgirl": {
+  "tris": 3706,
+  "bytes": 626716,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "band-drummer": {
+  "tris": 3908,
+  "bytes": 657708,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "cheerleader": {
+  "tris": 3686,
+  "bytes": 624716,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "crane-operator": {
+  "tris": 3724,
+  "bytes": 650236,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "land-surveyor": {
+  "tris": 3372,
+  "bytes": 611472,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "bricklayer": {
+  "tris": 4472,
+  "bytes": 761656,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "carpenter": {
+  "tris": 3150,
+  "bytes": 559924,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "site-engineer": {
+  "tris": 3444,
+  "bytes": 610620,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "site-foreman": {
+  "tris": 4096,
+  "bytes": 694548,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "house-painter": {
+  "tris": 4129,
+  "bytes": 726176,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "welder": {
+  "tris": 3768,
+  "bytes": 626932,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "bartender": {
+  "tris": 2720,
+  "bytes": 483840,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "waitress": {
+  "tris": 2458,
+  "bytes": 473596,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "dishwasher": {
+  "tris": 3790,
+  "bytes": 639280,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "executive-chef": {
+  "tris": 3980,
+  "bytes": 653692,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "sous-chef": {
+  "tris": 2746,
+  "bytes": 530136,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "pizzaiolo": {
+  "tris": 2852,
+  "bytes": 518456,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "restaurant-floor-manager": {
+  "tris": 2684,
+  "bytes": 489404,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "restaurant-guest": {
+  "tris": 3932,
+  "bytes": 654424,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "backpack-pupil": {
+  "tris": 2734,
+  "bytes": 499160,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "ball-kid": {
+  "tris": 2458,
+  "bytes": 477704,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "bottle-baby": {
+  "tris": 2944,
+  "bytes": 528292,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "bug-net-girl": {
+  "tris": 1988,
+  "bytes": 411192,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "dino-hood-kid": {
+  "tris": 2440,
+  "bytes": 471776,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "pinwheel-girl": {
+  "tris": 1848,
+  "bytes": 380104,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "teddy-girl": {
+  "tris": 3036,
+  "bytes": 575340,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "toy-truck-kid": {
+  "tris": 3656,
+  "bytes": 632604,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "cocoa-stall-girl": {
+  "tris": 5204,
+  "bytes": 881044,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "fir-tree-seller": {
+  "tris": 2968,
+  "bytes": 524364,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "gift-pile-dad": {
+  "tris": 5294,
+  "bytes": 828452,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "gingerbread-baker": {
+  "tris": 5115,
+  "bytes": 931912,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "kettle-volunteer": {
+  "tris": 5792,
+  "bytes": 961676,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "christmas-market-caroler": {
+  "tris": 2289,
+  "bytes": 457836,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "nutcracker-busker": {
+  "tris": 4208,
+  "bytes": 741672,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "rink-skater": {
+  "tris": 3164,
+  "bytes": 586556,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "flower-seller": {
+  "tris": 3412,
+  "bytes": 653080,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "cheesemonger": {
+  "tris": 2804,
+  "bytes": 466312,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "market-baker": {
+  "tris": 3140,
+  "bytes": 619760,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "market-coachman": {
+  "tris": 3844,
+  "bytes": 648612,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "gem-merchant": {
+  "tris": 2900,
+  "bytes": 543172,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "bellhop": {
+  "tris": 2720,
+  "bytes": 510132,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "front-desk-clerk": {
+  "tris": 2572,
+  "bytes": 478764,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "hotel-doorman": {
+  "tris": 4416,
+  "bytes": 732432,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "hotel-guest": {
+  "tris": 2568,
+  "bytes": 494972,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "hotel-housekeeper": {
+  "tris": 4292,
+  "bytes": 771160,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "hotel-manager": {
+  "tris": 3832,
+  "bytes": 654348,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "pool-lifeguard": {
+  "tris": 2692,
+  "bytes": 486156,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "room-service-waiter": {
+  "tris": 3338,
+  "bytes": 577868,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "army-general": {
+  "tris": 2564,
+  "bytes": 426516,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "army-officer": {
+  "tris": 2640,
+  "bytes": 457052,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "army-sniper": {
+  "tris": 2704,
+  "bytes": 461584,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "combat-engineer": {
+  "tris": 2616,
+  "bytes": 449524,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "combat-medic": {
+  "tris": 2210,
+  "bytes": 418144,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "machine-gunner": {
+  "tris": 3074,
+  "bytes": 508628,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "recon-scout": {
+  "tris": 2548,
+  "bytes": 444224,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "rifleman": {
+  "tris": 3272,
+  "bytes": 534304,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "assault-team-leader": {
+  "tris": 2564,
+  "bytes": 463236,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "black-ops-operator": {
+  "tris": 2413,
+  "bytes": 443712,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "convict-commando": {
+  "tris": 2776,
+  "bytes": 497628,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "drop-zone-paratrooper": {
+  "tris": 2852,
+  "bytes": 498896,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "field-radio-operator": {
+  "tris": 2600,
+  "bytes": 473404,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "frontline-rifleman": {
+  "tris": 3050,
+  "bytes": 545212,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "ghillie-sniper": {
+  "tris": 2384,
+  "bytes": 443508,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "night-recon-scout": {
+  "tris": 2676,
+  "bytes": 495920,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "booked-suspect": {
+  "tris": 4088,
+  "bytes": 688960,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "escaped-convict": {
+  "tris": 2904,
+  "bytes": 510460,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "tough-inmate": {
+  "tris": 2308,
+  "bytes": 438816,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "highway-patrol-officer": {
+  "tris": 4020,
+  "bytes": 660716,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "patrol-constable": {
+  "tris": 3460,
+  "bytes": 617864,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "police-chief": {
+  "tris": 3516,
+  "bytes": 560588,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "raid-officer": {
+  "tris": 3454,
+  "bytes": 579868,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "station-detective": {
+  "tris": 3188,
+  "bytes": 554432,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "bike-patrol-cop": {
+  "tris": 2516,
+  "bytes": 469052,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "harbor-police-chief": {
+  "tris": 2040,
+  "bytes": 391588,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "swat-breacher": {
+  "tris": 3642,
+  "bytes": 634348,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "vice-detective": {
+  "tris": 2384,
+  "bytes": 448096,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "power-suit-enforcer": {
+  "tris": 2938,
+  "bytes": 519452,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "gang-kingpin": {
+  "tris": 2592,
+  "bytes": 473524,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "neon-biker": {
+  "tris": 3158,
+  "bytes": 562664,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "skate-lookout": {
+  "tris": 3524,
+  "bytes": 622072,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "king": {
+  "tris": 2488,
+  "bytes": 443040,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "knight-captain": {
+  "tris": 2426,
+  "bytes": 441316,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "archer": {
+  "tris": 2312,
+  "bytes": 429436,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "footman": {
+  "tris": 1884,
+  "bytes": 356616,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "heavy-warrior": {
+  "tris": 2638,
+  "bytes": 472976,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "peasant-militia": {
+  "tris": 2588,
+  "bytes": 432944,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "priestess": {
+  "tris": 2188,
+  "bytes": 418080,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "royal-scout": {
+  "tris": 2304,
+  "bytes": 434252,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "court-crossbowman": {
+  "tris": 3636,
+  "bytes": 622648,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "court-jester": {
+  "tris": 3242,
+  "bytes": 574292,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "crowned-princess": {
+  "tris": 3488,
+  "bytes": 650820,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "prince": {
+  "tris": 3792,
+  "bytes": 633028,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "fairy-godmother": {
+  "tris": 2640,
+  "bytes": 480160,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "lady-knight": {
+  "tris": 4324,
+  "bytes": 770308,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "palace-halberdier": {
+  "tris": 3542,
+  "bytes": 596428,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "royal-herald": {
+  "tris": 3930,
+  "bytes": 689648,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "axe-thrower": {
+  "tris": 2958,
+  "bytes": 514212,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "berserker": {
+  "tris": 2968,
+  "bytes": 565000,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "boar-helm-spearman": {
+  "tris": 2536,
+  "bytes": 450652,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "clan-smith": {
+  "tris": 2878,
+  "bytes": 495408,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "longship-captain": {
+  "tris": 2822,
+  "bytes": 477040,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "mead-maiden": {
+  "tris": 3328,
+  "bytes": 518836,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "torch-raider": {
+  "tris": 2596,
+  "bytes": 457552,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "wolf-queen": {
+  "tris": 3132,
+  "bytes": 528856,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "gong-overlord": {
+  "tris": 3882,
+  "bytes": 621328,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "iron-fan-fighter": {
+  "tris": 2716,
+  "bytes": 548004,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "kendo-heavyweight": {
+  "tris": 3814,
+  "bytes": 630892,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "ring-boxer": {
+  "tris": 3380,
+  "bytes": 618692,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "shadow-kunoichi": {
+  "tris": 2586,
+  "bytes": 471972,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "street-brawler": {
+  "tris": 2656,
+  "bytes": 481496,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "sumo-champion": {
+  "tris": 3996,
+  "bytes": 719696,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "tassel-spear-master": {
+  "tris": 4030,
+  "bytes": 638404,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "arms-dealer": {
+  "tris": 3200,
+  "bytes": 563308,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "potion-seller": {
+  "tris": 3736,
+  "bytes": 672120,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "quest-granny": {
+  "tris": 2472,
+  "bytes": 473488,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "orc-iron-guard": {
+  "tris": 4682,
+  "bytes": 658920,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "orc-legion-archer": {
+  "tris": 3214,
+  "bytes": 514588,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "orc-legionary": {
+  "tris": 3072,
+  "bytes": 481636,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "orc-legion-commander": {
+  "tris": 3896,
+  "bytes": 570496,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "orc-shield-bearer": {
+  "tris": 2936,
+  "bytes": 477612,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "orc-warband-champion": {
+  "tris": 3322,
+  "bytes": 542400,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "orc-war-drummer": {
+  "tris": 3980,
+  "bytes": 581032,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "orc-war-shaman": {
+  "tris": 4046,
+  "bytes": 594444,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "orc-chain-brute": {
+  "tris": 2148,
+  "bytes": 382684,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "orc-pyromancer": {
+  "tris": 2396,
+  "bytes": 419488,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "bloodiron-grunt": {
+  "tris": 2160,
+  "bytes": 390276,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "bloodiron-halberdier": {
+  "tris": 2288,
+  "bytes": 409504,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "bloodiron-juggernaut": {
+  "tris": 3124,
+  "bytes": 502344,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "bloodiron-knight": {
+  "tris": 1324,
+  "bytes": 298684,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "bloodiron-shieldwall": {
+  "tris": 2376,
+  "bytes": 414668,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "bloodiron-smith": {
+  "tris": 1784,
+  "bytes": 329784,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "cleaver-butcher": {
+  "tris": 2470,
+  "bytes": 432124,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "night-witch": {
+  "tris": 1664,
+  "bytes": 335500,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "pumpkin-scarecrow": {
+  "tris": 3732,
+  "bytes": 647468,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "sheet-ghost": {
+  "tris": 968,
+  "bytes": 245568,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "stitched-brute": {
+  "tris": 2260,
+  "bytes": 400240,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "tomb-mummy": {
+  "tris": 2972,
+  "bytes": 559964,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "vampire-countess": {
+  "tris": 2316,
+  "bytes": 421984,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "werewolf-captain": {
+  "tris": 3204,
+  "bytes": 531224,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "green-flyer-monster": {
+  "tris": 240,
+  "bytes": 188848,
+  "clips": [
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "green-flyer-monster-2": {
+  "tris": 240,
+  "bytes": 188872,
+  "clips": [
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "red-rock-monster": {
+  "tris": 240,
+  "bytes": 192532,
+  "clips": [
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "red-rock-monster-2": {
+  "tris": 240,
+  "bytes": 192536,
+  "clips": [
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "yellow-dart-monster": {
+  "tris": 240,
+  "bytes": 169216,
+  "clips": [
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "yellow-dart-monster-2": {
+  "tris": 240,
+  "bytes": 169220,
+  "clips": [
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "purple-crystal-monster": {
+  "tris": 240,
+  "bytes": 207828,
+  "clips": [
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "purple-crystal-monster-2": {
+  "tris": 240,
+  "bytes": 207836,
+  "clips": [
+   "idle",
+   "attack",
+   "dead"
+  ],
+  "fur": false
+ },
+ "android-commander": {
+  "tris": 3400,
+  "bytes": 553856,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "goat-neck-mech": {
+  "tris": 4504,
+  "bytes": 696976,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "mono-eye-racer": {
+  "tris": 2904,
+  "bytes": 507716,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "robo-cat-helper": {
+  "tris": 4012,
+  "bytes": 695648,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "tin-toy-robot": {
+  "tris": 2840,
+  "bytes": 463872,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "tread-trooper-bot": {
+  "tris": 3252,
+  "bytes": 521320,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "truck-titan": {
+  "tris": 3004,
+  "bytes": 507048,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
+ },
+ "weld-arm-bot": {
+  "tris": 3056,
+  "bytes": 508932,
+  "clips": [
+   "Walk",
+   "Idle",
+   "Run",
+   "Special",
+   "Attack",
+   "Hit",
+   "Death"
+  ],
+  "fur": false
  }
 }

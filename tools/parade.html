@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Parade</title>
+<link rel="icon" href="data:,">
+<script>globalThis.ASSET_BASE = "/public/";</script>
+<script type="importmap">
+{ "imports": { "three": "../node_modules/three/build/three.module.js", "three/addons/": "../node_modules/three/examples/jsm/", "/core.js": "../js/core.js", "/kit/": "../js/kit/" } }
+</script>
+<canvas id="c"></canvas>
+<script type="module">
+import { Parade } from "../js/parade.js";
+const c = document.getElementById("c"), p = new Parade(c, { size: [2600, 640] });
+await p.load();
+p.draw();
+const blob = await new Promise((r) => { p.draw(); c.toBlob(r, "image/webp", 0.86); });
+await fetch("/parade.webp", { method: "POST", body: blob });
+window.ready = true;
+</script>

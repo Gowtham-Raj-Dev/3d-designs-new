@@ -10,10 +10,13 @@
 <script type="module">
 import { THREE } from "/core.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { MODELS } from "../js/models.js";
+import { MODELS as BUILT } from "../js/models.js";
+import { glbEntry } from "../js/glbrig.js";
 import { Viewer } from "../js/viewer.js";
 import { toGLB } from "../js/glb.js";
 
+const ready = await (await fetch("../js/gobkit.json")).json(), MODELS = [...BUILT, ...ready.map(glbEntry)];
+window.glbs = ready.map((m) => m.id);
 const V = new Viewer(document.getElementById("c"), { dpr: 1, size: [640, 640] });
 const post = (path, body) => fetch(`/${path}`, { method: "POST", body });
 const find = (id) => MODELS.find((m) => m.id === id);

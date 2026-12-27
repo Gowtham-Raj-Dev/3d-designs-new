@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Manrope } from "next/font/google";
 import Script from "next/script";
 import { Footer, Header } from "@/components/Chrome";
+import LiveCards from "@/components/LiveCards";
 import { AUTHOR, BRAND, file, GA_ID, GOOGLE_VERIFICATION, HOME_TEXT, HOME_TITLE, NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
+        <LiveCards />
         {/* CodeLove's own visit counter and network switches (admin.codelove.in) */}
         <Script src="https://admin.codelove.in/t.js" strategy="afterInteractive" />
         {GA_ID && (

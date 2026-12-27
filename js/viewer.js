@@ -141,8 +141,9 @@ export class Viewer {
    * Puts the camera at the model's first view so that it fills `fill` (0–1) of the frame.
    * stand: its lowest point goes to this height of the frame (−1 bottom … 1 top) instead of the middle.
    */
-  resetView(fill = this.canvas.clientHeight < 560 ? 0.68 : 0.8, stand = null) {
+  resetView(fill = null, stand = null) {
     if (!this.rig) return;
+    fill ??= (this.canvas.clientHeight < 560 ? 0.68 : 0.8) * (this.rig.entry.glb ? 0.8 : 1); // the ready-made ones jump and fall over
     const { center, size, radius } = this.box, [yaw, pitch] = this.rig.entry.view ?? [0.35, 0.1], cam = this.camera;
     this.resize();
     const dir = new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)), target = center.clone(), pts = this.points(), v = new THREE.Vector3();
@@ -151,16 +152,16 @@ export class Viewer {
     cam.near = radius * 0.03;
     cam.far = radius * 60;
     cam.updateProjectionMatrix();
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 28; i++) { // small steps: a gun or a horn that points at the camera would make big ones swing
       cam.position.copy(target).addScaledVector(dir, d);
       cam.lookAt(target);
       cam.updateMatrixWorld();
       let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
       for (const p of pts) { v.copy(p).project(cam); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); }
       const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), upv = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
-      target.addScaledVector(right, ((x0 + x1) / 2) * d * tan * cam.aspect);
-      target.addScaledVector(upv, (stand === null ? (y0 + y1) / 2 : y0 - stand) * d * tan);
-      d *= Math.max((x1 - x0) / 2, (y1 - y0) / 2) / fill;
+      target.addScaledVector(right, ((x0 + x1) / 2) * d * tan * cam.aspect * 0.7);
+      target.addScaledVector(upv, (stand === null ? (y0 + y1) / 2 : y0 - stand) * d * tan * 0.7);
+      d *= (Math.max((x1 - x0) / 2, (y1 - y0) / 2) / fill) ** 0.7;
     }
     this.controls.target.copy(target);
     cam.position.copy(target).addScaledVector(dir, d);

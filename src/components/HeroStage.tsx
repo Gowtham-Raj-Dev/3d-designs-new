@@ -1,24 +1,23 @@
 "use client";
-/** The stage on the front page: one live model in the middle, its neighbours beside it. The picture shows first; 3D follows. */
+/** The stage on the front page ("Try one here"): one live model in the middle, its neighbours beside it. The picture shows first; 3D follows. */
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { thumb } from "@/lib/site";
-import { getViewer, type Viewer3D } from "./viewer3d";
+import { getEntry, getViewer, type Viewer3D } from "./viewer3d";
 import { Arrow } from "./ui";
 
-export interface Star { id: string; name: string; group: string; actions: { key: string; name: string }[] }
+export interface Star { id: string; name: string; group: string; glb: boolean; actions: { key: string; name: string }[] }
 
 export default function HeroStage({ stars }: { stars: Star[] }) {
   const [at, setAt] = useState(0), [act, setAct] = useState(stars[0].actions[0].key), [live, setLive] = useState(false), [on, setOn] = useState(false);
   const host = useRef<HTMLDivElement>(null), view = useRef<Viewer3D | null>(null);
   const n = stars.length, star = stars[at];
 
-  // Fetch three.js only when the page is quiet, or as soon as someone touches the stage.
+  // The 3D is fetched when the stage comes near.
   useEffect(() => {
-    const go = () => setOn(true), quiet = window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 1500));
-    const start = () => quiet(go, { timeout: 4000 });
-    if (document.readyState === "complete") start(); else addEventListener("load", start, { once: true });
-    return () => removeEventListener("load", start);
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); near.disconnect(); } }, { rootMargin: "300px" });
+    near.observe(host.current!);
+    return () => near.disconnect();
   }, []);
 
   useEffect(() => {
@@ -26,9 +25,9 @@ export default function HeroStage({ stars }: { stars: Star[] }) {
     let off = false, viewer: Viewer3D | null = null, seen: IntersectionObserver | null = null;
     (async () => {
       try {
-        const got = await getViewer(), entry = got.models.find((x) => x.id === star.id);
+        const [got, entry] = await Promise.all([getViewer.main(), getEntry(star.id, star.glb ? star.actions.map((a) => a.key) : null)]);
         if (off || !entry || !host.current) return;
-        viewer = got.viewer;
+        viewer = got;
         viewer.canvas.setAttribute("aria-label", `${star.name}, 3D. Drag to turn.`);
         viewer.canvas.removeAttribute("aria-describedby");
         host.current.prepend(viewer.canvas);
@@ -67,7 +66,7 @@ export default function HeroStage({ stars }: { stars: Star[] }) {
     <div className="stage-hero" data-group={star.group} onPointerEnter={() => setOn(true)}>
       {side(-2)}{side(-1)}
       <div className="centre" ref={host}>
-        <img className={live ? "gone" : ""} src={thumb(star.id)} alt={`${star.name} 3D model`} width={640} height={640} fetchPriority="high" />
+        <img className={live ? "gone" : ""} src={thumb(star.id)} alt={`${star.name} 3D model`} width={640} height={640} loading="lazy" />
       </div>
       {side(1)}{side(2)}
       <div className="plate">
