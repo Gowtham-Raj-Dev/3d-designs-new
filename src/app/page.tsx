@@ -45,7 +45,7 @@ export default function Home() {
       <JsonLd data={{ "@graph": [...siteData, faqData(FAQ)] }} />
       <section className="hero">
         <div className="wrap">
-          <h1>Free 3D models that move</h1>
+          <h1>Free 3D models and designs</h1>
           <p>{models.length} characters, animals and things with {actionCount.toLocaleString("en-US")} animations. Play them here, then download the GLB. No login.</p>
           <div className="cta">
             <Link className="btn" href="/models/" prefetch={false}>Browse {models.length} models</Link>

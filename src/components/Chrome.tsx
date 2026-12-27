@@ -36,7 +36,7 @@ export function Footer() {
         <div className="foot-main">
           <div className="foot-brand">
             <Logo />
-            <p>Free 3D models that move, for games, videos and lessons.</p>
+            <p>Free 3D models and designs that move, for games, videos and lessons.</p>
             <Link className="btn small" href="/models/" prefetch={false}>Browse {models.length} models</Link>
             <p>Our bigger library, with more than {LIBRARY.count} mostly still models: <a href={LIBRARY.url}>{LIBRARY.host}</a></p>
           </div>

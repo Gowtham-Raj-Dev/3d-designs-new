@@ -3,7 +3,7 @@ import JsonLd from "@/components/JsonLd";
 import ModelView from "@/components/ModelView";
 import { Crumbs, Grid, Head } from "@/components/ui";
 import { models, toCard, type Model } from "@/lib/catalog";
-import { crumbs, pageMeta } from "@/lib/seo";
+import { crumbs, fit, pageMeta } from "@/lib/seo";
 import { abs, BRAND, size } from "@/lib/site";
 import { TOPICS } from "@/lib/topics";
 
@@ -14,12 +14,9 @@ const find = async ({ params }: Props) => { const { id } = await params; return 
 
 const and = (l: string[]) => (l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} and ${l.at(-1)}`);
 const acts = (m: Model) => { const l = m.actions.map((a) => a.name.toLowerCase()); return and(l.length > 9 ? [...l.slice(0, 7), `${l.length - 7} more`] : l); };
-const words = (m: Model) => `Free ${m.name} 3D model in GLB${m.info ? ` (${size(m.info.bytes)})` : ""} with ${m.clips === 1 ? "one animation" : `${m.clips} animations`}: ${acts(m)}. ${m.about}`;
+const words = (m: Model) => `Download the ${m.name} 3D model free in GLB${m.info ? ` (${size(m.info.bytes)})` : ""} with ${m.clips === 1 ? "one animation" : `${m.clips} animations`}: ${acts(m)}. ${m.about}`;
 const GOBKIT = { "@type": "Organization", name: "Gobkit", url: "https://gobkit.com" };
-function title(m: Model) {
-  for (const t of [`${m.name} 3D Model – Free GLB Download | 3D Designs`, `${m.name} 3D Model – Free GLB | 3D Designs`]) if (t.length <= 62) return t;
-  return `${m.name} 3D Model – Free GLB`;
-}
+const title = ({ name }: Model) => fit(`Free ${name} 3D Model Download (GLB) | 3D Designs`, `Free ${name} 3D Model Download | 3D Designs`, `Free ${name} 3D Model Download (GLB)`, `Free ${name} 3D Model Download`);
 /** Models that belong with this one: the same topic, then the same video, then the same category. */
 function related(m: Model) {
   const topic = TOPICS.find((t) => t.ids.includes(m.id)), i = models.indexOf(m);
@@ -30,7 +27,7 @@ function related(m: Model) {
 
 export async function generateMetadata(props: Props) {
   const m = await find(props);
-  return pageMeta({ title: title(m), description: words(m), path: `/model/${m.id}/`, image: `/og/${m.id}.jpg`, alt: `${m.name} 3D model` });
+  return pageMeta({ title: title(m), description: words(m), path: `/model/${m.id}/`, image: `/og/${m.id}.jpg`, alt: `Free ${m.name} 3D model` });
 }
 export default async function ModelPage(props: Props) {
   const m = await find(props), i = models.indexOf(m), path = `/model/${m.id}/`, topics = TOPICS.filter((t) => t.ids.includes(m.id));

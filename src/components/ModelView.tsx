@@ -107,7 +107,7 @@ export default function ModelView({ model: m, prev, next }: { model: Model; prev
         </div>
       </div>
       <section className="panel">
-        <h1>{m.name} <span>3D model</span></h1>
+        <h1>{m.name} <span>Free 3D model download</span></h1>
         <p>{m.about}</p>
 
         <h2 id="acth">Actions</h2>
@@ -135,7 +135,7 @@ export default function ModelView({ model: m, prev, next }: { model: Model; prev
 
         <h2>Download</h2>
         <div className="dl">
-          {info && <a className="big" href={file(`models/${m.id}.glb`)} download={`${m.id}.glb`}>3D model (GLB)<small>{size(info.bytes)}, with animations</small></a>}
+          {info && <a className="big" href={file(`models/${m.id}.glb`)} download={`${m.id}.glb`}>Download GLB<small>free, {size(info.bytes)}</small></a>}
           <button type="button" className="big alt" onClick={picture}>Picture (PNG)<small>no background</small></button>
         </div>
         <p role="status">{said}</p>

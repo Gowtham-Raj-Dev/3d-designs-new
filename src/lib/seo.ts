@@ -9,6 +9,11 @@ export function clamp(text: string, max = 158): string {
   return end >= 100 ? head.slice(0, end + 1) : `${head.slice(0, head.lastIndexOf(" ")).replace(/[,;:–-]+$/, "")}…`;
 }
 
+/** The first of these page titles that Google shows in full. */
+export const fit = (...list: string[]) => list.find((t) => t.length <= 60) ?? list.at(-1)!;
+/** "Free Dog 3D Models with Animations" becomes a title that also says it is a download. */
+export const listTitle = (title: string) => { const t = title.replace(" (GLB)", ""); return fit(`${t}: Download GLB | 3D Designs`, `${t}: Download GLB`, `${t} | 3D Designs`, t); };
+
 /** Title, description, canonical address and share card of one page. `title` is used as it is. */
 export function pageMeta({ title, description, path, image = "/og/default.jpg", alt = NAME }: { title: string; description: string; path: string; image?: string; alt?: string }): Metadata {
   const text = clamp(description), images = [{ url: abs(image), width: 1200, height: 630, alt }];

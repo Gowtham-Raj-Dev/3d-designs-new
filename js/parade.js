@@ -5,6 +5,9 @@ import { WALKERS } from "./walkers.js";
 
 const GAP = 2.05, HILL = 34, SPEED = 0.62, TURN = 0.95, HUE = 0xff6b4a;
 
+/** Lets the page breathe: scrolling and clicks go first. A tab in the background gets no frames, so a timer helps out. */
+const pause = () => new Promise((r) => { const t = setTimeout(r, 120); requestAnimationFrame(() => { clearTimeout(t); setTimeout(r, 0); }); });
+
 export class Parade {
   constructor(canvas, { few = false, size = null } = {}) {
     const mid = WALKERS.length / 2;
@@ -39,8 +42,8 @@ export class Parade {
     Object.assign(this, { cast: [], way: 0, pace: 1, over: null, raf: 0, last: 0, gone: false, still: false });
     this.loop = this.loop.bind(this);
   }
-  /** The middle of the row comes first, so a visitor sees the first ones soon. */
-  async load() {
+  /** Loads the walkers and makes the graphics card ready in small steps, so that nothing stands still when they start. said(0 … 1): how far it is. */
+  async load(said = () => {}) {
     const order = this.list.map((w, i) => ({ ...w, i })).sort((a, b) => Math.abs(a.i - this.list.length / 2) - Math.abs(b.i - this.list.length / 2));
     const lane = [...order], one = async () => {
       for (let w; (w = lane.shift()) && !this.gone;) {
@@ -49,6 +52,8 @@ export class Parade {
         rig.root.updateMatrixWorld(true);
         const tall = new THREE.Box3().setFromObject(rig.root).max.y;
         rig.root.scale.setScalar(w.tall / tall);
+        said(0.1 + 0.7 * (this.cast.length + 1) / this.list.length);
+        await pause();
         this.cast.push({ ...w, rig, idle: Object.keys(entry.actions)[2], entry, now: w.walk, t: (w.i * 0.37) % 1, blend: 1, from: null });
       }
     };
@@ -56,6 +61,20 @@ export class Parade {
     if (this.gone) return this.dispose();
     for (const c of this.cast) this.scene.add(c.rig.root);
     this.step(0);
+    this.resize();
+    // The shaders are made in the background …
+    await this.renderer.compileAsync(this.scene, this.camera);
+    said(0.88);
+    // … and then the walkers are drawn for the first time one by one, unseen: each brings its picture, shape and shadow.
+    for (const c of this.cast) c.rig.root.visible = false;
+    for (const [i, c] of this.cast.entries()) {
+      await pause();
+      if (this.gone) return this.dispose();
+      c.rig.root.visible = true;
+      this.draw();
+      said(0.88 + 0.12 * (i + 1) / this.cast.length);
+    }
+    await pause();
   }
   play(c, key) {
     if (c.now === key) return;

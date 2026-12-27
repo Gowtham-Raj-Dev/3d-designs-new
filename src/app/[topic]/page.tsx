@@ -2,7 +2,7 @@ import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { Crumbs, Faq, Grid } from "@/components/ui";
 import { pick, toCard } from "@/lib/catalog";
-import { crumbs, faqData, listData, pageMeta } from "@/lib/seo";
+import { crumbs, faqData, listData, listTitle, pageMeta } from "@/lib/seo";
 import { TOPICS } from "@/lib/topics";
 
 type Props = { params: Promise<{ topic: string }> };
@@ -12,7 +12,7 @@ const find = async ({ params }: Props) => { const { topic } = await params; retu
 
 export async function generateMetadata(props: Props) {
   const t = await find(props);
-  return pageMeta({ title: `${t.title} | 3D Designs`, description: t.meta, path: `/${t.slug}/`, image: `/og/${t.slug}.jpg`, alt: t.title });
+  return pageMeta({ title: listTitle(t.title), description: t.meta, path: `/${t.slug}/`, image: `/og/${t.slug}.jpg`, alt: t.title });
 }
 export default async function TopicPage(props: Props) {
   const t = await find(props), path = `/${t.slug}/`, list = pick(t.ids);

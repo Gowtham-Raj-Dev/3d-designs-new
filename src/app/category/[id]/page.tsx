@@ -2,7 +2,7 @@ import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { Crumbs, Faq, Grid } from "@/components/ui";
 import { kinds, models, toCard } from "@/lib/catalog";
-import { crumbs, faqData, listData, pageMeta } from "@/lib/seo";
+import { crumbs, faqData, listData, listTitle, pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ id: string }> };
 export const dynamicParams = false;
@@ -11,7 +11,7 @@ const find = async ({ params }: Props) => { const { id } = await params; return 
 
 export async function generateMetadata(props: Props) {
   const k = await find(props);
-  return pageMeta({ title: `${k.title} (GLB) | 3D Designs`, description: `${k.count} free models. ${k.intro}`, path: `/category/${k.id}/`, image: `/og/category-${k.id}.jpg`, alt: k.title });
+  return pageMeta({ title: listTitle(k.title), description: `${k.count} free models. ${k.intro}`, path: `/category/${k.id}/`, image: `/og/category-${k.id}.jpg`, alt: k.title });
 }
 export default async function Category(props: Props) {
   const k = await find(props), path = `/category/${k.id}/`, list = models.filter((m) => m.group === k.id);

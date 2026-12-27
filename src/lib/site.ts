@@ -14,8 +14,8 @@ export const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "";
 /** The code from Search Console's "HTML tag" check. Empty = no tag. */
 export const GOOGLE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "";
 
-export const HOME_TITLE = "Free Animated 3D Models – GLB Download, No Login | CodeLove";
-export const HOME_TEXT = "Free animated 3D models to preview in your browser and download as GLB: animals, people, numbers, fireworks, trains and temples. No login needed.";
+export const HOME_TITLE = "Free 3D Models and Designs to Download (GLB) | CodeLove";
+export const HOME_TEXT = "Free 3D models and designs that move. Preview them in your browser and download as GLB: animals, people, numbers, fireworks, trains and temples. No login needed.";
 
 /** Address of a file in public/ for a plain <img> or <a>: Next adds the base path only to its own links. */
 export const file = (path: string) => `${BASE}/${path}`;
