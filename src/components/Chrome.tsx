@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { kinds } from "@/lib/catalog";
+import { kinds, models } from "@/lib/catalog";
 import { NETWORK_GROUPS } from "@/lib/network";
 import { AUTHOR, BRAND, DOMAIN, LIBRARY } from "@/lib/site";
 import { TOPICS } from "@/lib/topics";
+import Fold from "./Fold";
 import { Logo } from "./ui";
 
 export function Header() {
@@ -23,39 +24,42 @@ export function Header() {
   );
 }
 
+/** "Train 3D models" is "Train" in a list that already says 3D models. */
+const plain = (short: string) => short.replace(/ 3D (models|characters)/, "");
+const SITE: [string, string][] = [["/about/", "About"], ["/compare/", "3D Designs or 3D Models?"], ["/license/", "Licence"], ["/contact/", "Contact"], ["/privacy/", "Privacy policy"], ["/terms/", "Terms of use"]];
+
 export function Footer() {
-  const col = (title: string, links: [string, string][]) => (
-    <nav aria-label={title}>
-      <h2>{title}</h2>
-      <ul>{links.map(([href, name]) => <li key={href}><Link href={href} prefetch={false}>{name}</Link></li>)}</ul>
-    </nav>
-  );
+  const links = (list: [string, string][]) => <ul>{list.map(([href, name]) => <li key={href}><Link href={href} prefetch={false}>{name}</Link></li>)}</ul>;
   return (
     <footer className="foot">
       <div className="wrap">
-        <div className="foot-cols">
+        <div className="foot-main">
           <div className="foot-brand">
             <Logo />
-            <p>Free 3D models that move. Play them in your browser and download them as GLB for games, videos and lessons.</p>
-            <p>Need more than {LIBRARY.count} models, moving or not? See <a href={LIBRARY.url}>{LIBRARY.host}</a>.</p>
+            <p>Free 3D models that move, for games, videos and lessons.</p>
+            <Link className="btn small" href="/models/" prefetch={false}>Browse {models.length} models</Link>
+            <p>Our bigger library, with more than {LIBRARY.count} mostly still models: <a href={LIBRARY.url}>{LIBRARY.host}</a></p>
           </div>
-          {col("Categories", kinds.map((k) => [`/category/${k.id}/`, k.name]))}
-          {col("Topics", TOPICS.map((t) => [`/${t.slug}/`, t.short]))}
-          {col("Site", [["/models/", "All models"], ["/compare/", "3D Designs or 3D Models?"], ["/about/", "About"], ["/contact/", "Contact"], ["/license/", "Licence"], ["/privacy/", "Privacy policy"], ["/terms/", "Terms of use"]])}
+          <Fold title="Categories" className="two">{links(kinds.map((k) => [`/category/${k.id}/`, k.name]))}</Fold>
+          <Fold title="3D models by topic" className="two">{links(TOPICS.map((t) => [`/${t.slug}/`, plain(t.short)]))}</Fold>
         </div>
         {/* The CodeLove sites: admin.codelove.in (t.js) hides the ones that are switched off there. */}
         <nav aria-label="CodeLove network" data-cl-network-footer className="net">
-          <h2>CodeLove network</h2>
-          <div>
-            {NETWORK_GROUPS.map((g) => (
-              <div key={g.title}>
-                <h3>{g.title}</h3>
-                <ul>{g.sites.map((s) => <li key={s.host}><a href={`https://${s.host}`} title={s.desc} {...(s.host === DOMAIN ? { "aria-current": "page" as const } : {})}>{s.name}</a></li>)}</ul>
-              </div>
-            ))}
-          </div>
+          <Fold title="More free tools from CodeLove">
+            <div className="net-cols">
+              {NETWORK_GROUPS.map((g) => (
+                <div key={g.title}>
+                  <h3>{g.title}</h3>
+                  <ul>{g.sites.map((s) => <li key={s.host}><a href={`https://${s.host}`} title={s.desc} {...(s.host === DOMAIN ? { "aria-current": "page" as const } : {})}>{s.name}</a></li>)}</ul>
+                </div>
+              ))}
+            </div>
+          </Fold>
         </nav>
-        <p className="made">Made by <a href={AUTHOR.url}>{AUTHOR.name}</a> at <a href={BRAND.url} data-cl-keep>{BRAND.name}</a>. Many characters by <a href="https://gobkit.com" rel="noopener">Gobkit</a> (CC0). Stone, wood and sky photos by <a href="https://polyhaven.com" rel="noopener">Poly Haven</a> (CC0).</p>
+        <div className="foot-end">
+          <nav aria-label="About this site">{links(SITE)}</nav>
+          <p>Made by <a href={AUTHOR.url}>{AUTHOR.name}</a> at <a href={BRAND.url} data-cl-keep>{BRAND.name}</a>. Many characters by <a href="https://gobkit.com" rel="noopener">Gobkit</a>, photos by <a href="https://polyhaven.com" rel="noopener">Poly Haven</a> (both CC0).</p>
+        </div>
       </div>
     </footer>
   );

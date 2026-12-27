@@ -3,6 +3,7 @@
 import { useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Card } from "@/lib/catalog";
 import { visit } from "@/lib/visit";
+import Dropdown from "./Dropdown";
 import { Grid } from "./ui";
 
 interface Props { cards: Card[]; words: Record<string, string>; kinds: { id: string; name: string }[]; videos: { id: number; title: string }[] }
@@ -15,6 +16,7 @@ export default function Gallery({ cards, words: extra, kinds, videos }: Props) {
   const [q, setQ] = useState(""), [kind, setKind] = useState(""), [video, setVideo] = useState(0), [ready, setReady] = useState(false), [shown, setShown] = useState(STEP);
   const box = useRef<HTMLInputElement>(null), end = useRef<HTMLDivElement>(null);
   const text = useMemo(() => new Map(cards.map((m) => [m.id, [m.id, m.name, m.about, extra[m.id], kinds.find((k) => k.id === m.group)?.name, videos.find((v) => v.id === m.video)?.title].join(" ").toLowerCase()])), [cards, extra, kinds, videos]);
+  const films = useMemo(() => [{ value: 0, name: "Any video" }, ...videos.map((v) => ({ value: v.id, name: v.title, count: cards.filter((m) => m.video === v.id).length }))], [cards, videos]);
   const typed = useDeferredValue(q);
   const found = useMemo(() => {
     const words = typed.toLowerCase().split(/\s+/).filter(Boolean);
@@ -86,13 +88,7 @@ export default function Gallery({ cards, words: extra, kinds, videos }: Props) {
       <div className="wrap">
         <div className="found">
           <p role="status">{hits.length} {hits.length === 1 ? "model" : "models"}</p>
-          <label>
-            <span>Made for the video</span>
-            <select value={video} onChange={(e) => setVideo(Number(e.target.value))}>
-              <option value={0}>Any</option>
-              {videos.map((v) => <option key={v.id} value={v.id}>{v.title}</option>)}
-            </select>
-          </label>
+          <Dropdown label="Made for the video" options={films} value={video} onChange={(v) => { setVideo(v); setShown(STEP); }} />
         </div>
         <Grid list={hits.slice(0, shown)} />
         {more && <div className="more-end" ref={end}><button type="button" className="btn line" onClick={() => setShown((n) => n + STEP)}>Show more models</button></div>}

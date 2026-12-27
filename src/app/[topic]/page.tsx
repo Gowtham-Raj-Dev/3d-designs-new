@@ -1,6 +1,5 @@
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
-import PackButton from "@/components/PackButton";
 import { Crumbs, Faq, Grid } from "@/components/ui";
 import { pick, toCard } from "@/lib/catalog";
 import { crumbs, faqData, listData, pageMeta } from "@/lib/seo";
@@ -24,7 +23,6 @@ export default async function TopicPage(props: Props) {
         <Crumbs list={[["Home", "/"], ["Models", "/models/"], [t.short, null]]} />
         <h1>{t.title}</h1>
         <p>{t.intro}</p>
-        <PackButton list={list.map(({ id, name, bytes }) => ({ id, name, bytes }))} name={t.slug} />
       </div>
       <div className="wrap"><Grid list={list.map(toCard)} /></div>
       <div className="wrap section prose">{t.text.map((p) => <p key={p}>{p}</p>)}</div>
