@@ -70,7 +70,7 @@ export default function HeroStage({ stars }: { stars: Star[] }) {
       </div>
       {side(1)}{side(2)}
       <div className="plate">
-        <button type="button" className="round" onClick={() => go(at - 1)} aria-label="Previous model"><Arrow /></button>
+        <button type="button" className="round prev" onClick={() => go(at - 1)} aria-label="Previous model"><Arrow /></button>
         <div>
           <p aria-live="polite">{star.name}</p>
           <div className="chips" role="group" aria-label={`Actions of ${star.name}`}>
@@ -78,7 +78,7 @@ export default function HeroStage({ stars }: { stars: Star[] }) {
             <Link href={`/model/${star.id}/`} prefetch={false}>Download</Link>
           </div>
         </div>
-        <button type="button" className="round next" onClick={() => go(at + 1)} aria-label="Next model"><Arrow /></button>
+        <button type="button" className="round" onClick={() => go(at + 1)} aria-label="Next model"><Arrow /></button>
       </div>
     </div>
   );

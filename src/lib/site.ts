@@ -6,6 +6,8 @@ export const DOMAIN = "3ddesigns.codelove.in";
 export const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
 export const EMAIL = "support@codelove.in";
 export const BRAND = { name: "CodeLove", url: "https://codelove.in", id: "https://codelove.in/#organization" };
+/** The sister site with the big library. */
+export const LIBRARY = { url: "https://models.codelove.in", host: "models.codelove.in", count: "8,500" };
 export const AUTHOR = { name: "Gowtham", url: "https://gowtham.codelove.in", id: "https://gowtham.codelove.in/#person" };
 /** Google Analytics 4 measurement ID (G-…). Empty = no Google Analytics on the page. */
 export const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "";
@@ -13,7 +15,7 @@ export const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "";
 export const GOOGLE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "";
 
 export const HOME_TITLE = "Free Animated 3D Models – GLB Download, No Login | CodeLove";
-export const HOME_TEXT = "Free animated 3D models to preview in your browser and download as GLB: animals, people, dinosaurs, robots, trains and temples. No login needed.";
+export const HOME_TEXT = "Free animated 3D models to preview in your browser and download as GLB: animals, people, numbers, fireworks, trains and temples. No login needed.";
 
 /** Address of a file in public/ for a plain <img> or <a>: Next adds the base path only to its own links. */
 export const file = (path: string) => `${BASE}/${path}`;

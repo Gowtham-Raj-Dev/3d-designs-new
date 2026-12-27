@@ -1552,6 +1552,417 @@
   ],
   "fur": false
  },
+ "happy-new-year-2027-sign": {
+  "tris": 121440,
+  "bytes": 1555800,
+  "clips": [
+   "wave",
+   "appear"
+  ],
+  "fur": false
+ },
+ "2027-gold-balloons": {
+  "tris": 19296,
+  "bytes": 333252,
+  "clips": [
+   "float",
+   "bounce",
+   "blowup"
+  ],
+  "fur": false
+ },
+ "2027-rainbow-balloons": {
+  "tris": 19296,
+  "bytes": 334124,
+  "clips": [
+   "float",
+   "bounce",
+   "blowup"
+  ],
+  "fur": false
+ },
+ "2027-silver-star-balloons": {
+  "tris": 20476,
+  "bytes": 414584,
+  "clips": [
+   "float",
+   "bounce",
+   "blowup"
+  ],
+  "fur": false
+ },
+ "2027-balloon-arch": {
+  "tris": 78744,
+  "bytes": 1395252,
+  "clips": [
+   "sway",
+   "party"
+  ],
+  "fur": false
+ },
+ "2027-flying-balloons": {
+  "tris": 50464,
+  "bytes": 976436,
+  "clips": [
+   "float",
+   "fly"
+  ],
+  "fur": false
+ },
+ "2027-marquee-lights": {
+  "tris": 81724,
+  "bytes": 1431988,
+  "clips": [
+   "chase",
+   "blink"
+  ],
+  "fur": false
+ },
+ "new-year-cake-2027": {
+  "tris": 117592,
+  "bytes": 2390212,
+  "clips": [
+   "burn",
+   "blow"
+  ],
+  "fur": false
+ },
+ "2027-surprise-gift": {
+  "tris": 26656,
+  "bytes": 647580,
+  "clips": [
+   "open",
+   "shake"
+  ],
+  "fur": false
+ },
+ "new-year-countdown-clock": {
+  "tris": 37648,
+  "bytes": 802316,
+  "clips": [
+   "midnight",
+   "tick"
+  ],
+  "fur": false
+ },
+ "new-year-balloon-bunch": {
+  "tris": 17768,
+  "bytes": 343040,
+  "clips": [
+   "sway",
+   "dance"
+  ],
+  "fur": false
+ },
+ "party-popper": {
+  "tris": 25720,
+  "bytes": 696556,
+  "clips": [
+   "pop",
+   "shake"
+  ],
+  "fur": false
+ },
+ "disco-ball": {
+  "tris": 3052,
+  "bytes": 134864,
+  "clips": [
+   "spin",
+   "party"
+  ],
+  "fur": false
+ },
+ "firework-rocket": {
+  "tris": 16688,
+  "bytes": 738644,
+  "clips": [
+   "launch",
+   "ready"
+  ],
+  "fur": false
+ },
+ "fireworks-show": {
+  "tris": 26180,
+  "bytes": 2636876,
+  "clips": [
+   "show",
+   "finale"
+  ],
+  "fur": false
+ },
+ "flower-pot-cracker": {
+  "tris": 15912,
+  "bytes": 1246732,
+  "clips": [
+   "fountain",
+   "grow"
+  ],
+  "fur": false
+ },
+ "ground-chakra": {
+  "tris": 27032,
+  "bytes": 1191496,
+  "clips": [
+   "spin",
+   "start"
+  ],
+  "fur": false
+ },
+ "sparkler": {
+  "tris": 10488,
+  "bytes": 642912,
+  "clips": [
+   "burn",
+   "wave"
+  ],
+  "fur": false
+ },
+ "kid-with-sparkler": {
+  "tris": 57544,
+  "bytes": 1497580,
+  "clips": [
+   "play",
+   "cheer"
+  ],
+  "fur": true
+ },
+ "cracker-garland": {
+  "tris": 18352,
+  "bytes": 406196,
+  "clips": [
+   "burst",
+   "hang"
+  ],
+  "fur": false
+ },
+ "cracker-bomb": {
+  "tris": 24352,
+  "bytes": 848412,
+  "clips": [
+   "fuse",
+   "boom"
+  ],
+  "fur": false
+ },
+ "numbers-0-to-9": {
+  "tris": 54608,
+  "bytes": 1056180,
+  "clips": [
+   "wave",
+   "count"
+  ],
+  "fur": false
+ },
+ "number-0-character": {
+  "tris": 16656,
+  "bytes": 276628,
+  "clips": [
+   "walk",
+   "wave",
+   "dance",
+   "jump"
+  ],
+  "fur": false
+ },
+ "number-1-character": {
+  "tris": 23232,
+  "bytes": 406908,
+  "clips": [
+   "walk",
+   "wave",
+   "dance",
+   "jump"
+  ],
+  "fur": false
+ },
+ "number-2-character": {
+  "tris": 21296,
+  "bytes": 368232,
+  "clips": [
+   "walk",
+   "wave",
+   "dance",
+   "jump"
+  ],
+  "fur": false
+ },
+ "number-3-character": {
+  "tris": 21296,
+  "bytes": 368248,
+  "clips": [
+   "walk",
+   "wave",
+   "dance",
+   "jump"
+  ],
+  "fur": false
+ },
+ "number-4-character": {
+  "tris": 23232,
+  "bytes": 406908,
+  "clips": [
+   "walk",
+   "wave",
+   "dance",
+   "jump"
+  ],
+  "fur": false
+ },
+ "number-5-character": {
+  "tris": 23808,
+  "bytes": 417844,
+  "clips": [
+   "walk",
+   "wave",
+   "dance",
+   "jump"
+  ],
+  "fur": false
+ },
+ "number-6-character": {
+  "tris": 19168,
+  "bytes": 325936,
+  "clips": [
+   "walk",
+   "wave",
+   "dance",
+   "jump"
+  ],
+  "fur": false
+ },
+ "number-7-character": {
+  "tris": 20528,
+  "bytes": 353660,
+  "clips": [
+   "walk",
+   "wave",
+   "dance",
+   "jump"
+  ],
+  "fur": false
+ },
+ "number-8-character": {
+  "tris": 17424,
+  "bytes": 291560,
+  "clips": [
+   "walk",
+   "wave",
+   "dance",
+   "jump"
+  ],
+  "fur": false
+ },
+ "number-9-character": {
+  "tris": 19168,
+  "bytes": 325920,
+  "clips": [
+   "walk",
+   "wave",
+   "dance",
+   "jump"
+  ],
+  "fur": false
+ },
+ "number-0-balloon": {
+  "tris": 1536,
+  "bytes": 40744,
+  "clips": [
+   "float",
+   "spin",
+   "blowup"
+  ],
+  "fur": false
+ },
+ "number-1-balloon": {
+  "tris": 8112,
+  "bytes": 171032,
+  "clips": [
+   "float",
+   "spin",
+   "blowup"
+  ],
+  "fur": false
+ },
+ "number-2-balloon": {
+  "tris": 6176,
+  "bytes": 132364,
+  "clips": [
+   "float",
+   "spin",
+   "blowup"
+  ],
+  "fur": false
+ },
+ "number-3-balloon": {
+  "tris": 6176,
+  "bytes": 132380,
+  "clips": [
+   "float",
+   "spin",
+   "blowup"
+  ],
+  "fur": false
+ },
+ "number-4-balloon": {
+  "tris": 8112,
+  "bytes": 171028,
+  "clips": [
+   "float",
+   "spin",
+   "blowup"
+  ],
+  "fur": false
+ },
+ "number-5-balloon": {
+  "tris": 8688,
+  "bytes": 181972,
+  "clips": [
+   "float",
+   "spin",
+   "blowup"
+  ],
+  "fur": false
+ },
+ "number-6-balloon": {
+  "tris": 4048,
+  "bytes": 90060,
+  "clips": [
+   "float",
+   "spin",
+   "blowup"
+  ],
+  "fur": false
+ },
+ "number-7-balloon": {
+  "tris": 5408,
+  "bytes": 117772,
+  "clips": [
+   "float",
+   "spin",
+   "blowup"
+  ],
+  "fur": false
+ },
+ "number-8-balloon": {
+  "tris": 2304,
+  "bytes": 55684,
+  "clips": [
+   "float",
+   "spin",
+   "blowup"
+  ],
+  "fur": false
+ },
+ "number-9-balloon": {
+  "tris": 4048,
+  "bytes": 90044,
+  "clips": [
+   "float",
+   "spin",
+   "blowup"
+  ],
+  "fur": false
+ },
  "little-corgi": {
   "tris": 508,
   "bytes": 107068,

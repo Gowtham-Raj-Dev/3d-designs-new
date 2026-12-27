@@ -21,6 +21,7 @@ import { trimFur, tufts } from "./rig.js";
 import { MODELS_A, VIDEOS_A } from "./models-a.js";
 import { MODELS_B, VIDEOS_B } from "./models-b.js";
 import { MODELS_C, VIDEOS_C } from "./models-c.js";
+import { MODELS_NY } from "./models-ny.js";
 
 const { sin, cos, abs, exp, PI, max } = Math;
 const act = (en, dur, pose) => ({ en, dur, pose });
@@ -258,11 +259,11 @@ const props = [
     note: "In the GLB each flame is a still picture that stretches and shrinks. The moving fire you see here works only on the web.",
   },
   {
-    id: "balloon-2026", group: "home", light: 1.2, en: "2026 Gold Balloons", about: "The gold balloons floating behind everyone at the start of the video.", video: 50,
+    id: "balloon-2026", group: "party", light: 1.2, en: "2026 Gold Balloons", about: "The gold balloons floating behind everyone at the start of the video.", video: 50,
     make: () => balloons([["2", -1.23], ["0", -0.41], ["2", 0.41], ["6", 1.23]]), actions: balloonActions, view: [0.3, 0.05], thumb: { action: "float", p: 0 },
   },
   {
-    id: "balloon-67", group: "home", light: 1.2, en: "Six Seven Balloons", about: "The balloons that danced above the Six Seven kids.", video: 50,
+    id: "balloon-67", group: "numbers", light: 1.2, en: "Six Seven Balloons", about: "The balloons that danced above the Six Seven kids.", video: 50,
     make: () => balloons([["6", -0.42, foil(0xff3b4e)], ["7", 0.42, foil(0x2f7bff)]]), actions: balloonActions, view: [0.3, 0.05], thumb: { action: "float", p: 0 },
   },
   {
@@ -361,4 +362,4 @@ function flicker(m, P) {
 }
 
 const fromShorts = [...MODELS_A, ...MODELS_B, ...MODELS_C].map(({ kind, ...m }) => ({ ...m, group: m.group !== "props" ? m.group : kind === "people" ? "characters" : kind }));
-export const MODELS = [...animals, ...characters, ...fruits, ...props, ...fromShorts];
+export const MODELS = [...animals, ...characters, ...fruits, ...MODELS_NY, ...props, ...fromShorts];

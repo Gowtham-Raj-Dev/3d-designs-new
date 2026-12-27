@@ -23,6 +23,9 @@ Settings (see `src/lib/site.ts`, which also names the ones for Google Analytics 
 
 `.github/workflows/nextjs.yml` builds and publishes to GitHub Pages on every push to `main`. `public/CNAME` holds the domain.
 
+New Year, crackers and numbers are in `js/models-ny.js`. For AI assistants and scripts the build writes `/llms.txt`, `/llms-full.txt` and
+`/catalog.json` (`src/lib/ai.ts`); `/compare/` explains the difference from models.codelove.in.
+
 ## Add a model
 
 1. **Build the object.** A small one goes straight into `js/models.js`; a bigger one gets its own file in `js/props/`

@@ -1,18 +1,23 @@
 import Link from "next/link";
+import Carousel from "@/components/Carousel";
 import HeroStage from "@/components/HeroStage";
 import JsonLd from "@/components/JsonLd";
 import Parade from "@/components/Parade";
-import { Arrow, Faq, Head, ModelCard } from "@/components/ui";
+import { LibraryLink, TwoTable } from "@/components/TwoSites";
+import { Faq, Head, ModelCard } from "@/components/ui";
 import { actionCount, builtCount, kinds, models, pick, readyCount, toCard } from "@/lib/catalog";
 import { faqData, pageMeta, siteData } from "@/lib/seo";
-import { HOME_TEXT, HOME_TITLE, thumb } from "@/lib/site";
+import { HOME_TEXT, HOME_TITLE, LIBRARY, thumb } from "@/lib/site";
 import { HOME_TOPICS, TOPICS } from "@/lib/topics";
 import { WALKERS } from "../../js/walkers.js";
 
 export const metadata = pageMeta({ title: HOME_TITLE, description: HOME_TEXT, path: "/", alt: "3D Designs: free animated 3D models" });
 
-const STARS = ["sheru-bhai", "accountant", "electric-train-engine", "thanjavur-big-temple", "robo-cat-helper", "dragon-seismoscope", "tomato"];
-const SHELVES: { title: string; text: string; href: string; link: string; ids: string[] }[] = [
+const STARS = ["fireworks-show", "number-3-character", "sheru-bhai", "accountant", "electric-train-engine", "thanjavur-big-temple", "robo-cat-helper", "dragon-seismoscope", "tomato"];
+interface Shelf { title: string; text: string; href: string; link: string; ids: string[] }
+const NEW_YEAR: Shelf = { title: "Happy New Year 2027", text: "Crackers that really burst, 2027 balloons, a cake and a countdown. Open one and press its button.", href: "/category/party/", link: "All New Year models", ids: ["fireworks-show", "2027-flying-balloons", "flower-pot-cracker", "happy-new-year-2027-sign", "firework-rocket", "2027-surprise-gift", "new-year-cake-2027", "ground-chakra", "2027-balloon-arch", "kid-with-sparkler", "new-year-countdown-clock", "cracker-garland"] };
+const SHELVES: Shelf[] = [
+  { title: "1, 2, 3 and all the others", text: "Each number is a model of its own, with a face, arms and legs, or as a foil balloon.", href: "/category/numbers/", link: "All numbers", ids: ["number-1-character", "number-2-character", "number-3-character", "number-4-character", "number-5-character", "number-6-character", "number-7-character", "number-8-character", "number-9-character", "number-0-character", "numbers-0-to-9"] },
   { title: "Zoo on the loose", text: "Animals, birds and a dinosaur that walk, rest and tumble over.", href: "/category/animals/", link: "All animals", ids: ["lion", "cartoon-elephant", "dog-husky", "highland-cow", "peacock", "triceratops", "red-panda", "flamingo", "blue-whale", "zebra"] },
   { title: "People at work", text: "Over a hundred jobs, each with the right tool in hand.", href: "/category/people/", link: "All people", ids: ["head-chef", "white-coat-doctor", "fire-chief", "airline-captain", "art-teacher", "welder", "sunflower-grower", "paramedic", "hotel-manager", "flower-seller"] },
   { title: "Made in India", text: "Temples, trains and everyday things we built ourselves, down to the moving parts.", href: "/category/buildings/", link: "All buildings", ids: ["stone-chariot", "konark-wheel", "pressure-cooker", "kattumaram", "coconut-tree", "brass-oil-lamp", "village-house", "whole-lift", "bronze-toad", "human-eye"] },
@@ -20,14 +25,17 @@ const SHELVES: { title: string; text: string; href: string; link: string; ids: s
 
 const FAQ = [
   { q: "Where can I download free 3D models with animations?", a: `Here. All ${models.length} models on 3D Designs have at least one animation, and you can play it in your browser before you download the GLB. There is no login.` },
+  { q: "Are there free New Year 2027 3D models?", a: "Yes: 2027 in gold, silver and rainbow balloons, a Happy New Year sign, a cake, a countdown clock, and rockets, flower pots and sparklers with sparks that move. All are free GLB files." },
   { q: "Can I use the models in a game or a YouTube video?", a: "Yes. They are free for personal and commercial projects, such as games, videos, apps and lessons. Credit is welcome but not required." },
   { q: "Which programs open a GLB file?", a: "Blender, Godot, three.js, Babylon.js, Windows 3D Viewer and PowerPoint for Microsoft 365 open GLB directly. Unity needs the free glTFast package, and Unreal Engine 5 imports GLB with its glTF importer." },
   { q: "Are the animations inside the file?", a: "Yes. Every action you see on a model's page is saved in the GLB as an animation clip with its own name." },
   { q: "Who made the models?", a: `We built ${builtCount} of them in code for our own videos: temples, trains, fruits, science models and more. The other ${readyCount}, mostly cartoon animals and people, come from Gobkit, who gave them to everyone under CC0. The model page says which is which.` },
   { q: "How do I put a 3D model in PowerPoint?", a: "Download the GLB, open PowerPoint for Microsoft 365 and choose Insert, 3D Models, This Device. Pick the file, then drag the model to turn it on the slide." },
   { q: "Can I get a picture instead of a 3D file?", a: "Yes. Turn the model to the angle you want and press Picture (PNG). You get a large image with no background, ready for a thumbnail or a poster." },
-  { q: "How is this different from CodeLove 3D Models?", a: "models.codelove.in is a big library of thousands of models, most of them still. 3D Designs is a smaller, hand-picked set in which every single model moves." },
+  { q: "How is this different from CodeLove 3D Models?", a: `models.codelove.in is a library of more than ${LIBRARY.count} models, most of them still. 3D Designs is a smaller, hand-picked set in which every single model moves.` },
 ];
+
+const shelf = ({ ids, ...s }: Shelf) => ({ ...s, children: pick(ids).map((m) => <li key={m.id}><ModelCard m={toCard(m)} /></li>) });
 
 export default function Home() {
   const stars = pick(STARS).map(({ id, name, group, play, actions }) => ({ id, name, group, glb: !!play, actions }));
@@ -47,6 +55,8 @@ export default function Home() {
         <Parade names={names} />
       </section>
 
+      <Carousel {...shelf(NEW_YEAR)} />
+
       <section className="wrap section" id="categories">
         <Head title="Pick a category" text="Every model on this site moves. With a mouse, just point at one." />
         <ul className="kinds">
@@ -58,15 +68,11 @@ export default function Home() {
               </Link>
             </li>
           ))}
+          <li className="all"><Link href="/models/" prefetch={false}><span><strong>All {models.length} models</strong><em>Search and filter</em></span></Link></li>
         </ul>
       </section>
 
-      {SHELVES.map((s) => (
-        <section className="section shelf" key={s.title}>
-          <div className="wrap"><Head title={s.title} text={s.text}><Link className="more" href={s.href} prefetch={false}>{s.link} <Arrow /></Link></Head></div>
-          <ul className="rail" tabIndex={0} aria-label={s.title}>{pick(s.ids).map((m) => <li key={m.id}><ModelCard m={toCard(m)} /></li>)}</ul>
-        </section>
-      ))}
+      {SHELVES.map((s) => <Carousel key={s.title} {...shelf(s)} />)}
 
       <section className="section try">
         <Head title="Press a button, see it move" text="This is how every model page works. Drag to turn." />
@@ -95,6 +101,12 @@ export default function Home() {
           ))}
         </ul>
         <ul className="pills">{TOPICS.filter((t) => !HOME_TOPICS.includes(t.slug)).map((t) => <li key={t.slug}><Link href={`/${t.slug}/`} prefetch={false}>{t.short}</Link></li>)}</ul>
+      </section>
+
+      <section className="wrap section" id="two-sites">
+        <Head title="3D Designs or 3D Models?" text={`We run two free sites. Here every model moves. On ${LIBRARY.host} you choose from more than ${LIBRARY.count} models, most of them still.`} />
+        <TwoTable />
+        <div className="cta start"><LibraryLink /><Link className="more" href="/compare/" prefetch={false}>More about the difference</Link></div>
       </section>
 
       <Faq list={FAQ} />

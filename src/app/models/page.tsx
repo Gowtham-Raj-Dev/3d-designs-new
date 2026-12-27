@@ -1,8 +1,10 @@
+import Link from "next/link";
 import Gallery from "@/components/Gallery";
 import JsonLd from "@/components/JsonLd";
 import { Crumbs } from "@/components/ui";
 import { cards, kinds, models, videos } from "@/lib/catalog";
 import { crumbs, listData, pageMeta } from "@/lib/seo";
+import { LIBRARY } from "@/lib/site";
 import { TOPICS } from "@/lib/topics";
 
 const title = `All ${models.length} Free Animated 3D Models (GLB) | 3D Designs`;
@@ -19,6 +21,7 @@ export default function Models() {
       <JsonLd data={{ "@graph": [crumbs(["Home", "/"], ["Models", "/models/"]), listData("All 3D models", "/models/", description, models)] }} />
       <div className="wrap intro"><Crumbs list={[["Home", "/"], ["Models", null]]} /><h1>All 3D models</h1><p>Every model moves and is free to download. Search by name or job, or choose a category.</p></div>
       <Gallery cards={cards} words={words} kinds={kinds.map(({ id, name }) => ({ id, name }))} videos={videos} />
+      <p className="wrap also">Not here? Our sister site <a href={LIBRARY.url}>{LIBRARY.host}</a> has more than {LIBRARY.count} models, most of them without animation. <Link href="/compare/" prefetch={false}>See the difference</Link>.</p>
     </>
   );
 }

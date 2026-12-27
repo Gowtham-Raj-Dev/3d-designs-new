@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { kinds } from "@/lib/catalog";
 import { NETWORK_GROUPS } from "@/lib/network";
-import { AUTHOR, BRAND, DOMAIN } from "@/lib/site";
+import { AUTHOR, BRAND, DOMAIN, LIBRARY } from "@/lib/site";
 import { TOPICS } from "@/lib/topics";
 import { Logo } from "./ui";
 
@@ -14,7 +14,8 @@ export function Header() {
           <Link href="/models/" prefetch={false}>Models</Link>
           <Link href="/#categories" prefetch={false}>Categories</Link>
           <Link href="/#topics" prefetch={false}>Topics</Link>
-          <Link href="/license/" prefetch={false}>Licence</Link>
+          <Link href="/category/party/" prefetch={false}>New Year</Link>
+          <Link href="/compare/" prefetch={false}>3D Designs or 3D Models?</Link>
         </nav>
         <Link className="btn small" href="/models/" prefetch={false}>Browse models</Link>
       </div>
@@ -36,10 +37,11 @@ export function Footer() {
           <div className="foot-brand">
             <Logo />
             <p>Free 3D models that move. Play them in your browser and download them as GLB for games, videos and lessons.</p>
+            <p>Need more than {LIBRARY.count} models, moving or not? See <a href={LIBRARY.url}>{LIBRARY.host}</a>.</p>
           </div>
           {col("Categories", kinds.map((k) => [`/category/${k.id}/`, k.name]))}
           {col("Topics", TOPICS.map((t) => [`/${t.slug}/`, t.short]))}
-          {col("Site", [["/models/", "All models"], ["/about/", "About"], ["/contact/", "Contact"], ["/license/", "Licence"], ["/privacy/", "Privacy policy"], ["/terms/", "Terms of use"]])}
+          {col("Site", [["/models/", "All models"], ["/compare/", "3D Designs or 3D Models?"], ["/about/", "About"], ["/contact/", "Contact"], ["/license/", "Licence"], ["/privacy/", "Privacy policy"], ["/terms/", "Terms of use"]])}
         </div>
         {/* The CodeLove sites: admin.codelove.in (t.js) hides the ones that are switched off there. */}
         <nav aria-label="CodeLove network" data-cl-network-footer className="net">

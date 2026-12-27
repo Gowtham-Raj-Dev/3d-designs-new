@@ -27,7 +27,7 @@ export const siteData = [
   { "@type": "Organization", "@id": BRAND.id, name: BRAND.name, url: BRAND.url, founder: { "@id": AUTHOR.id } },
   {
     "@type": "WebSite", "@id": abs("/#website"), name: NAME, alternateName: ["CodeLove 3D Designs", "3ddesigns.codelove.in"], url: abs("/"),
-    description: HOME_TEXT, inLanguage: "en", creator: { "@id": AUTHOR.id }, publisher: { "@id": BRAND.id },
+    description: HOME_TEXT, disambiguatingDescription: "A hand-picked set of 3D models that all have animations. Not the same as models.codelove.in, the larger CodeLove library of mostly still models.", isAccessibleForFree: true, inLanguage: "en", creator: { "@id": AUTHOR.id }, publisher: { "@id": BRAND.id },
     // The model list reads ?q= (src/components/Gallery.tsx), so this address really searches.
     potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: `${abs("/models/")}?q={search_term_string}` }, "query-input": "required name=search_term_string" },
   },

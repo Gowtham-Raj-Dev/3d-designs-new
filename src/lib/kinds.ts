@@ -20,8 +20,28 @@ export const KIND_TEXT: Record<string, Text> = {
       { q: "Can I use them in a mobile game?", a: "Yes. Most have about 2,000 to 4,000 triangles, one small texture and one skeleton, so a phone can show many at once." },
     ],
   },
+  party: {
+    cover: "2027-rainbow-balloons", trio: ["firework-rocket", "2027-flying-balloons", "2027-surprise-gift"], title: "Free New Year 2027 and Firework 3D Models",
+    blurb: "2027 balloons, crackers that burst, a cake and more",
+    intro: "Everything for the last night of the year: 2027 in gold, silver and rainbow balloons, rockets and flower pots that really throw sparks, a cake with candles, a countdown clock and a box that opens. Press a button and watch it go off.",
+    faq: [
+      { q: "Do the crackers and fireworks really burst?", a: "Yes. Each spark is a small glowing shape that moves, so the burst you see on the page is also inside the GLB and plays in Blender, PowerPoint or a game engine." },
+      { q: "Can I use the 2027 models in a New Year greeting or video?", a: "Yes, for free, also in videos that earn money. Save a PNG with no background for a card or a thumbnail, or take the GLB for a full animation." },
+      { q: "Which Deepavali crackers are there?", a: "A rocket, a flower pot, a ground chakra, a sparkler, a red cracker string, a sky shot box and a round thread-wrapped cracker." },
+    ],
+  },
+  numbers: {
+    cover: "number-1-balloon", trio: ["number-1-character", "number-2-character", "number-3-character"], title: "Free 3D Number Models, 0 to 9",
+    blurb: "Each number on its own, as a friend or a balloon",
+    intro: "Every number from 0 to 9 is a model of its own, in two styles: a cheerful character with a face, arms and legs, and a shiny foil balloon. Put them side by side to make any age, year or score.",
+    faq: [
+      { q: "Can I download just one number?", a: "Yes. Each number has its own page and its own GLB. There is also one file with all ten digits." },
+      { q: "How do I make a number such as 25 or 2028?", a: "Download the digits you need and place them next to each other. All digits of one style have the same height, so they line up." },
+      { q: "Are they good for teaching children to count?", a: "Yes. The number characters walk, wave, dance and jump, and they play in the browser on a phone or a smart board." },
+    ],
+  },
   birds: {
-    cover: "peacock", title: "Free Bird 3D Models with Animations",
+    cover: "peacock", trio: ["flamingo", "peacock", "cartoon-penguin"], title: "Free Bird 3D Models with Animations",
     blurb: "Peacock, owl, penguin, flamingo and more",
     intro: "Round little birds from the farm, the forest and the coast. They walk, stand, attack and tumble over, and each has the colours and the beak you would know it by.",
     faq: [

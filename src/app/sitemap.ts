@@ -12,6 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...kinds.map((k) => page(`/category/${k.id}/`)),
     ...TOPICS.map((t) => page(`/${t.slug}/`)),
     ...models.map((m) => page(`/model/${m.id}/`, [abs(`/og/${m.id}.jpg`)])),
-    ...["about", "contact", "license", "privacy", "terms"].map((p) => page(`/${p}/`)),
+    ...["compare", "about", "contact", "license", "privacy", "terms"].map((p) => page(`/${p}/`)),
   ];
 }

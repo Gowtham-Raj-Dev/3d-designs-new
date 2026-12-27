@@ -3,6 +3,8 @@ export const GROUPS = [
   { id: "animals", en: "Animals" },
   { id: "people", en: "People and jobs" },
   { id: "transport", en: "Transport" },
+  { id: "party", en: "New Year and party" },
+  { id: "numbers", en: "Numbers" },
   { id: "birds", en: "Birds" },
   { id: "sea", en: "Sea life" },
   { id: "insects", en: "Insects" },

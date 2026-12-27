@@ -3,6 +3,39 @@ export interface Topic { slug: string; short: string; title: string; meta: strin
 
 export const TOPICS: Topic[] = [
   {
+    slug: "new-year-2027-3d-models", short: "New Year 2027 3D models", title: "Free Happy New Year 2027 3D Models",
+    meta: "Free Happy New Year 2027 3D models in GLB: 2027 balloons, sign, cake, gift box and countdown clock, all animated. Play them and download with no login.",
+    intro: "2027 as gold, silver and rainbow balloons, on a cake, under an arch and out of a gift box. Every one moves, and every one is free.",
+    text: ["For a greeting card or a thumbnail, turn the model to the angle you like and save a PNG with no background. For a video or a slide, take the GLB with its animations.", "Put a firework show behind the 2027 balloons in Blender or PowerPoint and you have a full New Year scene."],
+    ids: ["happy-new-year-2027-sign", "2027-gold-balloons", "2027-flying-balloons", "2027-rainbow-balloons", "2027-silver-star-balloons", "2027-balloon-arch", "2027-marquee-lights", "new-year-cake-2027", "2027-surprise-gift", "new-year-countdown-clock", "fireworks-show", "new-year-balloon-bunch", "party-popper", "disco-ball"],
+    faq: [
+      { q: "Can I use the 2027 models in a paid design or a video?", a: "Yes. They are free for personal and commercial work, and credit is optional." },
+      { q: "How do I get a 2027 picture with no background?", a: "Open the model, drag it to the angle you want and press Picture (PNG). The image has a clear background." },
+    ],
+  },
+  {
+    slug: "firework-3d-models", short: "Firework and cracker 3D models", title: "Free Firework and Cracker 3D Models",
+    meta: "Free animated firework 3D models in GLB: rocket, flower pot, ground chakra, sparkler, cracker string and sky shots for Diwali and New Year videos.",
+    intro: "Crackers for Deepavali and New Year that light up, spin and burst, with no smoke and no noise. The sparks are part of the model.",
+    text: ["Flower pot, ground chakra and red cracker strings are part of every Indian Deepavali, yet hard to find as 3D files. We built these from scratch.", "The sparks are small glowing shapes, not a browser effect, so they also move in Blender, Godot, Unity and PowerPoint. For a stronger glow, add bloom in your program."],
+    ids: ["fireworks-show", "firework-rocket", "flower-pot-cracker", "ground-chakra", "sparkler", "kid-with-sparkler", "cracker-garland", "cracker-bomb", "party-popper"],
+    faq: [
+      { q: "Is the explosion inside the GLB file?", a: "Yes. Launch, burst and fountain are normal animation clips, with every spark as a moving part of the model." },
+      { q: "Can I use them in a Diwali video?", a: "Yes, for free, also in videos that earn money." },
+    ],
+  },
+  {
+    slug: "number-3d-models", short: "3D numbers 0 to 9", title: "Free 3D Number Models from 0 to 9",
+    meta: "Free 3D numbers 0 to 9, each as its own GLB: number characters that walk and dance, and shiny foil number balloons. Play and download with no login.",
+    intro: "One, two, three and all the others, each as a separate file. Choose the characters with faces for children's videos, or the foil balloons for birthdays and countdowns.",
+    text: ["All digits of one style share the same height and thickness, so you can set any age, date or score by placing them side by side.", "The characters walk, wave, dance and jump, which makes them handy for counting songs and maths lessons."],
+    ids: [...Array.from({ length: 10 }, (_, n) => `number-${n}-character`), ...Array.from({ length: 10 }, (_, n) => `number-${n}-balloon`), "numbers-0-to-9"],
+    faq: [
+      { q: "Is each number a separate model?", a: "Yes. There are 20 separate GLB files, ten characters and ten balloons, and one more with all the digits together." },
+      { q: "Can I change the colour of a number?", a: "Yes. Open the GLB in Blender, choose the material and change its base colour." },
+    ],
+  },
+  {
     slug: "indian-temple-3d-models", short: "Indian temple 3D models", title: "Free Indian Temple 3D Models",
     meta: "Free Indian temple 3D models in GLB: Thanjavur Big Temple, Konark, Hampi chariot, gopuram and Nandi. Preview in 3D and download with no login.",
     intro: "South Indian temple towers, the sun temple of Konark, the stone chariot of Hampi and the pillars that sing. Turn each one in 3D, then download the GLB.",
@@ -220,4 +253,4 @@ export const TOPICS: Topic[] = [
   },
 ];
 /** The ones with a picture on the front page; the others follow as links. */
-export const HOME_TOPICS = ["farm-3d-models", "doctor-hospital-3d-characters", "train-3d-models", "viking-knight-3d-characters", "indian-temple-3d-models", "office-3d-characters", "halloween-3d-characters", "science-3d-models-for-school", "kids-3d-characters", "meme-3d-characters"];
+export const HOME_TOPICS = ["new-year-2027-3d-models", "firework-3d-models", "number-3d-models", "farm-3d-models", "doctor-hospital-3d-characters", "train-3d-models", "indian-temple-3d-models", "halloween-3d-characters", "science-3d-models-for-school", "meme-3d-characters"];

@@ -18,7 +18,7 @@ export default function About() {
       <h2>How they are made</h2>
       <p>The shapes and movements of our own models are written in code with three.js. Stone, wood and sky photos come from Poly Haven, whose files are in the public domain. Every model, ours or not, is loaded in a browser before it goes online, to check that each animation really moves.</p>
       <h2>Need something bigger?</h2>
-      <p>For a library of thousands of models from many makers, see <a href="https://models.codelove.in">CodeLove 3D Models</a>. If you have an idea for a model, <Link href="/contact/">send us a message</Link>.</p>
+      <p>For a library of thousands of models from many makers, see <a href="https://models.codelove.in">CodeLove 3D Models</a>. <Link href="/compare/">How the two sites differ</Link>. If you have an idea for a model, <Link href="/contact/">send us a message</Link>.</p>
     </Text>
   );
 }
