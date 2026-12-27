@@ -9,6 +9,7 @@
     "build": "next build",
     "preview": "node serve.mjs",
     "models": "node tools/build.mjs",
+    "og": "node tools/og.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

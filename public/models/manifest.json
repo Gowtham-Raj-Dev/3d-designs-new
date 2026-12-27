@@ -1,7 +1,7 @@
 {
  "penguin": {
   "tris": 21660,
-  "bytes": 542288,
+  "bytes": 453316,
   "clips": [
    "walk",
    "idle",
@@ -12,7 +12,7 @@
  },
  "monkey": {
   "tris": 48352,
-  "bytes": 1182408,
+  "bytes": 1166580,
   "clips": [
    "idle",
    "hug",
@@ -23,7 +23,7 @@
  },
  "dog-corgi": {
   "tris": 23704,
-  "bytes": 600676,
+  "bytes": 474844,
   "clips": [
    "walk",
    "idle",
@@ -34,7 +34,7 @@
  },
  "dog-golden": {
   "tris": 27948,
-  "bytes": 702488,
+  "bytes": 531248,
   "clips": [
    "walk",
    "idle",
@@ -45,7 +45,7 @@
  },
  "dog-shepherd": {
   "tris": 27488,
-  "bytes": 691504,
+  "bytes": 520260,
   "clips": [
    "walk",
    "idle",
@@ -56,7 +56,7 @@
  },
  "dog-husky": {
   "tris": 27488,
-  "bytes": 691480,
+  "bytes": 520244,
   "clips": [
    "walk",
    "idle",
@@ -67,7 +67,7 @@
  },
  "dog-white": {
   "tris": 27948,
-  "bytes": 702472,
+  "bytes": 531240,
   "clips": [
    "walk",
    "idle",
@@ -78,7 +78,7 @@
  },
  "dog-black": {
   "tris": 27948,
-  "bytes": 702528,
+  "bytes": 531272,
   "clips": [
    "walk",
    "idle",
@@ -89,7 +89,7 @@
  },
  "dog-brown": {
   "tris": 27948,
-  "bytes": 702504,
+  "bytes": 531260,
   "clips": [
    "walk",
    "idle",
@@ -100,7 +100,7 @@
  },
  "cool-dog": {
   "tris": 22416,
-  "bytes": 544604,
+  "bytes": 544104,
   "clips": [
    "idle",
    "sway",
@@ -110,7 +110,7 @@
  },
  "raccoon": {
   "tris": 36776,
-  "bytes": 920232,
+  "bytes": 729712,
   "clips": [
    "walk",
    "idle",
@@ -121,7 +121,7 @@
  },
  "sheru-bhai": {
   "tris": 94704,
-  "bytes": 2411860,
+  "bytes": 2172912,
   "clips": [
    "idle",
    "bid",
@@ -132,7 +132,7 @@
  },
  "kid-yellow": {
   "tris": 50636,
-  "bytes": 1232748,
+  "bytes": 1103304,
   "clips": [
    "sixseven",
    "idle",
@@ -143,7 +143,7 @@
  },
  "kid-green": {
   "tris": 50636,
-  "bytes": 1232748,
+  "bytes": 1103304,
   "clips": [
    "sixseven",
    "idle",
@@ -154,7 +154,7 @@
  },
  "kid-red": {
   "tris": 50636,
-  "bytes": 1232748,
+  "bytes": 1103300,
   "clips": [
    "sixseven",
    "idle",
@@ -165,7 +165,7 @@
  },
  "tomato": {
   "tris": 38552,
-  "bytes": 816416,
+  "bytes": 750660,
   "clips": [
    "idle",
    "walk",
@@ -176,7 +176,7 @@
  },
  "banana": {
   "tris": 24748,
-  "bytes": 575656,
+  "bytes": 499472,
   "clips": [
    "idle",
    "walk",
@@ -187,7 +187,7 @@
  },
  "strawberry": {
   "tris": 50092,
-  "bytes": 1126028,
+  "bytes": 1053064,
   "clips": [
    "idle",
    "walk",
@@ -199,7 +199,7 @@
  },
  "mango": {
   "tris": 26896,
-  "bytes": 628716,
+  "bytes": 549228,
   "clips": [
    "idle",
    "walk",
@@ -211,7 +211,7 @@
  },
  "campfire": {
   "tris": 374,
-  "bytes": 613172,
+  "bytes": 604164,
   "clips": [
    "burn",
    "big"
@@ -220,7 +220,7 @@
  },
  "balloon-2026": {
   "tris": 13296,
-  "bytes": 294608,
+  "bytes": 209904,
   "clips": [
    "float",
    "bounce"
@@ -229,7 +229,7 @@
  },
  "balloon-67": {
   "tris": 7328,
-  "bytes": 161676,
+  "bytes": 158728,
   "clips": [
    "float",
    "bounce"
@@ -238,7 +238,7 @@
  },
  "train-wheel": {
   "tris": 9072,
-  "bytes": 652324,
+  "bytes": 611408,
   "clips": [
    "roll",
    "spin"
@@ -247,7 +247,7 @@
  },
  "musical-pillar": {
   "tris": 56316,
-  "bytes": 2552024,
+  "bytes": 2471880,
   "clips": [
    "tap",
    "tune"
@@ -256,7 +256,7 @@
  },
  "wootz-sword": {
   "tris": 13152,
-  "bytes": 579380,
+  "bytes": 579384,
   "clips": [
    "show",
    "swing"
@@ -265,7 +265,7 @@
  },
  "kattumaram": {
   "tris": 65926,
-  "bytes": 2464944,
+  "bytes": 1872176,
   "clips": [
    "float",
    "wave"
@@ -274,7 +274,7 @@
  },
  "kumizhi-sluice": {
   "tris": 2232,
-  "bytes": 532248,
+  "bytes": 532244,
   "clips": [
    "open"
   ],
@@ -282,7 +282,7 @@
  },
  "toda-hut": {
   "tris": 33680,
-  "bytes": 2295336,
+  "bytes": 2100704,
   "clips": [
    "door",
    "roof"
@@ -291,7 +291,7 @@
  },
  "palm-leaf": {
   "tris": 8536,
-  "bytes": 1569888,
+  "bytes": 1440836,
   "clips": [
    "write",
    "lamp"
@@ -300,7 +300,7 @@
  },
  "bronze-lady": {
   "tris": 12188,
-  "bytes": 925156,
+  "bytes": 911904,
   "clips": [
    "open",
    "turn"
@@ -309,7 +309,7 @@
  },
  "pyramid-sled": {
   "tris": 22936,
-  "bytes": 1512644,
+  "bytes": 1131152,
   "clips": [
    "pour",
    "pull"
@@ -318,7 +318,7 @@
  },
  "airport-worker": {
   "tris": 2524,
-  "bytes": 403656,
+  "bytes": 356560,
   "clips": [
    "carry",
    "idle",
@@ -330,7 +330,7 @@
  },
  "flight-passenger": {
   "tris": 6614,
-  "bytes": 608312,
+  "bytes": 581380,
   "clips": [
    "idle",
    "walk",
@@ -341,7 +341,7 @@
  },
  "sky-boy": {
   "tris": 6492,
-  "bytes": 599308,
+  "bytes": 572708,
   "clips": [
    "idle",
    "walk",
@@ -350,9 +350,18 @@
   ],
   "fur": false
  },
+ "clay-water-pot-cutaway": {
+  "tris": 26752,
+  "bytes": 577884,
+  "clips": [
+   "open",
+   "rock"
+  ],
+  "fur": false
+ },
  "pot-in-pot-cooler": {
   "tris": 48862,
-  "bytes": 1239244,
+  "bytes": 1112672,
   "clips": [
    "open",
    "hop"
@@ -361,7 +370,7 @@
  },
  "uri-hanging-pot": {
   "tris": 30044,
-  "bytes": 822200,
+  "bytes": 822204,
   "clips": [
    "swing",
    "turn"
@@ -370,7 +379,7 @@
  },
  "kudhir-grain-bin": {
   "tris": 33404,
-  "bytes": 1015640,
+  "bytes": 1012156,
   "clips": [
    "open",
    "lid",
@@ -380,7 +389,7 @@
  },
  "courtyard-house": {
   "tris": 1094,
-  "bytes": 332508,
+  "bytes": 317848,
   "clips": [
    "roof",
    "parts"
@@ -389,7 +398,7 @@
  },
  "brass-sombu": {
   "tris": 7808,
-  "bytes": 156488,
+  "bytes": 155436,
   "clips": [
    "pour",
    "turn"
@@ -398,7 +407,7 @@
  },
  "passenger-aeroplane": {
   "tris": 16316,
-  "bytes": 402360,
+  "bytes": 383124,
   "clips": [
    "fly",
    "takeoff"
@@ -407,7 +416,7 @@
  },
  "aeroplane-window": {
   "tris": 5444,
-  "bytes": 236736,
+  "bytes": 194296,
   "clips": [
    "layers",
    "hole"
@@ -416,7 +425,7 @@
  },
  "aeroplane-window-cutaway": {
   "tris": 3212,
-  "bytes": 125132,
+  "bytes": 82960,
   "clips": [
    "air",
    "spread"
@@ -425,7 +434,7 @@
  },
  "scissor-lift": {
   "tris": 1036,
-  "bytes": 149560,
+  "bytes": 69604,
   "clips": [
    "raise",
    "drive"
@@ -434,7 +443,7 @@
  },
  "railway-track-ballast": {
   "tris": 8900,
-  "bytes": 943352,
+  "bytes": 878984,
   "clips": [
    "lift",
    "train"
@@ -443,7 +452,7 @@
  },
  "crushed-stones": {
   "tris": 1124,
-  "bytes": 296756,
+  "bytes": 160680,
   "clips": [
    "pour",
    "shake"
@@ -452,7 +461,7 @@
  },
  "round-pebbles": {
   "tris": 8640,
-  "bytes": 411544,
+  "bytes": 273152,
   "clips": [
    "roll",
    "shake"
@@ -461,7 +470,7 @@
  },
  "red-train-engine": {
   "tris": 3844,
-  "bytes": 237288,
+  "bytes": 131620,
   "clips": [
    "drive",
    "run"
@@ -470,7 +479,7 @@
  },
  "pressure-cooker": {
   "tris": 31216,
-  "bytes": 761520,
+  "bytes": 717040,
   "clips": [
    "whistle",
    "open",
@@ -480,7 +489,7 @@
  },
  "pressure-cooker-cutaway": {
   "tris": 40848,
-  "bytes": 1147028,
+  "bytes": 1059520,
   "clips": [
    "cook",
    "boil"
@@ -489,7 +498,7 @@
  },
  "cooker-whistle": {
   "tris": 5004,
-  "bytes": 177104,
+  "bytes": 133152,
   "clips": [
    "whistle",
    "off"
@@ -498,7 +507,7 @@
  },
  "pressure-gauge": {
   "tris": 1836,
-  "bytes": 67536,
+  "bytes": 67532,
   "clips": [
    "rise",
    "steady"
@@ -507,7 +516,7 @@
  },
  "gas-stove": {
   "tris": 1240,
-  "bytes": 159116,
+  "bytes": 134856,
   "clips": [
    "burn",
    "onoff"
@@ -516,7 +525,7 @@
  },
  "ice-water-glass": {
   "tris": 21788,
-  "bytes": 458980,
+  "bytes": 434628,
   "clips": [
    "bob",
    "drop"
@@ -525,7 +534,7 @@
  },
  "water-molecule": {
   "tris": 1560,
-  "bytes": 40108,
+  "bytes": 21384,
   "clips": [
    "turn",
    "shake"
@@ -534,7 +543,7 @@
  },
  "ice-crystal": {
   "tris": 45312,
-  "bytes": 1234304,
+  "bytes": 779288,
   "clips": [
    "melt",
    "turn"
@@ -543,7 +552,7 @@
  },
  "ice-water-balance": {
   "tris": 3632,
-  "bytes": 120912,
+  "bytes": 90452,
   "clips": [
    "weigh",
    "sway"
@@ -552,7 +561,7 @@
  },
  "candle": {
   "tris": 1220,
-  "bytes": 38276,
+  "bytes": 37136,
   "clips": [
    "burn",
    "wind"
@@ -561,7 +570,7 @@
  },
  "orange-fish": {
   "tris": 2656,
-  "bytes": 70752,
+  "bytes": 55924,
   "clips": [
    "swim",
    "jump"
@@ -570,7 +579,7 @@
  },
  "snowy-pine-tree": {
   "tris": 752,
-  "bytes": 31396,
+  "bytes": 30664,
   "clips": [
    "sway",
    "hop"
@@ -578,8 +587,8 @@
   "fur": false
  },
  "tube-light": {
-  "tris": 6448,
-  "bytes": 180552,
+  "tris": 6474,
+  "bytes": 198928,
   "clips": [
    "start",
    "onoff"
@@ -588,7 +597,7 @@
  },
  "tube-light-starter": {
   "tris": 1676,
-  "bytes": 61252,
+  "bytes": 60572,
   "clips": [
    "open",
    "turn"
@@ -597,7 +606,7 @@
  },
  "tube-light-choke": {
   "tris": 9260,
-  "bytes": 262272,
+  "bytes": 205832,
   "clips": [
    "current",
    "open"
@@ -606,7 +615,7 @@
  },
  "wall-switch": {
   "tris": 36,
-  "bytes": 6592,
+  "bytes": 5224,
   "clips": [
    "press",
    "quick"
@@ -615,7 +624,7 @@
  },
  "train-wheelset": {
   "tris": 7532,
-  "bytes": 275684,
+  "bytes": 273100,
   "clips": [
    "centre",
    "spin"
@@ -624,7 +633,7 @@
  },
  "blue-train-coach": {
   "tris": 30396,
-  "bytes": 1001232,
+  "bytes": 345964,
   "clips": [
    "roll",
    "sway"
@@ -633,7 +642,7 @@
  },
  "glass-prism": {
   "tris": 1136,
-  "bytes": 215372,
+  "bytes": 202564,
   "clips": [
    "light",
    "colours"
@@ -651,7 +660,7 @@
  },
  "air-molecules": {
   "tris": 7200,
-  "bytes": 190516,
+  "bytes": 146824,
   "clips": [
    "drift",
    "shake"
@@ -659,8 +668,8 @@
   "fur": false
  },
  "green-tree": {
-  "tris": 4616,
-  "bytes": 816488,
+  "tris": 13472,
+  "bytes": 929736,
   "clips": [
    "sway",
    "wind"
@@ -668,8 +677,8 @@
   "fur": false
  },
  "small-house": {
-  "tris": 536,
-  "bytes": 36592,
+  "tris": 836,
+  "bytes": 52332,
   "clips": [
    "door",
    "roof"
@@ -678,7 +687,7 @@
  },
  "sun": {
   "tris": 3728,
-  "bytes": 79868,
+  "bytes": 79488,
   "clips": [
    "shine",
    "ring"
@@ -687,7 +696,7 @@
  },
  "cloud": {
   "tris": 7448,
-  "bytes": 165912,
+  "bytes": 79456,
   "clips": [
    "drift",
    "puff"
@@ -696,7 +705,7 @@
  },
  "rail-joint": {
   "tris": 528,
-  "bytes": 85752,
+  "bytes": 54340,
   "clips": [
    "apart",
    "heat"
@@ -705,7 +714,7 @@
  },
  "rail-clip": {
   "tris": 1204,
-  "bytes": 52600,
+  "bytes": 39524,
   "clips": [
    "clip",
    "push"
@@ -714,7 +723,7 @@
  },
  "expansion-joint": {
   "tris": 576,
-  "bytes": 58460,
+  "bytes": 56864,
   "clips": [
    "slide",
    "hot"
@@ -723,7 +732,7 @@
  },
  "train-bogie": {
   "tris": 7268,
-  "bytes": 255608,
+  "bytes": 153264,
   "clips": [
    "roll",
    "bump"
@@ -732,7 +741,7 @@
  },
  "ceiling-fan": {
   "tris": 21740,
-  "bytes": 507512,
+  "bytes": 500516,
   "clips": [
    "spin",
    "capacitor"
@@ -741,7 +750,7 @@
  },
  "fan-capacitor": {
   "tris": 2524,
-  "bytes": 97636,
+  "bytes": 90664,
   "clips": [
    "connect",
    "hop"
@@ -750,7 +759,7 @@
  },
  "fan-motor": {
   "tris": 12916,
-  "bytes": 1007564,
+  "bytes": 847812,
   "clips": [
    "run",
    "apart"
@@ -759,7 +768,7 @@
  },
  "electric-train-engine": {
   "tris": 2580,
-  "bytes": 165424,
+  "bytes": 155336,
   "clips": [
    "raise",
    "drive"
@@ -768,7 +777,7 @@
  },
  "pantograph": {
   "tris": 508,
-  "bytes": 90516,
+  "bytes": 72328,
   "clips": [
    "raise",
    "ride"
@@ -777,7 +786,7 @@
  },
  "pantograph-strip": {
   "tris": 620,
-  "bytes": 117684,
+  "bytes": 50568,
   "clips": [
    "zigzag",
    "straight"
@@ -786,7 +795,7 @@
  },
  "overhead-wire-mast": {
   "tris": 788,
-  "bytes": 56608,
+  "bytes": 52052,
   "clips": [
    "pull",
    "shake"
@@ -795,7 +804,7 @@
  },
  "zigzag-train-wire": {
   "tris": 3876,
-  "bytes": 516160,
+  "bytes": 328396,
   "clips": [
    "stagger",
    "shake"
@@ -804,7 +813,7 @@
  },
  "kallanai-dam": {
   "tris": 12888,
-  "bytes": 2278108,
+  "bytes": 1886736,
   "clips": [
    "flow",
    "build"
@@ -813,7 +822,7 @@
  },
  "stone-raft": {
   "tris": 5796,
-  "bytes": 1458356,
+  "bytes": 1443472,
   "clips": [
    "float",
    "drop"
@@ -822,7 +831,7 @@
  },
  "iron-pillar": {
   "tris": 8360,
-  "bytes": 546936,
+  "bytes": 546940,
   "clips": [
    "shield",
    "fence"
@@ -831,7 +840,7 @@
  },
  "qutb-minar": {
   "tris": 8308,
-  "bytes": 819476,
+  "bytes": 752840,
   "clips": [
    "build",
    "apart"
@@ -840,7 +849,7 @@
  },
  "iron-forge": {
   "tris": 3048,
-  "bytes": 939916,
+  "bytes": 912036,
   "clips": [
    "strike",
    "stack"
@@ -849,7 +858,7 @@
  },
  "yakhchal": {
   "tris": 24296,
-  "bytes": 1057200,
+  "bytes": 912752,
   "clips": [
    "open",
    "load"
@@ -858,7 +867,7 @@
  },
  "ice-blocks": {
   "tris": 5164,
-  "bytes": 603156,
+  "bytes": 530720,
   "clips": [
    "stack",
    "melt"
@@ -867,7 +876,7 @@
  },
  "ice-pool": {
   "tris": 3156,
-  "bytes": 578184,
+  "bytes": 491136,
   "clips": [
    "freeze",
    "cut"
@@ -876,7 +885,7 @@
  },
  "date-palm": {
   "tris": 5008,
-  "bytes": 607052,
+  "bytes": 527684,
   "clips": [
    "sway",
    "wind"
@@ -885,7 +894,7 @@
  },
  "desert-house": {
   "tris": 1244,
-  "bytes": 592776,
+  "bytes": 556188,
   "clips": [
    "door",
    "roof"
@@ -894,7 +903,7 @@
  },
  "dragon-seismoscope": {
   "tris": 42456,
-  "bytes": 1082844,
+  "bytes": 1081968,
   "clips": [
    "drop",
    "inside"
@@ -903,7 +912,7 @@
  },
  "dragon-and-toad": {
   "tris": 6474,
-  "bytes": 345388,
+  "bytes": 341948,
   "clips": [
    "drop",
    "chomp"
@@ -912,7 +921,7 @@
  },
  "bronze-toad": {
   "tris": 2448,
-  "bytes": 58552,
+  "bytes": 58304,
   "clips": [
    "catch",
    "hop"
@@ -921,7 +930,7 @@
  },
  "han-hall": {
   "tris": 9364,
-  "bytes": 551460,
+  "bytes": 526024,
   "clips": [
    "doors",
    "roof"
@@ -930,7 +939,7 @@
  },
  "great-pyramid": {
   "tris": 11028,
-  "bytes": 1541208,
+  "bytes": 1442460,
   "clips": [
    "build",
    "apart"
@@ -939,7 +948,7 @@
  },
  "wet-sand-grains": {
   "tris": 40656,
-  "bytes": 844360,
+  "bytes": 794752,
   "clips": [
    "water",
    "crumble"
@@ -948,7 +957,7 @@
  },
  "konark-wheel": {
   "tris": 19766,
-  "bytes": 810984,
+  "bytes": 730844,
   "clips": [
    "time",
    "spin"
@@ -957,7 +966,7 @@
  },
  "konark-temple": {
   "tris": 35080,
-  "bytes": 2509676,
+  "bytes": 1092428,
   "clips": [
    "ride",
    "horses"
@@ -965,8 +974,8 @@
   "fur": false
  },
  "stone-horse": {
-  "tris": 2004,
-  "bytes": 365284,
+  "tris": 9742,
+  "bytes": 738852,
   "clips": [
    "gallop",
    "rear"
@@ -975,7 +984,7 @@
  },
  "temple-gopuram": {
   "tris": 28736,
-  "bytes": 1753516,
+  "bytes": 1670296,
   "clips": [
    "doors",
    "build"
@@ -984,7 +993,7 @@
  },
  "stone-chariot": {
   "tris": 20636,
-  "bytes": 778828,
+  "bytes": 532796,
   "clips": [
    "roll",
    "apart"
@@ -993,7 +1002,7 @@
  },
  "musical-pillar-hall": {
   "tris": 14352,
-  "bytes": 1267100,
+  "bytes": 698296,
   "clips": [
    "roof",
    "play"
@@ -1002,7 +1011,7 @@
  },
  "temple-bell": {
   "tris": 5424,
-  "bytes": 256696,
+  "bytes": 255752,
   "clips": [
    "ring",
    "sway"
@@ -1021,7 +1030,7 @@
  },
  "chand-baori": {
   "tris": 13500,
-  "bytes": 996476,
+  "bytes": 865024,
   "clips": [
    "water",
    "apart"
@@ -1030,7 +1039,7 @@
  },
  "deep-well": {
   "tris": 10872,
-  "bytes": 1190172,
+  "bytes": 1187456,
   "clips": [
    "draw",
    "dry"
@@ -1039,7 +1048,7 @@
  },
  "water-pot": {
   "tris": 9664,
-  "bytes": 278284,
+  "bytes": 277920,
   "clips": [
    "pour",
    "turn"
@@ -1048,7 +1057,7 @@
  },
  "wootz-crucible": {
   "tris": 16392,
-  "bytes": 678964,
+  "bytes": 609060,
   "clips": [
    "open",
    "fill"
@@ -1057,7 +1066,7 @@
  },
  "wootz-ingot": {
   "tris": 6556,
-  "bytes": 437288,
+  "bytes": 412532,
   "clips": [
    "open",
    "turn"
@@ -1066,7 +1075,7 @@
  },
  "crucible-furnace": {
   "tris": 35908,
-  "bytes": 1822896,
+  "bytes": 1747560,
   "clips": [
    "blow",
    "burn"
@@ -1075,7 +1084,7 @@
  },
  "skin-bellows": {
   "tris": 2052,
-  "bytes": 652600,
+  "bytes": 594752,
   "clips": [
    "blow",
    "fast"
@@ -1084,7 +1093,7 @@
  },
  "hammer-and-tongs": {
   "tris": 1964,
-  "bytes": 649704,
+  "bytes": 644648,
   "clips": [
    "strike",
    "grip"
@@ -1093,7 +1102,7 @@
  },
  "spice-route-ship": {
   "tris": 18628,
-  "bytes": 1180040,
+  "bytes": 1143992,
   "clips": [
    "sail",
    "turn"
@@ -1102,7 +1111,7 @@
  },
  "covered-drain": {
   "tris": 6872,
-  "bytes": 1358392,
+  "bytes": 1157304,
   "clips": [
    "open",
    "flow"
@@ -1111,7 +1120,7 @@
  },
  "indus-street": {
   "tris": 4272,
-  "bytes": 1362136,
+  "bytes": 1103444,
   "clips": [
    "drains",
    "roofs"
@@ -1120,7 +1129,7 @@
  },
  "brick-kiln": {
   "tris": 9686,
-  "bytes": 1315824,
+  "bytes": 1137484,
   "clips": [
    "fire",
    "stack"
@@ -1129,7 +1138,7 @@
  },
  "ring-well": {
   "tris": 13876,
-  "bytes": 1343260,
+  "bytes": 1100224,
   "clips": [
    "open",
    "rings"
@@ -1138,7 +1147,7 @@
  },
  "clay-well-rings": {
   "tris": 6480,
-  "bytes": 353548,
+  "bytes": 155392,
   "clips": [
    "lock",
    "turn"
@@ -1147,7 +1156,7 @@
  },
  "wooden-boat": {
   "tris": 8404,
-  "bytes": 678684,
+  "bytes": 664240,
   "clips": [
    "float",
    "wave"
@@ -1156,7 +1165,7 @@
  },
  "sailing-catamaran": {
   "tris": 2968,
-  "bytes": 77112,
+  "bytes": 74860,
   "clips": [
    "sail",
    "turn"
@@ -1164,17 +1173,18 @@
   "fur": false
  },
  "coconut-tree": {
-  "tris": 6120,
-  "bytes": 504940,
+  "tris": 8064,
+  "bytes": 526444,
   "clips": [
    "sway",
-   "storm"
+   "storm",
+   "drop"
   ],
   "fur": false
  },
  "palmyra-tree": {
   "tris": 12928,
-  "bytes": 1077500,
+  "bytes": 901576,
   "clips": [
    "sway",
    "storm"
@@ -1182,8 +1192,8 @@
   "fur": false
  },
  "mango-tree": {
-  "tris": 17476,
-  "bytes": 1487280,
+  "tris": 20576,
+  "bytes": 1045964,
   "clips": [
    "sway",
    "shake"
@@ -1192,7 +1202,7 @@
  },
  "ooruni-pond": {
   "tris": 11118,
-  "bytes": 1458416,
+  "bytes": 1089876,
   "clips": [
    "fill",
    "fence"
@@ -1201,7 +1211,7 @@
  },
  "village-house": {
   "tris": 6964,
-  "bytes": 739584,
+  "bytes": 701088,
   "clips": [
    "door",
    "roof"
@@ -1210,7 +1220,7 @@
  },
  "lever-well": {
   "tris": 5640,
-  "bytes": 1095464,
+  "bytes": 990424,
   "clips": [
    "draw",
    "swing"
@@ -1218,8 +1228,8 @@
   "fur": false
  },
  "washing-stone": {
-  "tris": 1896,
-  "bytes": 789008,
+  "tris": 9516,
+  "bytes": 1579180,
   "clips": [
    "beat",
    "stack"
@@ -1228,7 +1238,7 @@
  },
  "towel-and-brass-pot": {
   "tris": 3528,
-  "bytes": 459700,
+  "bytes": 382596,
   "clips": [
    "pour",
    "lift"
@@ -1237,7 +1247,7 @@
  },
  "ox-yoke": {
   "tris": 1184,
-  "bytes": 741088,
+  "bytes": 636652,
   "clips": [
    "lift",
    "pull"
@@ -1246,7 +1256,7 @@
  },
  "toda-hut-frame": {
   "tris": 14104,
-  "bytes": 1151440,
+  "bytes": 684512,
   "clips": [
    "build",
    "apart"
@@ -1255,7 +1265,7 @@
  },
  "pearl-diving-boat": {
   "tris": 8360,
-  "bytes": 1406068,
+  "bytes": 1337736,
   "clips": [
    "haul",
    "float"
@@ -1264,7 +1274,7 @@
  },
  "pearl-diver-stone": {
   "tris": 2560,
-  "bytes": 623944,
+  "bytes": 550204,
   "clips": [
    "sink",
    "swing"
@@ -1273,7 +1283,7 @@
  },
  "oyster-basket": {
   "tris": 6176,
-  "bytes": 886628,
+  "bytes": 832204,
   "clips": [
    "fill",
    "swing"
@@ -1282,7 +1292,7 @@
  },
  "pearl-oyster": {
   "tris": 8808,
-  "bytes": 497580,
+  "bytes": 403136,
   "clips": [
    "open",
    "pearl"
@@ -1291,7 +1301,7 @@
  },
  "dharmaraja-ratha": {
   "tris": 34196,
-  "bytes": 1246100,
+  "bytes": 1113292,
   "clips": [
    "turn",
    "carve"
@@ -1300,7 +1310,7 @@
  },
  "bhima-ratha": {
   "tris": 12300,
-  "bytes": 657996,
+  "bytes": 525192,
   "clips": [
    "turn",
    "carve"
@@ -1309,7 +1319,7 @@
  },
  "draupadi-ratha": {
   "tris": 8916,
-  "bytes": 540344,
+  "bytes": 407536,
   "clips": [
    "turn",
    "carve"
@@ -1318,7 +1328,7 @@
  },
  "nakula-sahadeva-ratha": {
   "tris": 11068,
-  "bytes": 686356,
+  "bytes": 553540,
   "clips": [
    "turn",
    "carve"
@@ -1327,7 +1337,7 @@
  },
  "mamallapuram-stone-elephant": {
   "tris": 24204,
-  "bytes": 926016,
+  "bytes": 793200,
   "clips": [
    "turn",
    "carve"
@@ -1336,7 +1346,7 @@
  },
  "mamallapuram-stone-lion": {
   "tris": 31032,
-  "bytes": 1131352,
+  "bytes": 998536,
   "clips": [
    "turn",
    "carve"
@@ -1345,7 +1355,7 @@
  },
  "palm-leaf-bundle": {
   "tris": 17998,
-  "bytes": 1824712,
+  "bytes": 1633812,
   "clips": [
    "open",
    "lift"
@@ -1363,7 +1373,7 @@
  },
  "soot-lamp": {
   "tris": 4264,
-  "bytes": 206692,
+  "bytes": 144524,
   "clips": [
    "burn",
    "plate"
@@ -1372,7 +1382,7 @@
  },
  "soot-bowl": {
   "tris": 1880,
-  "bytes": 404088,
+  "bytes": 403588,
   "clips": [
    "dab",
    "wipe"
@@ -1381,7 +1391,7 @@
  },
  "wax-figure": {
   "tris": 8920,
-  "bytes": 355352,
+  "bytes": 354736,
   "clips": [
    "turn",
    "carve"
@@ -1390,7 +1400,7 @@
  },
  "wax-melting-pot": {
   "tris": 3292,
-  "bytes": 471296,
+  "bytes": 467460,
   "clips": [
    "mix",
    "oil"
@@ -1399,7 +1409,7 @@
  },
  "clay-mould-on-fire": {
   "tris": 11312,
-  "bytes": 1568540,
+  "bytes": 1374244,
   "clips": [
    "drip",
    "turn"
@@ -1408,7 +1418,7 @@
  },
  "bronze-pouring": {
   "tris": 4980,
-  "bytes": 1083700,
+  "bytes": 957480,
   "clips": [
    "pour",
    "lift"
@@ -1417,7 +1427,7 @@
  },
  "thanjavur-big-temple": {
   "tris": 18956,
-  "bytes": 1526160,
+  "bytes": 1337104,
   "clips": [
    "apart",
    "build"
@@ -1426,7 +1436,7 @@
  },
  "thanjavur-nandi": {
   "tris": 28776,
-  "bytes": 936432,
+  "bytes": 896368,
   "clips": [
    "turn",
    "place"
@@ -1435,7 +1445,7 @@
  },
  "working-elephant": {
   "tris": 13128,
-  "bytes": 729940,
+  "bytes": 639888,
   "clips": [
    "walk",
    "idle",
@@ -1445,7 +1455,7 @@
  },
  "stone-block-sled": {
   "tris": 15608,
-  "bytes": 1634616,
+  "bytes": 1225952,
   "clips": [
    "roll",
    "jerk"
@@ -1454,7 +1464,7 @@
  },
  "sabarimala-temple": {
   "tris": 16126,
-  "bytes": 1301656,
+  "bytes": 1140200,
   "clips": [
    "lamps",
    "roof"
@@ -1463,7 +1473,7 @@
  },
  "temple-flag-post": {
   "tris": 3454,
-  "bytes": 328736,
+  "bytes": 326444,
   "clips": [
    "wave",
    "wind"
@@ -1472,7 +1482,7 @@
  },
  "brass-oil-lamp": {
   "tris": 2832,
-  "bytes": 390584,
+  "bytes": 370884,
   "clips": [
    "burn",
    "turn"
@@ -1481,7 +1491,7 @@
  },
  "whole-lift": {
   "tris": 23320,
-  "bytes": 783632,
+  "bytes": 672480,
   "clips": [
    "ride",
    "turn"
@@ -1490,7 +1500,7 @@
  },
  "lift-cabin": {
   "tris": 10028,
-  "bytes": 249016,
+  "bytes": 222176,
   "clips": [
    "brake",
    "ride"
@@ -1499,7 +1509,7 @@
  },
  "lift-motor": {
   "tris": 14076,
-  "bytes": 613896,
+  "bytes": 587752,
   "clips": [
    "run",
    "brake"
@@ -1508,7 +1518,7 @@
  },
  "lift-governor": {
   "tris": 3000,
-  "bytes": 120180,
+  "bytes": 114476,
   "clips": [
    "spin",
    "catch"
@@ -1517,7 +1527,7 @@
  },
  "lift-buffer": {
   "tris": 3620,
-  "bytes": 118576,
+  "bytes": 117584,
   "clips": [
    "press",
    "bounce"
@@ -1526,7 +1536,7 @@
  },
  "lift-door-lock": {
   "tris": 5804,
-  "bytes": 366112,
+  "bytes": 292792,
   "clips": [
    "open",
    "lock"
@@ -1535,7 +1545,7 @@
  },
  "otis-safety-hoist-1854": {
   "tris": 9132,
-  "bytes": 447636,
+  "bytes": 422208,
   "clips": [
    "cut",
    "lift"

@@ -1,12 +1,17 @@
 import type { MetadataRoute } from "next";
-import { models } from "@/lib/catalog";
-import { SITE_URL } from "@/lib/site";
+import { kinds, models } from "@/lib/catalog";
+import { abs } from "@/lib/site";
+import { TOPICS } from "@/lib/topics";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date(), page = (path: string, images?: string[]) => ({ url: abs(path), lastModified, changeFrequency: "daily" as const, priority: 1, ...(images && { images }) });
   return [
-    { url: `${SITE_URL}/`, priority: 1 },
-    ...models.map((m) => ({ url: `${SITE_URL}/model/${m.id}/`, priority: 0.8, images: [`${SITE_URL}/thumbs/${m.id}.webp`] })),
+    page("/"), page("/models/"),
+    ...kinds.map((k) => page(`/category/${k.id}/`)),
+    ...TOPICS.map((t) => page(`/${t.slug}/`)),
+    ...models.map((m) => page(`/model/${m.id}/`, [abs(`/og/${m.id}.jpg`)])),
+    ...["about", "contact", "license", "privacy", "terms"].map((p) => page(`/${p}/`)),
   ];
 }

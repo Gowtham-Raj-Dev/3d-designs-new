@@ -7,6 +7,7 @@ import { BASE } from "@/lib/site";
 export interface Entry { id: string; actions: Record<string, unknown> }
 export interface Viewer3D {
   canvas: HTMLCanvasElement;
+  controls: { enableZoom: boolean };
   rig: object | null;
   playing: boolean;
   speed: number;
@@ -32,7 +33,6 @@ export function getViewer() {
     const canvas = document.createElement("canvas");
     canvas.tabIndex = 0;
     canvas.setAttribute("role", "img");
-    canvas.setAttribute("aria-describedby", "keys");
     return { viewer: new Viewer(canvas) as unknown as Viewer3D, models: MODELS as unknown as Entry[] };
   })().catch((e) => {
     ready = null; // it can be tried again

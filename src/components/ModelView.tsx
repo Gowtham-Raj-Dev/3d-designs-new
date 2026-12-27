@@ -10,7 +10,7 @@ import { visit } from "@/lib/visit";
 import { getViewer, type Viewer3D } from "./viewer3d";
 
 const BGS: { name: string; css: string; sky?: "day" | "evening" }[] = [
-  { name: "Light tint", css: "var(--wall)" }, { name: "White", css: "#ffffff" }, { name: "Yellow", css: "#ffc629" }, { name: "Pink", css: "#ff9db5" },
+  { name: "Studio", css: "var(--tile)" }, { name: "White", css: "#ffffff" }, { name: "Yellow", css: "#ffc629" }, { name: "Pink", css: "#ff9db5" },
   { name: "Green screen", css: "#00b140" }, { name: "Dark", css: "#141a2e" },
   { name: "Day sky", css: "linear-gradient(#5b9bdc 45%, #b9c59a 46%)", sky: "day" }, { name: "Evening sky", css: "linear-gradient(#e9a867 45%, #cdb08c 46%)", sky: "evening" },
 ];
@@ -34,6 +34,7 @@ export default function ModelView({ model: m, prev, next }: { model: Model; prev
         if (off || !entry) return;
         viewer = view.current = got.viewer;
         viewer.canvas.setAttribute("aria-label", `${m.name}, 3D`);
+        viewer.canvas.setAttribute("aria-describedby", "keys");
         host.current!.prepend(viewer.canvas);
         await viewer.setSky(BGS[visit.bg].sky ?? null);
         if (off || !(await viewer.load(entry)) || off) return;
@@ -82,15 +83,14 @@ export default function ModelView({ model: m, prev, next }: { model: Model; prev
   const info = m.info, notes: string[] = [];
   if (info?.fur) notes.push(m.id === "sheru-bhai" ? "The fine fur you see here can't be saved in a GLB. In the download his mane becomes solid tufts and the rest is smooth. Turn off Fur above to see it." : "The fine fur you see here can't be saved in a GLB. The download has smooth skin in the same colours. Turn off Fur above to see it.");
   if (m.note) notes.push(m.note);
-  notes.push("GLB files open in Blender, Unity, Godot and PowerPoint.");
-  const facts: [string, string][] = [["Kind", m.kind]];
+    const facts: [string, string][] = [["Category", m.kind]];
   if (info) facts.push(["Triangles", info.tris.toLocaleString("en-IN")], ["File size", size(info.bytes)], ["Animations", info.clips.join(", ")]);
-  facts.push(["Licence", "Made by CodeLove, free to use"]);
+  facts.push(["Licence", "Free for personal and commercial use"]);
 
   return (
-    <main id="model" data-group={m.group}>
-      <div className="stage" ref={host} onKeyDown={keys} onPointerDown={() => setHint(false)} style={{ "--bg": BGS[bg].sky ? "#bcd4e6" : BGS[bg].css } as React.CSSProperties}>
-        <Link className="back" href="/" prefetch={false} onClick={(e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); visit.back = true; router.push(`/${visit.query}`, { scroll: false }); }}>
+    <div id="model" data-group={m.group}>
+      <div className="stage" ref={host} onKeyDown={keys} onPointerDown={() => setHint(false)} style={{ "--stage": BGS[bg].sky ? "#bcd4e6" : BGS[bg].css } as React.CSSProperties}>
+        <Link className="back" href="/models/" prefetch={false} onClick={(e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); visit.back = true; router.push(`/models/${visit.query}`, { scroll: false }); }}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>All models
         </Link>
         {state !== "ok" && (
@@ -106,7 +106,7 @@ export default function ModelView({ model: m, prev, next }: { model: Model; prev
         </div>
       </div>
       <section className="panel">
-        <div className="panel-head"><h1>{m.name}</h1></div>
+        <h1>{m.name} <span>3D model</span></h1>
         <p>{m.about}</p>
 
         <h2 id="acth">Actions</h2>
@@ -148,6 +148,6 @@ export default function ModelView({ model: m, prev, next }: { model: Model; prev
           ))}
         </nav>
       </section>
-    </main>
+    </div>
   );
 }

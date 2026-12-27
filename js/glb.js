@@ -239,6 +239,7 @@ function shareEqual(buffer) {
   let at = 0;
   kept.forEach((b) => { b.byteOffset = at; at += pad(b.byteLength); });
   json.buffers[0].byteLength = at;
+  json.bufferViews = kept;
   const text = new TextEncoder().encode(JSON.stringify(json)), T = pad(text.length), out = new Uint8Array(28 + T + at), w = new DataView(out.buffer);
   [0x46546c67, 2, out.length, T, 0x4e4f534a].forEach((x, i) => w.setUint32(i * 4, x, true));
   out.fill(32, 20, 20 + T).set(text, 20);

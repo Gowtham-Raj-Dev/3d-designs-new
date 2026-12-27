@@ -3,7 +3,8 @@
 Free 3D models with animations, made in code by CodeLove. Each model can be turned, played (walk, wave, open…) and
 downloaded as a GLB with its animations, or as a PNG without background. Many were first made for the Ulagam Ippo Shorts.
 
-Next.js (App Router, TypeScript) exported to plain static files. No ads, no trackers, no server.
+Next.js (App Router, TypeScript) exported to plain static files. No ads, no server. The layout loads the CodeLove visit
+counter (t.js), and Google Analytics only when its ID is set.
 
 ## Run and build
 
@@ -13,7 +14,7 @@ Next.js (App Router, TypeScript) exported to plain static files. No ads, no trac
     pnpm preview      # shows out/ on http://localhost:5191 (another port: node serve.mjs 5200)
     pnpm typecheck
 
-Two settings, both with a sensible default (see `src/lib/site.ts`):
+Settings (see `src/lib/site.ts`, which also names the ones for Google Analytics and Search Console; those are empty by default):
 
 | Variable | Default | What |
 |---|---|---|
@@ -52,11 +53,13 @@ Two settings, both with a sensible default (see `src/lib/site.ts`):
    pictures. It needs Google Chrome and `puppeteer-core` (set `PUPPETEER_FROM` to the `package.json` of a project that
    has it; the default is the `three-d-models` folder beside this one).
 4. `pnpm build`. The page `/model/my-cat/`, the sitemap and the filters follow by themselves.
+5. `pnpm og my-cat` for its share picture, then `pnpm build` again. The picture takes its words from the built page.
 
 Run step 3 again whenever a model or an action changes. The model code runs in the page, in the build tool and (only its
 words) in Node during `next build`, so don't touch `document` or `window` at the top level of a file, only inside `make`.
 
-A new kind needs a line in `GROUPS` and its colours in `src/app/globals.css`.
+A new kind needs a line in `GROUPS`, its texts in `src/lib/kinds.ts`, and its colour in `src/app/globals.css` and `tools/og.mjs`.
+The topic pages (Indian temples, trains…) are listed in `src/lib/topics.ts`.
 
 ## What is where
 
@@ -64,12 +67,13 @@ A new kind needs a line in `GROUPS` and its colours in `src/app/globals.css`.
 |---|---|
 | `src/app/`, `src/components/` | pages; the gallery and the model page |
 | `src/lib/site.ts`, `src/lib/catalog.ts` | name and address; model texts for the pages |
+| `src/lib/seo.ts`, `src/lib/kinds.ts`, `src/lib/topics.ts` | titles and structured data; category and topic pages |
 | `js/models.js` | every model, its text and its actions |
 | `js/viewer.js`, `js/rig.js`, `js/glb.js` | the 3D view; parts and rest pose; model → GLB with baked clips |
 | `js/kit/critters.js` | unchanged copy of the video project's character kit |
 | `js/kit/real.js`, `js/core.js` | materials and helpers, cut down for the web |
 | `public/assets/` | stone, wood and sky photos (CC0), listed in `credits.json` |
-| `tools/` | makes the pictures and GLBs |
+| `tools/` | makes the pictures, GLBs and share pictures (`og.mjs`) |
 
 The model code imports `/core.js` and `/kit/…`; `tsconfig.json` (`paths`) and the import map in `tools/build.html` point
 those to `js/`. three.js is only loaded on model pages.
