@@ -18,6 +18,15 @@
   "license": "CC0",
   "url": "https://polyhaven.com/a/rock_01"
  },
+ "old_sandstone_02": {
+  "type": "texture",
+  "name": "Old Sandstone 02 (made lighter)",
+  "authors": [
+   "Dimitrios Savva"
+  ],
+  "license": "CC0",
+  "url": "https://polyhaven.com/a/old_sandstone_02"
+ },
  "sandstone_blocks_05": {
   "type": "texture",
   "name": "Sandstone Blocks 05",

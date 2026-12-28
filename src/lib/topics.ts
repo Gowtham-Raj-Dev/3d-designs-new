@@ -40,7 +40,7 @@ export const TOPICS: Topic[] = [
     meta: "Free Indian temple 3D models in GLB: Thanjavur Big Temple, Konark, Hampi chariot, gopuram and Nandi. Preview in 3D and download with no login.",
     intro: "South Indian temple towers, the sun temple of Konark, the stone chariot of Hampi and the pillars that sing. Turn each one in 3D, then download the GLB.",
     text: ["You get whole temples for a wide shot, and single pieces such as a flag post, a bell or a carved wheel for a close-up.", "The stone uses photo textures, so the models hold up in daylight and in evening light. Try both skies on the model page."],
-    ids: ["thanjavur-big-temple", "temple-gopuram", "konark-temple", "sabarimala-temple", "stone-chariot", "musical-pillar-hall", "musical-pillar", "konark-wheel", "stone-horse", "thanjavur-nandi", "temple-flag-post", "temple-bell", "brass-oil-lamp"],
+    ids: ["thanjavur-big-temple", "temple-gopuram", "konark-temple", "sabarimala-temple", "stone-chariot", "musical-pillar-hall", "musical-pillar", "konark-wheel", "stone-horse", "thanjavur-nandi", "temple-flag-post", "temple-bell", "brass-oil-lamp", "konark-sun-temple-hall", "konark-sun-wheel-carved", "konark-stone-war-horse"],
     faq: [
       { q: "Which temples can I download?", a: "Thanjavur Big Temple, the Konark Sun Temple, Sabarimala, a Tamil gopuram, and the stone chariot and musical pillar hall of Hampi." },
       { q: "Can I use them in a video about temples?", a: "Yes, for free, also in videos that earn money." },
@@ -51,7 +51,7 @@ export const TOPICS: Topic[] = [
     meta: "Free train 3D models in GLB: electric and red engines, coach, bogie, wheels, pantograph and track. See the parts move, then download with no login.",
     intro: "Engines, a coach and the parts that keep a train on its rails. The wheels roll, the pantograph rises and the bogie turns.",
     text: ["These models were made to answer real questions, such as why train wheels are cone-shaped and why the overhead wire runs in a zigzag. That is why you'll find parts here that ordinary train packs don't have.", "Put an engine, a coach and the track together in Blender or Unity to build a full railway scene."],
-    ids: ["electric-train-engine", "red-train-engine", "blue-train-coach", "train-bogie", "train-wheelset", "train-wheel", "pantograph", "pantograph-strip", "overhead-wire-mast", "zigzag-train-wire", "railway-track-ballast", "rail-joint", "rail-clip", "expansion-joint", "crushed-stones"],
+    ids: ["electric-train-engine", "red-train-engine", "blue-train-coach", "train-bogie", "train-wheelset", "train-wheel", "pantograph", "pantograph-strip", "overhead-wire-mast", "zigzag-train-wire", "railway-track-ballast", "rail-joint", "rail-clip", "expansion-joint", "crushed-stones", "indian-electric-locomotive", "single-arm-pantograph", "electric-railway-zigzag-line", "railway-track-with-ballast", "railway-porcelain-insulator"],
     faq: [
       { q: "Do the train models have moving wheels?", a: "Yes. The red engine, the coach, the wheelset and the bogie have rolling wheels. Play them on the model page before you download." },
       { q: "Is there railway track too?", a: "Yes: track on ballast stones, a rail joint with fishplates, rail clips and an expansion joint." },
@@ -95,7 +95,7 @@ export const TOPICS: Topic[] = [
     meta: "Free ancient history 3D models: Great Pyramid, Indus Valley street, Delhi iron pillar, wootz sword and stepwell. View in 3D and download as GLB.",
     intro: "The Great Pyramid and its stone sled, an Indus Valley street, the iron pillar of Delhi and the first earthquake detector.",
     text: ["The models show how things were done, not only how they looked. Water is poured in front of the pyramid sled, and a dragon drops its ball when the ground shakes.", "Use them for a history lesson, a museum screen or a documentary scene."],
-    ids: ["great-pyramid", "pyramid-sled", "indus-street", "covered-drain", "brick-kiln", "ring-well", "iron-pillar", "konark-wheel", "wootz-sword", "yakhchal", "dragon-seismoscope", "palm-leaf", "chand-baori", "kallanai-dam", "bronze-lady"],
+    ids: ["great-pyramid", "pyramid-sled", "indus-street", "covered-drain", "brick-kiln", "ring-well", "iron-pillar", "konark-wheel", "wootz-sword", "yakhchal", "dragon-seismoscope", "palm-leaf", "chand-baori", "kallanai-dam", "bronze-lady", "chand-baori-stepwell-palace", "stepwell-zigzag-steps", "harappan-brick-street-drain", "harappan-painted-jar", "terracotta-drain-pipes", "indus-valley-relief-map"],
     faq: [
       { q: "Which civilisations are covered?", a: "Mostly ancient India, including the Indus Valley, Keezhadi and the Chola period, with models from Egypt, Persia and Han China." },
       { q: "How accurate are they?", a: "They follow published descriptions and photos of the real objects, simplified for a small file. Please check the details before using them in research." },
@@ -106,7 +106,7 @@ export const TOPICS: Topic[] = [
     meta: "Free Indian village 3D models in GLB: courtyard house, Toda hut, lever well, grain bin, clay and brass pots. Build your own scene, no login needed.",
     intro: "Houses, wells, pots and tools for a village scene, from a courtyard home to a grain bin and a washing stone.",
     text: ["Start with a house and a tree, add a well and a few pots, and you have the set for a story or a game level.", "The old ideas still work in 3D: the grain bin lets the oldest grain out first, and the pot-in-pot cooler opens to show the wet sand."],
-    ids: ["village-house", "courtyard-house", "small-house", "toda-hut", "lever-well", "deep-well", "ooruni-pond", "kudhir-grain-bin", "uri-hanging-pot", "pot-in-pot-cooler", "water-pot", "brass-sombu", "washing-stone", "ox-yoke", "palmyra-tree", "coconut-tree"],
+    ids: ["village-house", "courtyard-house", "small-house", "toda-hut", "lever-well", "deep-well", "ooruni-pond", "kudhir-grain-bin", "uri-hanging-pot", "pot-in-pot-cooler", "water-pot", "brass-sombu", "washing-stone", "ox-yoke", "palmyra-tree", "coconut-tree", "village-well-with-pulley", "brass-kudam", "iron-water-bucket", "leather-toe-loop-sandals"],
     faq: [
       { q: "Can I build a full village scene with these?", a: "Yes. The models are built in metres, so houses, wells and pots fit together when you import them into the same scene." },
     ],

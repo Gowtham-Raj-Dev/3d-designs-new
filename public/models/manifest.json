@@ -1147,6 +1147,198 @@
   ],
   "fur": false
  },
+ "indian-electric-locomotive": {
+  "tris": 173140,
+  "bytes": 4798156,
+  "clips": [
+   "run",
+   "turn"
+  ],
+  "fur": false
+ },
+ "single-arm-pantograph": {
+  "tris": 30920,
+  "bytes": 939884,
+  "clips": [
+   "raise",
+   "ride",
+   "turn"
+  ],
+  "fur": false
+ },
+ "electric-railway-zigzag-line": {
+  "tris": 101884,
+  "bytes": 3500172,
+  "clips": [
+   "slide",
+   "turn"
+  ],
+  "fur": false
+ },
+ "railway-track-with-ballast": {
+  "tris": 26052,
+  "bytes": 2685184,
+  "clips": [
+   "turn",
+   "hop"
+  ],
+  "fur": false
+ },
+ "railway-porcelain-insulator": {
+  "tris": 2496,
+  "bytes": 53108,
+  "clips": [
+   "turn",
+   "hop"
+  ],
+  "fur": false
+ },
+ "konark-sun-wheel-carved": {
+  "tris": 65536,
+  "bytes": 2886100,
+  "clips": [
+   "swing",
+   "roll"
+  ],
+  "fur": false
+ },
+ "konark-sun-temple-hall": {
+  "tris": 215984,
+  "bytes": 7509056,
+  "clips": [
+   "turn",
+   "build"
+  ],
+  "fur": false
+ },
+ "konark-stone-war-horse": {
+  "tris": 19020,
+  "bytes": 618592,
+  "clips": [
+   "turn",
+   "sway"
+  ],
+  "fur": false
+ },
+ "chand-baori-stepwell-palace": {
+  "tris": 103306,
+  "bytes": 6565680,
+  "clips": [
+   "turn",
+   "water"
+  ],
+  "fur": false
+ },
+ "stepwell-zigzag-steps": {
+  "tris": 38702,
+  "bytes": 2723868,
+  "clips": [
+   "turn",
+   "look"
+  ],
+  "fur": false
+ },
+ "village-well-with-pulley": {
+  "tris": 38540,
+  "bytes": 1854136,
+  "clips": [
+   "draw",
+   "turn"
+  ],
+  "fur": false
+ },
+ "iron-water-bucket": {
+  "tris": 3064,
+  "bytes": 222980,
+  "clips": [
+   "swing",
+   "turn"
+  ],
+  "fur": false
+ },
+ "brass-kudam": {
+  "tris": 23040,
+  "bytes": 559508,
+  "clips": [
+   "turn",
+   "tilt"
+  ],
+  "fur": false
+ },
+ "leather-toe-loop-sandals": {
+  "tris": 5648,
+  "bytes": 371156,
+  "clips": [
+   "walk",
+   "turn"
+  ],
+  "fur": false
+ },
+ "wooden-wall-thermometer": {
+  "tris": 4386,
+  "bytes": 361880,
+  "clips": [
+   "heat",
+   "turn"
+  ],
+  "fur": false
+ },
+ "ten-storey-apartment": {
+  "tris": 3424,
+  "bytes": 246676,
+  "clips": [
+   "turn",
+   "rise"
+  ],
+  "fur": false
+ },
+ "striped-mosquito": {
+  "tris": 114792,
+  "bytes": 2976828,
+  "clips": [
+   "buzz",
+   "rest",
+   "turn"
+  ],
+  "fur": false
+ },
+ "harappan-painted-jar": {
+  "tris": 24640,
+  "bytes": 670544,
+  "clips": [
+   "turn",
+   "pour"
+  ],
+  "fur": false
+ },
+ "terracotta-drain-pipes": {
+  "tris": 1920,
+  "bytes": 35136,
+  "clips": [
+   "fit",
+   "turn"
+  ],
+  "fur": false
+ },
+ "harappan-brick-street-drain": {
+  "tris": 44210,
+  "bytes": 1251176,
+  "clips": [
+   "open",
+   "all",
+   "turn"
+  ],
+  "fur": false
+ },
+ "indus-valley-relief-map": {
+  "tris": 78754,
+  "bytes": 1767968,
+  "clips": [
+   "towns",
+   "turn"
+  ],
+  "fur": false
+ },
  "campfire": {
   "tris": 374,
   "bytes": 604164,

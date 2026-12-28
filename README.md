@@ -23,7 +23,8 @@ Settings (see `src/lib/site.ts`, which also names the ones for Google Analytics 
 
 `.github/workflows/nextjs.yml` builds and publishes to GitHub Pages on every push to `main`. `public/CNAME` holds the domain.
 
-New Year, crackers and numbers are in `js/models-ny.js`. For AI assistants and scripts the build writes `/llms.txt`, `/llms-full.txt` and
+New Year, crackers and numbers are in `js/models-ny.js`; the real-look models of the remade Shorts 26, 32, 34 and 36 are in `js/models-remakes.js`
+(their stone shaders become photos and baked pictures in `js/kit/webstone.js`). For AI assistants and scripts the build writes `/llms.txt`, `/llms-full.txt` and
 `/catalog.json` (`src/lib/ai.ts`); `/compare/` explains the difference from models.codelove.in.
 
 ## Add a model
