@@ -346,9 +346,11 @@ main:focus { outline: none; }
 .fold.two ul { columns: 2; column-gap: 28px; }
 .fold.two li { break-inside: avoid; }
 .fold-phone { display: none; }
-.net { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); }
-.net-cols { display: grid; grid-template-columns: repeat(6, 1fr); gap: 28px 24px; }
-.net ul { margin-top: 4px; }
+.net { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px 40px; align-items: start; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); }
+.net ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px 24px; margin-top: 12px; }
+.net-logo a { display: block; width: fit-content; }
+.net-logo img { display: block; width: auto; height: 48px; }
+.net-logo p { max-width: 260px; margin-top: 16px; color: var(--soft); line-height: 1.6; }
 .foot-end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 40px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--soft); font-size: 0.9rem; }
 .foot-end ul { display: flex; flex-wrap: wrap; gap: 0 22px; }
 .foot-end p { padding: 4px 0; }
@@ -366,7 +368,8 @@ main:focus { outline: none; }
   .topics { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
   .foot-main { grid-template-columns: 1fr 1.35fr; }
   .foot-brand { grid-column: 1 / -1; }
-  .net-cols { grid-template-columns: repeat(3, 1fr); }
+  .net { grid-template-columns: minmax(0, 1fr); }
+  .net ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
   #model { display: block; }
@@ -427,8 +430,8 @@ main:focus { outline: none; }
   .fold.open .fold-body { display: block; }
   .fold.open .fold-phone svg { rotate: 180deg; }
   .foot li a { padding: 8px 0; }
-  .net { margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--line); }
-  .net-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; }
+  .net { margin-top: 32px; padding: 32px 0; border-bottom: 1px solid var(--line); }
+  .net ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
   .foot-end { margin-top: 18px; padding-top: 0; border: 0; }
   .back { left: 12px; top: 12px; }
   .stagebar { left: 12px; right: 12px; bottom: 12px; }

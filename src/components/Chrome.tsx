@@ -44,18 +44,20 @@ export function Footer() {
           <Fold title="3D models by topic" className="two">{links(TOPICS.map((t) => [`/${t.slug}/`, plain(t.short)]))}</Fold>
         </div>
         {/* The CodeLove sites: admin.codelove.in (t.js) hides the ones that are switched off there. */}
-        <nav aria-label="CodeLove network" data-cl-network-footer className="net">
-          <Fold title="More free tools from CodeLove">
-            <div className="net-cols">
-              {NETWORK_GROUPS.map((g) => (
-                <div key={g.title}>
-                  <h3>{g.title}</h3>
-                  <ul>{g.sites.map((s) => <li key={s.host}><a href={`https://${s.host}`} title={s.desc} {...(s.host === DOMAIN ? { "aria-current": "page" as const } : {})}>{s.name}</a></li>)}</ul>
-                </div>
-              ))}
-            </div>
-          </Fold>
-        </nav>
+        <div className="net">
+          <nav aria-label="CodeLove network" data-cl-network-footer>
+            <h2>CodeLove network</h2>
+            <ul>{NETWORK_GROUPS.flatMap((g) => g.sites).map((s) => <li key={s.host}><a href={`https://${s.host}`} title={s.desc} {...(s.host === DOMAIN ? { "aria-current": "page" as const } : {})}>{s.name}</a></li>)}</ul>
+          </nav>
+          <div className="net-logo">
+            <a href={BRAND.url} aria-label="CodeLove — codelove.in">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/codelove/codelove-footer-on-dark.png" alt="CodeLove" width={704} height={144} loading="lazy" />
+            </a>
+            {/* What CodeLove is, in one line — same text on every CodeLove site. */}
+            <p>CodeLove makes free web tools, apps and games for creators, students and developers — simple to use, no hidden fees.</p>
+          </div>
+        </div>
         <div className="foot-end">
           <nav aria-label="About this site">{links(SITE)}</nav>
           <p>Made by <a href={AUTHOR.url}>{AUTHOR.name}</a> at <a href={BRAND.url} data-cl-keep>{BRAND.name}</a>. Many characters by <a href="https://gobkit.com" rel="noopener">Gobkit</a>, photos by <a href="https://polyhaven.com" rel="noopener">Poly Haven</a> (both CC0).</p>
