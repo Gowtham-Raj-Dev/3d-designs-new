@@ -2,7 +2,7 @@ import Link from "next/link";
 import { kinds, models } from "@/lib/catalog";
 import { NETWORK_GROUPS } from "@/lib/network";
 import { AUTHOR, BRAND, DOMAIN, LIBRARY } from "@/lib/site";
-import { TOPICS } from "@/lib/topics";
+import { FOOT_TOPICS } from "@/lib/topics";
 import Fold from "./Fold";
 import { Logo } from "./ui";
 
@@ -14,9 +14,9 @@ export function Header() {
         <nav aria-label="Main">
           <Link href="/models/" prefetch={false}>Models</Link>
           <Link href="/#categories" prefetch={false}>Categories</Link>
-          <Link href="/#topics" prefetch={false}>Topics</Link>
-          <Link href="/category/party/" prefetch={false}>New Year</Link>
-          <Link href="/compare/" prefetch={false}>3D Designs or 3D Models?</Link>
+          <Link href="/category/icon-objects/" prefetch={false}>3D icons</Link>
+          <Link href="/for-developers/" prefetch={false}>Developers</Link>
+          <Link href="/for-video-creators/" prefetch={false}>Video creators</Link>
         </nav>
         <Link className="btn small" href="/models/" prefetch={false}>Browse models</Link>
       </div>
@@ -26,7 +26,7 @@ export function Header() {
 
 /** "Train 3D models" is "Train" in a list that already says 3D models. */
 const plain = (short: string) => short.replace(/ 3D (models|characters)/, "");
-const SITE: [string, string][] = [["/about/", "About"], ["/compare/", "3D Designs or 3D Models?"], ["/license/", "Licence"], ["/contact/", "Contact"], ["/privacy/", "Privacy policy"], ["/terms/", "Terms of use"]];
+const SITE: [string, string][] = [["/for-developers/", "For developers"], ["/for-video-creators/", "For video creators"], ["/free-3d-models-no-login/", "3D models without login"], ["/about/", "About"], ["/compare/", "3D Designs or 3D Models?"], ["/license/", "Licence"], ["/contact/", "Contact"], ["/privacy/", "Privacy policy"], ["/terms/", "Terms of use"]];
 
 export function Footer() {
   const links = (list: [string, string][]) => <ul>{list.map(([href, name]) => <li key={href}><Link href={href} prefetch={false}>{name}</Link></li>)}</ul>;
@@ -36,12 +36,12 @@ export function Footer() {
         <div className="foot-main">
           <div className="foot-brand">
             <Logo />
-            <p>Free 3D models and designs that move, for games, videos and lessons.</p>
-            <Link className="btn small" href="/models/" prefetch={false}>Browse {models.length} models</Link>
+            <p>Free 3D models and designs for games, videos, interiors and lessons.</p>
+            <Link className="btn small" href="/models/" prefetch={false}>Browse {models.length.toLocaleString("en-US")} models</Link>
             <p>Our bigger library, with more than {LIBRARY.count} mostly still models: <a href={LIBRARY.url}>{LIBRARY.host}</a></p>
           </div>
           <Fold title="Categories" className="two">{links(kinds.map((k) => [`/category/${k.id}/`, k.name]))}</Fold>
-          <Fold title="3D models by topic" className="two">{links(TOPICS.map((t) => [`/${t.slug}/`, plain(t.short)]))}</Fold>
+          <Fold title="3D models by topic" className="two">{links(FOOT_TOPICS.map((t) => [`/${t.slug}/`, plain(t.short)]))}</Fold>
         </div>
         {/* The CodeLove sites: admin.codelove.in (t.js) hides the ones that are switched off there. */}
         <div className="net">
@@ -60,7 +60,7 @@ export function Footer() {
         </div>
         <div className="foot-end">
           <nav aria-label="About this site">{links(SITE)}</nav>
-          <p>Made by <a href={AUTHOR.url}>{AUTHOR.name}</a> at <a href={BRAND.url} data-cl-keep>{BRAND.name}</a>. Many characters by <a href="https://gobkit.com" rel="noopener">Gobkit</a>, photos by <a href="https://polyhaven.com" rel="noopener">Poly Haven</a> (both CC0).</p>
+          <p>Made by <a href={AUTHOR.url}>{AUTHOR.name}</a> at <a href={BRAND.url} data-cl-keep>{BRAND.name}</a>. Many characters by Gobkit, photos and props by Poly Haven (both CC0), icons after Microsoft Fluent Emoji and flags after flag-icons (MIT), furniture from <a href="https://amazon-berkeley-objects.s3.amazonaws.com/index.html" rel="noopener">Amazon Berkeley Objects</a> (CC BY 4.0).</p>
         </div>
       </div>
     </footer>

@@ -3,7 +3,7 @@
  * the browser keeps one WebGL context for them. "card" plays the model of a card under the mouse. three.js is only
  * fetched here, and js/models.js only for a model that is built in code.
  */
-import { BASE } from "@/lib/site";
+import { BASE, FILES_URL } from "@/lib/site";
 
 export interface Entry { id: string; glb?: boolean; thumb: { action: string; p: number }; actions: Record<string, { dur: number }> }
 export interface Viewer3D {
@@ -21,10 +21,13 @@ export interface Viewer3D {
   pose(): void;
   setSky(sky: "day" | "evening" | null): Promise<void>;
   setAction(key: string, soft?: boolean): void;
+  length(): number;
   setFur(on: boolean): void;
   resetView(fill?: number, stand?: number): void;
+  look(yaw: number, pitch: number): void;
   nudge(yaw: number, pitch: number, zoom?: number): void;
   picture(o: { width: number }): Promise<Blob>;
+  film(o: { width: number; height: number; seconds: number; paint: (g: CanvasRenderingContext2D, w: number, h: number) => void; spin?: boolean; clean?: boolean; onProgress?: (part: number) => void }): Promise<Blob>;
 }
 
 /** Keeps what was fetched; after a failure it can be tried again. */
@@ -47,9 +50,14 @@ const built = once(async () => {
   Object.assign(globalThis, { ASSET_BASE: `${BASE}/` });
   return (await import("../../js/models.js")).MODELS as unknown as Entry[];
 });
-/** clips: the clip names of a ready-made model, null for one that is built in code. */
-export async function getEntry(id: string, clips: string[] | null): Promise<Entry | undefined> {
+/** clips: the clip names of a ready-made model, null for one that is built in code. still: the first view of a model without animation. at: its folder on the files site. */
+export async function getEntry(id: string, clips: string[] | null, still?: string, at?: string): Promise<Entry | undefined> {
+  const url = at && `${FILES_URL}/${at}/${id}.glb`;
+  if (still) {
+    Object.assign(globalThis, { ASSET_BASE: `${BASE}/` });
+    return (await import("../../js/glbrig.js")).stillEntry({ id, url, still }) as unknown as Entry;
+  }
   if (!clips) return (await built()).find((m) => m.id === id);
   Object.assign(globalThis, { ASSET_BASE: `${BASE}/` });
-  return (await import("../../js/glbrig.js")).glbEntry({ id, clips }) as unknown as Entry;
+  return (await import("../../js/glbrig.js")).glbEntry({ id, clips, url }) as unknown as Entry;
 }

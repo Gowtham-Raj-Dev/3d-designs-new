@@ -5,14 +5,20 @@
  */
 import { GROUPS } from "../../js/groups.js";
 import gobkit from "../../js/gobkit.json";
+import mixed from "../../js/mixed.json";
+import { PIECES } from "./furniture";
+import type { Src } from "./sources";
 import { MODELS, VIDEOS } from "../../js/models.js";
 import manifest from "../../public/models/manifest.json";
 import { KIND_TEXT } from "./kinds";
+import { FILES_URL } from "./site";
 
 export interface Info { tris: number; bytes: number; clips: string[]; fur: boolean }
 /** play: the clip that a ready-made model shows on hover; null for a model built in code. */
-export interface Card { id: string; name: string; about: string; group: string; video: number | null; bytes: number; clips: number; play: string | null }
-export interface Model extends Card { kind: string; short: string | null; note: string | null; actions: { key: string; name: string }[]; info: Info | null }
+export interface Card { id: string; name: string; about: string; group: string; video: number | null; bytes: number; clips: number; play: string | null; /** A model without animation: its first view (js/glbrig.js). */ still?: string; /** The folder of its GLB on the files site (FILES_URL), when it is not in public/models. */ at?: string }
+export interface Model extends Card { src: Src; kind: string; short: string | null; note: string | null; actions: { key: string; name: string }[]; info: Info | null; /** The GLB, when it is not in public/models. */ glb?: string; cm?: number[]; stuff?: string[]; colours?: string[]; /** Main colours with their hex codes. */ paint?: { name: string; hex: string }[]; look?: string | null; set?: string; like?: string[]; /** Poly Haven: who made it. */ artist?: string[]; tags?: string[]; code?: string }
+/** js/mixed.json, written by tools/mixed-join.mjs. */
+interface Mixed { id: string; group: string; at: "haven" | "flags" | "icons"; still?: string; name: string; about: string; tris: number; bytes: number; clips?: string[]; colours?: { name: string; hex: string }[]; stuff?: string[]; cm?: number[]; maker?: string[]; tags?: string[]; code?: string }
 
 interface Entry { id: string; group: string; en: string; about: string; video?: number; note?: string; actions: Record<string, { en: string }> }
 
@@ -33,20 +39,35 @@ const kindOf = (id: string, group: string) => {
 };
 
 const built: Model[] = (MODELS as unknown as Entry[]).map((m) => ({
-  id: m.id, name: m.en, about: m.about, group: m.group, kind: kindOf(m.id, m.group), play: null,
+  src: "own", id: m.id, name: m.en, about: m.about, group: m.group, kind: kindOf(m.id, m.group), play: null,
   video: m.video ?? null, short: (m.video && shorts[m.video]) || null, note: m.note ?? null,
   actions: Object.entries(m.actions).map(([key, a]) => ({ key, name: a.en })),
   info: info[m.id] ?? null, bytes: info[m.id]?.bytes ?? 0, clips: Object.keys(m.actions).length,
 }));
 const ready: Model[] = gobkit.map((m) => ({
+  src: "gobkit",
   id: m.id, name: m.name, about: m.about, group: m.group, kind: kindOf(m.id, m.group), play: m.clips[0],
   video: null, short: null, note: null,
   actions: m.clips.map((c) => ({ key: c, name: clipName(c) })),
   info: info[m.id] ?? null, bytes: info[m.id]?.bytes ?? 0, clips: m.clips.length,
 }));
+const still: Model[] = PIECES.map((m) => ({
+  src: "amazon", at: "furniture",
+  id: m.id, name: m.name, about: m.about, group: m.group, kind: kindOf(m.id, m.group), play: null, still: m.still, video: null, short: null, note: null,
+  actions: [], info: { tris: m.tris, bytes: m.bytes, clips: [], fur: false }, bytes: m.bytes, clips: 0,
+  glb: `${FILES_URL}/furniture/${m.id}.glb`, cm: m.cm, stuff: m.stuff, colours: m.colours, look: m.look, set: m.set, like: m.like,
+}));
+const SRC = { haven: "haven", flags: "flag", icons: "icon" } as const;
+const more: Model[] = (mixed as Mixed[]).map((m) => ({
+  src: SRC[m.at], at: m.at, id: m.id, name: m.name, about: m.about, group: m.group, kind: kindOf(m.id, m.group), play: m.clips?.[0] ?? null, ...(m.still && { still: m.still }), video: null, short: null, note: null,
+  actions: (m.clips ?? []).map((c) => ({ key: c, name: clipName(c) })), info: { tris: m.tris, bytes: m.bytes, clips: m.clips ?? [], fur: false }, bytes: m.bytes, clips: m.clips?.length ?? 0,
+  glb: `${FILES_URL}/${m.at}/${m.id}.glb`, cm: m.cm, stuff: m.stuff, paint: m.colours, artist: m.maker, tags: m.tags, code: m.code,
+}));
 /** Kind by kind, in each kind our own first. */
-export const models: Model[] = GROUPS.flatMap((g) => [...built, ...ready].filter((m) => m.group === g.id));
-export const builtCount = built.length, readyCount = ready.length;
+export const models: Model[] = GROUPS.flatMap((g) => [...built, ...ready, ...more, ...still].filter((m) => m.group === g.id));
+export const builtCount = built.length, readyCount = ready.length, stillCount = still.length;
+const from = (src: Src) => more.filter((m) => m.src === src).length;
+export const flagCount = from("flag"), iconCount = from("icon"), thingCount = from("haven"), movingCount = builtCount + readyCount + flagCount;
 
 const seen = new Set<string>();
 for (const { id } of models) { if (seen.has(id)) throw new Error(`The id "${id}" is used twice`); seen.add(id); }
@@ -59,7 +80,7 @@ export const kinds: Kind[] = GROUPS.map((g) => {
   return { id: g.id, name: g.en, count: models.filter((m) => m.group === g.id).length, ...t };
 }).filter((k) => k.count);
 
-export const toCard = ({ id, name, about, group, video, bytes, clips, play }: Model): Card => ({ id, name, about, group, video, bytes, clips, play });
+export const toCard = ({ id, name, about, group, video, bytes, clips, play, still, at }: Model): Card => ({ id, name, about, group, video, bytes, clips, play, ...(still && { still }), ...(at && { at }) });
 /** For the list of all models: one of each kind in turn, so the first screen shows the whole range. */
 export const cards: Card[] = (() => {
   const rows = kinds.map((k) => models.filter((m) => m.group === k.id)), out: Card[] = [];

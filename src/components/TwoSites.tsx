@@ -1,15 +1,15 @@
 /** 3D Designs and its big sister models.codelove.in: which one to use for what. Shown on the front page and on /compare/. */
-import { builtCount, kinds, models, readyCount } from "@/lib/catalog";
+import { builtCount, iconCount, kinds, models, movingCount, stillCount } from "@/lib/catalog";
 import { LIBRARY } from "@/lib/site";
 import { Arrow } from "./ui";
 
 export const ROWS: [what: string, here: string, there: string][] = [
-  ["Best for", "Things that must move: videos, lessons, small games", "Filling a whole scene, level or room"],
-  ["Number of models", `${models.length}, picked by hand`, `More than ${LIBRARY.count}`],
-  ["Animation", "Inside every single file", "Rigged people with a shared set of clips; most objects stand still"],
-  ["What you find", `${kinds.length} categories, with things we built ourselves such as Indian temples, train parts, crackers and 2027 balloons`, "Characters, vehicles, furniture, buildings, food, plants and space, from many makers"],
+  ["Best for", "Things that move, 3D icons, flags and real-size props", "Filling a whole scene or game level"],
+  ["Number of models", `${models.length.toLocaleString("en-US")}`, `More than ${LIBRARY.count}`],
+  ["Animation", `In ${movingCount.toLocaleString("en-US")} of them; icons, props and furniture stand still`, "Rigged people with a shared set of clips; most objects stand still"],
+  ["What you find", `${kinds.length} categories, with Indian temples, train parts and crackers we built ourselves, ${iconCount.toLocaleString("en-US")} 3D icons, and props and furniture with their measures`, "Characters, vehicles, furniture, buildings, food, plants and space, from many makers"],
   ["The file", "Plain GLB that needs no extra decoder", "Compressed GLB (meshopt), small and fast for websites"],
-  ["Licence", `Free, credit optional (${builtCount} our own, ${readyCount} CC0)`, "Free; the licence is named on each model page, and some models need a credit"],
+  ["Licence", `Free, no credit needed for ${(models.length - stillCount).toLocaleString("en-US")} of them; the furniture from Amazon (CC BY 4.0) needs one`, "Free; the licence is named on each model page, and some models need a credit"],
   ["Login", "None", "None"],
 ];
 

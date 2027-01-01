@@ -29,11 +29,11 @@ export function Head({ title, text, children }: { title: string; text?: string; 
 
 export function ModelCard({ m }: { m: Card }) {
   return (
-    <Link className="card" id={`card-${m.id}`} href={`/model/${m.id}/`} prefetch={false} data-group={m.group} data-id={m.id} data-play={m.play ?? undefined}>
-      <span className="tile"><img src={thumb(m.id)} alt={`${m.name} 3D model`} loading="lazy" decoding="async" width={640} height={640} /></span>
+    <Link className="card" id={`card-${m.id}`} href={`/model/${m.id}/`} prefetch={false} data-group={m.group} data-id={m.id} data-play={m.play ?? undefined} data-still={m.still} data-at={m.at}>
+      <span className="tile"><img src={thumb(m.id)} alt={`${m.name} 3D model`} loading="lazy" decoding="async" width={m.at ? 480 : 640} height={m.at ? 480 : 640} /></span>
       <span className="card-text">
         <strong>{m.name}</strong>
-        <small>{m.clips} {m.clips === 1 ? "animation" : "animations"}{m.bytes ? `, ${size(m.bytes)}` : ""}</small>
+        <small>{m.still ? "GLB" : `${m.clips} ${m.clips === 1 ? "animation" : "animations"}`}{m.bytes ? `, ${size(m.bytes)}` : ""}</small>
       </span>
     </Link>
   );

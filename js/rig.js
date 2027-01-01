@@ -97,6 +97,7 @@ export async function buildModel(entry) {
     entry, m, root, nodes, rest, fur, hasFur: fur.length > 0,
     /** Sets the model to second t of an action (loops). */
     pose(key, t) {
+      if (key === "none") return reset(); // no action: the rest pose, as in a GLB without animations
       const a = entry.actions[key], p = (((t / a.dur) % 1) + 1) % 1;
       reset();
       a.pose(m, p * Math.PI * 2, p);

@@ -3,7 +3,7 @@ import JsonLd from "@/components/JsonLd";
 import { Crumbs, Faq, Grid } from "@/components/ui";
 import { pick, toCard } from "@/lib/catalog";
 import { crumbs, faqData, listData, listTitle, pageMeta } from "@/lib/seo";
-import { TOPICS } from "@/lib/topics";
+import { isFurniture, TOPICS } from "@/lib/topics";
 
 type Props = { params: Promise<{ topic: string }> };
 export const dynamicParams = false;
@@ -29,7 +29,7 @@ export default async function TopicPage(props: Props) {
       <Faq list={t.faq} />
       <nav className="wrap others" aria-label="Other topics">
         <h2>More topics</h2>
-        <ul>{TOPICS.filter((x) => x !== t).map((x) => <li key={x.slug}><Link href={`/${x.slug}/`} prefetch={false}>{x.short}</Link></li>)}</ul>
+        <ul>{TOPICS.filter((x) => x !== t && isFurniture(x.slug) === isFurniture(t.slug)).map((x) => <li key={x.slug}><Link href={`/${x.slug}/`} prefetch={false}>{x.short}</Link></li>)}</ul>
       </nav>
     </>
   );

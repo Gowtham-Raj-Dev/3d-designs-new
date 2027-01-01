@@ -1,7 +1,36 @@
 /** Topic pages (/<slug>/): a hand-picked set of models around one thing people search for. */
+import { FURNITURE_TOPICS, MAIN_FURNITURE } from "./furniture";
+import { MAIN_MIXED, MIXED_TOPICS } from "./mixed-topics";
+
 export interface Topic { slug: string; short: string; title: string; meta: string; intro: string; text: string[]; ids: string[]; faq: { q: string; a: string }[] }
 
-export const TOPICS: Topic[] = [
+const PICKED: Topic[] = [
+  {
+    slug: "free-animated-glb-models", short: "Animated GLB models", title: "Free Animated GLB Models",
+    meta: "Free animated GLB models: people, animals, trains and festive things with walk, run, idle and more inside one file. Play each clip, then download.",
+    intro: "These GLB files have their animations inside. Play every clip in the browser first, then download the one you want. There is no login.",
+    text: ["One GLB holds the shape, the colours and all the animation clips. In three.js, load it with GLTFLoader and play a clip with AnimationMixer. In Godot, open the file and use its AnimationPlayer. In Blender, import it as glTF 2.0 and the clips appear as actions.", "Need a model that stands still? Choose None on the model page and the file comes without any animation. That also makes it smaller."],
+    ids: ["happy-new-year-2027-sign","dog-husky","fireworks-show","electric-train-engine","train-bogie","temple-bell","little-corgi","eagle","blue-whale","honey-bee","t-rex","cashier","army-general","king","orc-iron-guard","android-commander","chihuahua","owl","narwhal","scorpion","triceratops","stock-clerk","army-officer","knight-captain","orc-legion-archer","goat-neck-mech","dingo","barn-owl","shark","antlion-larva","stegosaurus","store-manager","army-sniper","archer","orc-legionary","mono-eye-racer"],
+    faq: [
+      { q: "Where can I download free animated GLB models?", a: "Here on 3D Designs. Every file is a direct download without an account, and you can play the clips before you save it." },
+      { q: "How do I play the animation in a GLB file?", a: "In three.js, make an AnimationMixer for the loaded scene and call clipAction(clip).play(). In Godot, press play in the AnimationPlayer. Windows 3D Viewer also plays the clips." },
+      { q: "Can I download the model without the animation?", a: "Yes. Press None in the action list and then download." },
+      { q: "Are they free for commercial use?", a: "Yes. The animated models on this page are free in personal and paid work, and credit is optional." },
+    ],
+  },
+  {
+    slug: "glb-characters", short: "GLB characters", title: "Free GLB Characters with Animations",
+    meta: "Free GLB character download: workers, heroes, kids, chefs, knights and more with walk, run and idle animations. Low poly, rigged, no login needed.",
+    intro: "People of every kind as GLB files, each with its own set of moves. Open one, see it walk, and download it directly.",
+    text: ["The characters are low poly and rigged, so they load fast in a web page and in a phone game. They share one style and stand well next to each other.", "For a video, use Save as video on the model page. You get the character on a green screen or a colour, in 16:9 or 9:16, without opening a 3D program."],
+    ids: ["cashier","army-general","king","android-commander","stock-clerk","army-officer","knight-captain","goat-neck-mech","store-manager","army-sniper","archer","mono-eye-racer","grandma-shopper","combat-engineer","footman","robo-cat-helper","schoolkid-with-snack","combat-medic","heavy-warrior","tin-toy-robot","shoplifter","machine-gunner","peasant-militia","tread-trooper-bot","office-lady","recon-scout","priestess","truck-titan","food-courier","rifleman","royal-scout","weld-arm-bot","accountant","assault-team-leader","court-crossbowman","company-ceo","black-ops-operator","court-jester","it-engineer","convict-commando","crowned-princess","office-intern","drop-zone-paratrooper","prince","office-manager","field-radio-operator","fairy-godmother","receptionist"],
+    faq: [
+      { q: "Where can I download GLB characters for free?", a: "On this page. Every character is a direct GLB download with no account." },
+      { q: "Do the characters come with animations?", a: "Yes. Most have walk, run, idle and a few special moves. The model page lists and plays every clip." },
+      { q: "Can I use them in Unity, Godot or three.js?", a: "Yes. Godot and three.js read GLB directly. In Unity, add the free glTFast package first. Unreal Engine imports GLB through Interchange." },
+      { q: "Can I use a character in a YouTube video?", a: "Yes, also in videos that earn money. Credit is optional." },
+    ],
+  },
   {
     slug: "new-year-2027-3d-models", short: "New Year 2027 3D models", title: "Free Happy New Year 2027 3D Models",
     meta: "Free Happy New Year 2027 3D models in GLB: 2027 balloons, sign, cake, gift box and countdown clock, all animated. Play them and download with no login.",
@@ -9,6 +38,7 @@ export const TOPICS: Topic[] = [
     text: ["For a greeting card or a thumbnail, turn the model to the angle you like and save a PNG with no background. For a video or a slide, take the GLB with its animations.", "Put a firework show behind the 2027 balloons in Blender or PowerPoint and you have a full New Year scene."],
     ids: ["happy-new-year-2027-sign", "2027-gold-balloons", "2027-flying-balloons", "2027-rainbow-balloons", "2027-silver-star-balloons", "2027-balloon-arch", "2027-marquee-lights", "new-year-cake-2027", "2027-surprise-gift", "new-year-countdown-clock", "fireworks-show", "new-year-balloon-bunch", "party-popper", "disco-ball"],
     faq: [
+      { q: "Where can I get a Happy New Year 2027 3D model for free?", a: "Here. The 2027 sign, balloons, cake, gift box and countdown clock are free GLB files with no login." },
       { q: "Can I use the 2027 models in a paid design or a video?", a: "Yes. They are free for personal and commercial work, and credit is optional." },
       { q: "How do I get a 2027 picture with no background?", a: "Open the model, drag it to the angle you want and press Picture (PNG). The image has a clear background." },
     ],
@@ -253,4 +283,9 @@ export const TOPICS: Topic[] = [
   },
 ];
 /** The ones with a picture on the front page; the others follow as links. */
-export const HOME_TOPICS = ["new-year-2027-3d-models", "firework-3d-models", "number-3d-models", "farm-3d-models", "doctor-hospital-3d-characters", "train-3d-models", "indian-temple-3d-models", "halloween-3d-characters", "science-3d-models-for-school", "meme-3d-characters"];
+export const HOME_TOPICS = ["new-year-2027-3d-models", "glb-characters", "free-animated-glb-models", "firework-3d-models", "number-3d-models", "emoji-3d-icons", "medieval-3d-models", "asia-3d-flags", "farm-3d-models", "doctor-hospital-3d-characters", "train-3d-models", "indian-temple-3d-models", "halloween-3d-characters", "science-3d-models-for-school", "meme-3d-characters"];
+/** All topic pages: the hand-picked ones above, then the mixed models and the furniture. */
+export const TOPICS: Topic[] = [...PICKED, ...MIXED_TOPICS, ...FURNITURE_TOPICS];
+/** The ones linked from the footer of every page. */
+export const FOOT_TOPICS = [...PICKED, ...MIXED_TOPICS.filter((t) => MAIN_MIXED.includes(t.slug)), ...FURNITURE_TOPICS.filter((t) => MAIN_FURNITURE.includes(t.slug))];
+export const isFurniture = (slug: string) => FURNITURE_TOPICS.some((t) => t.slug === slug);

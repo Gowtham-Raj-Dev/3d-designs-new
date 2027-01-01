@@ -1,0 +1,46 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>3D icons</title>
+<link rel="icon" href="data:,">
+<script type="importmap">{ "imports": { "three": "../node_modules/three/build/three.module.js", "three/addons/": "../node_modules/three/examples/jsm/" } }</script>
+<script type="module">
+/** Turns a flat SVG icon into a solid: every shape is a slab, and each later shape is a little thicker, so it stands out on both sides. */
+import * as THREE from "three";
+import { SVGLoader } from "three/addons/loaders/SVGLoader.js";
+import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
+import { mergeGeometries, mergeVertices, toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
+
+const CM = 0.01; // the icon is 32 units wide and becomes 32 cm
+window.icon = async (body, title) => {
+  const { paths } = new SVGLoader().parse(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">${body}</svg>`), byColour = new Map();
+  let n = 0;
+  for (const p of paths) {
+    const st = p.userData.style, geos = [], half = 1.7 + Math.min(n * 0.22, 3);
+    if (st.fill && st.fill !== "none" && (st.fillOpacity ?? 1) > 0.05) for (const s of SVGLoader.createShapes(p)) {
+      const bevel = 0.22, g = new THREE.ExtrudeGeometry(s, { depth: (half - bevel) * 2, bevelEnabled: true, bevelThickness: bevel, bevelSize: 0.16, bevelOffset: -0.16, bevelSegments: 1, curveSegments: 5 });
+      geos.push(g.translate(0, 0, -(half - bevel)));
+    }
+    if (!geos.length) continue;
+    n++;
+    const key = p.color.getHexString();
+    byColour.set(key, [...(byColour.get(key) ?? []), ...geos]);
+  }
+  if (!n) throw new Error("no shapes");
+  const top = new THREE.Group(); top.name = title;
+  for (const [key, geos] of byColour) {
+    let g = mergeGeometries(geos.map((x) => { x.deleteAttribute("uv"); return x; }));
+    g.scale(CM, -CM, CM);
+    const i = g.attributes.position.array; // y was turned over: turn the triangles over too
+    for (let t = 0; t < i.length; t += 9) for (let k = 0; k < 3; k++) { const a = i[t + k]; i[t + k] = i[t + 3 + k]; i[t + 3 + k] = a; }
+    g = mergeVertices(toCreasedNormals(g, 0.7), 1e-5);
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: new THREE.Color(`#${key}`), roughness: 0.42, metalness: 0, name: `Colour ${key}` }));
+    m.name = `Part ${key}`; top.add(m);
+  }
+  const box = new THREE.Box3().setFromObject(top), mid = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
+  for (const m of top.children) m.geometry.translate(-mid.x, -box.min.y, -mid.z);
+  const out = await new GLTFExporter().parseAsync(top, { binary: true });
+  let tris = 0; for (const m of top.children) tris += m.geometry.index.count / 3;
+  return { data: btoa(Array.from(new Uint8Array(out), (b) => String.fromCharCode(b)).join("")), tris, cm: size.toArray().map((v) => Math.round(v * 100)) };
+};
+window.ready = true;
+</script>

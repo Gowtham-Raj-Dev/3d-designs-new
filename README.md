@@ -1,6 +1,6 @@
 # 3D Designs
 
-Free 3D models with animations: our own, made in code by CodeLove, and a set of ready-made ones by Gobkit (CC0). Each model can be turned, played (walk, wave, open…) and
+Free 3D models: our own, made in code by CodeLove, a set of ready-made ones by Gobkit (CC0), both with animations, and furniture in real size from Amazon Berkeley Objects (CC BY 4.0). Each model can be turned, played (walk, wave, open…) and
 downloaded as a GLB with its animations, or as a PNG without background. Many were first made for the Ulagam Ippo Shorts.
 
 Next.js (App Router, TypeScript) exported to plain static files. No ads, no server. The layout loads the CodeLove visit
@@ -76,6 +76,29 @@ After a change in the list:
 
 The first page shows a parade of twelve of them (`js/walkers.js`, `js/parade.js`). After a change there, run
 `node tools/parade.mjs` for its first picture, `public/parade.webp`.
+
+## Furniture
+
+About 2,000 models of [Amazon Berkeley Objects](https://amazon-berkeley-objects.s3.amazonaws.com/index.html), CC BY 4.0. The working files lie in
+`~/.cache/three-d-designs/abo` (another place: `ABO_DIR`): `meta.json` (listings), `raw/`, `web/`, `thumb/`.
+
+    node tools/furniture-pick.mjs     # which models, and their names and sentences (--show prints some)
+    node tools/furniture-get.mjs      # loads them; can be stopped and started again
+    node tools/furniture.mjs          # small GLBs that every program opens
+    node tools/furniture-thumbs.mjs   # pictures, and the real colour of each model
+    node tools/furniture-pick.mjs     # once more: now a wrong colour in a listing is noticed
+    node tools/furniture-join.mjs     # js/furniture.json, public/thumbs and the GLBs in ../three-d-designs-files
+
+A model that is on the site keeps its address. `--fresh` names all of them again: never use it once they are online. Put the source id of a
+bad model into `tools/furniture-skip.txt` to leave it out. Topic pages (sofas, grey chairs…) are made in `src/lib/furniture.ts`.
+
+**The GLBs are in a second repo.** One GitHub Pages site may hold 1 GB, so `../three-d-designs-files` is its own repo, `3d-designs-files`, with Pages
+on. `NEXT_PUBLIC_FILES_URL` in the workflow points there. Push that repo first, then this one. `pnpm preview` serves the folder under `/files/`.
+
+## Search engines and AI assistants
+
+`/llms.txt`, `/llms-full.txt` and `/catalog.json` are for AI assistants and scripts (`src/lib/ai.ts`). After a deploy is live, `node tools/indexnow.mjs`
+sends the new addresses to Bing and the other IndexNow engines.
 
 ## What is where
 

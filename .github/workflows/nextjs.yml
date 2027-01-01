@@ -45,6 +45,8 @@ jobs:
         run: pnpm build
         env:
           NEXT_PUBLIC_SITE_URL: https://3ddesigns.codelove.in
+          # The furniture GLBs: GitHub Pages of the repo 3d-designs-files.
+          NEXT_PUBLIC_FILES_URL: https://gowtham-raj-dev.github.io/3d-designs-files
           # Google Analytics only on the live site. GTM-TD9SWZLR is the same tag: don't add it too, or visits count twice.
           NEXT_PUBLIC_GA_ID: G-22D3C48C1P
           # Empty on the custom domain, "/<repo>" before it is connected.

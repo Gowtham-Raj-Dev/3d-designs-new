@@ -19,7 +19,7 @@ export default function LiveCards() {
     };
     async function play(on: HTMLElement) {
       try {
-        const [v, entry] = await Promise.all([getViewer.card(), getEntry(on.dataset.id!, on.dataset.play ? [on.dataset.play] : null)]);
+        const [v, entry] = await Promise.all([getViewer.card(), getEntry(on.dataset.id!, on.dataset.play ? [on.dataset.play] : null, on.dataset.still, on.dataset.at)]);
         viewer = v;
         if (card !== on || !entry) return;
         v.canvas.setAttribute("aria-hidden", "true");

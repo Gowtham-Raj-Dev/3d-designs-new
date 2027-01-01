@@ -2,25 +2,39 @@
 /** All models: search, category and video filters. No three.js here. */
 import { useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Card } from "@/lib/catalog";
+import { file } from "@/lib/site";
 import { visit } from "@/lib/visit";
 import Dropdown from "./Dropdown";
 import { Grid } from "./ui";
 
-interface Props { cards: Card[]; words: Record<string, string>; kinds: { id: string; name: string }[]; videos: { id: number; title: string }[] }
+interface Props { /** The first ones; the rest is fetched. */ first: Card[]; total: number; words: Record<string, string>; kinds: { id: string; name: string }[]; videos: { id: number; title: string }[] }
 
+/** All cards, kept for the visit. */
+let every: Card[] | null = null;
 // Runs before the first paint in the browser, and quietly not at all while the page is prerendered.
 const STEP = 60;
 const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-export default function Gallery({ cards, words: extra, kinds, videos }: Props) {
+export default function Gallery({ first, total, words: extra, kinds, videos }: Props) {
+  const [cards, setCards] = useState(first), full = cards.length >= total;
   const [q, setQ] = useState(""), [kind, setKind] = useState(""), [video, setVideo] = useState(0), [ready, setReady] = useState(false), [shown, setShown] = useState(STEP);
   const box = useRef<HTMLInputElement>(null), end = useRef<HTMLDivElement>(null);
   const text = useMemo(() => new Map(cards.map((m) => [m.id, [m.id, m.name, m.about, extra[m.id], kinds.find((k) => k.id === m.group)?.name, videos.find((v) => v.id === m.video)?.title].join(" ").toLowerCase()])), [cards, extra, kinds, videos]);
   const films = useMemo(() => [{ value: 0, name: "Any video" }, ...videos.map((v) => ({ value: v.id, name: v.title, count: cards.filter((m) => m.video === v.id).length }))], [cards, videos]);
+  useBrowserLayoutEffect(() => {
+    if (every) { setCards(every); return; }
+    let off = false;
+    fetch(file("cards.json")).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))).then((all: Card[]) => { every = all; if (!off) setCards(all); }).catch(console.error);
+    return () => { off = true; };
+  }, []);
   const typed = useDeferredValue(q);
   const found = useMemo(() => {
     const words = typed.toLowerCase().split(/\s+/).filter(Boolean);
-    return cards.filter((m) => (!video || m.video === video) && words.every((w) => text.get(m.id)!.includes(w)));
+    const all = cards.filter((m) => (!video || m.video === video) && words.every((w) => text.get(m.id)!.includes(w)));
+    if (!words.length) return all;
+    // Models named so come first, then those that only mention it.
+    const named = (m: Card) => { const name = ` ${m.name.toLowerCase()}`; return words.every((w) => name.includes(` ${w}`)); };
+    return [...all.filter(named), ...all.filter((m) => !named(m))];
   }, [cards, text, typed, video]);
   const hits = kind ? found.filter((m) => m.group === kind) : found;
 
@@ -60,11 +74,11 @@ export default function Gallery({ cards, words: extra, kinds, videos }: Props) {
   }, []);
   // Back from a model: the same place, with that model's card focused.
   useEffect(() => {
-    if (!ready || !visit.back) return;
+    if (!ready || !visit.back || !full) return;
     visit.back = false;
     scrollTo({ top: visit.y, behavior: "instant" });
     document.getElementById(`card-${visit.last}`)?.focus({ preventScroll: visit.y > 0 });
-  }, [ready]);
+  }, [ready, full]);
 
   const clear = () => { setQ(""); setKind(""); setVideo(0); box.current?.focus(); };
   return (
@@ -74,12 +88,12 @@ export default function Gallery({ cards, words: extra, kinds, videos }: Props) {
           <form role="search" className="search" action="/models/" onSubmit={(e) => e.preventDefault()}>
             <label htmlFor="q" className="sr">Search models</label>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>
-            <input ref={box} id="q" name="q" type="search" placeholder="Search lion, doctor, train" autoComplete="off" spellCheck={false} value={q} onChange={(e) => { setQ(e.target.value); setShown(STEP); }} />
+            <input ref={box} id="q" name="q" type="search" placeholder="Search sofa, lion, lamp, train" autoComplete="off" spellCheck={false} value={q} onChange={(e) => { setQ(e.target.value); setShown(STEP); }} />
           </form>
           <div className="tabs" role="group" aria-label="Category">
-            {[{ id: "", name: "All" }, ...kinds].map((k) => (
+            {[{ id: "", name: "All" }, ...kinds].filter((k) => !full || !k.id || k.id === kind || found.some((m) => m.group === k.id)).map((k) => (
               <button key={k.id} type="button" aria-pressed={kind === k.id} onClick={() => { setKind(k.id); setShown(STEP); }}>
-                {k.name} <small>{k.id ? found.filter((m) => m.group === k.id).length : found.length}</small>
+                {k.name} {full && <small>{k.id ? found.filter((m) => m.group === k.id).length : found.length}</small>}
               </button>
             ))}
           </div>
@@ -87,12 +101,13 @@ export default function Gallery({ cards, words: extra, kinds, videos }: Props) {
       </div>
       <div className="wrap">
         <div className="found">
-          <p role="status">{hits.length} {hits.length === 1 ? "model" : "models"}</p>
+          <p role="status">{!full ? `${total.toLocaleString("en-US")} models` : `${hits.length.toLocaleString("en-US")} ${hits.length === 1 ? "model" : "models"}`}</p>
           <Dropdown label="Made for the video" options={films} value={video} onChange={(v) => { setVideo(v); setShown(STEP); }} />
         </div>
         <Grid list={hits.slice(0, shown)} />
         {more && <div className="more-end" ref={end}><button type="button" className="btn line" onClick={() => setShown((n) => n + STEP)}>Show more models</button></div>}
-        {hits.length === 0 && <p className="none">No model matches that. Try another word, or <button type="button" onClick={clear}>show all models</button>.</p>}
+        {hits.length === 0 && !full && <p className="none">Loading all models…</p>}
+        {hits.length === 0 && full && <p className="none">No model matches that. Try another word, or <button type="button" onClick={clear}>show all models</button>.</p>}
       </div>
     </>
   );

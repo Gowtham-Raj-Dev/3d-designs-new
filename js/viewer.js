@@ -143,7 +143,7 @@ export class Viewer {
    */
   resetView(fill = null, stand = null) {
     if (!this.rig) return;
-    fill ??= (this.canvas.clientHeight < 560 ? 0.68 : 0.8) * (this.rig.entry.glb ? 0.8 : 1); // the ready-made ones jump and fall over
+    fill ??= (this.canvas.clientHeight < 560 ? 0.68 : 0.8) * (this.rig.entry.glb && !this.rig.entry.still ? 0.8 : 1); // the ready-made ones jump and fall over
     const { center, size, radius } = this.box, [yaw, pitch] = this.rig.entry.view ?? [0.35, 0.1], cam = this.camera;
     this.resize();
     const dir = new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)), target = center.clone(), pts = this.points(), v = new THREE.Vector3();
@@ -168,6 +168,17 @@ export class Viewer {
     Object.assign(this.controls, { minDistance: radius * 0.8, maxDistance: d * 2.6 });
     this.controls.update();
   }
+  /** A view from the front, a side, the back or the top: the model stops in its first pose. */
+  look(yaw, pitch) {
+    if (!this.rig) return;
+    this.playing = false;
+    this.time = 0;
+    this.pose();
+    const e = this.rig.entry, was = e.view;
+    e.view = [yaw, pitch];
+    this.resetView();
+    e.view = was;
+  }
   /** Turns the camera round the model (keyboard). */
   nudge(yaw, pitch, zoom = 1) {
     const o = this.camera.position.clone().sub(this.controls.target), s = new THREE.Spherical().setFromVector3(o);
@@ -189,12 +200,14 @@ export class Viewer {
     this.time = 0;
     if (!soft && this.rig) this.pose();
   }
+  /** Seconds of one loop of the action that plays. */
+  length() { return this.rig?.entry.actions[this.action]?.dur ?? 0; }
   setFur(on) { this.fur = on; this.rig?.setFur(on); }
 
   pose() {
     const { rig, from } = this;
     rig.pose(this.action, this.time);
-    rig.m.update?.(this.time);
+    rig.m.update?.(this.action === "none" ? 0 : this.time);
     if (this.blend < 1 && from) {
       const u = ease(clamp01(this.blend));
       rig.nodes.forEach((o, i) => {
@@ -231,6 +244,77 @@ export class Viewer {
   }
   start() { if (!this.raf) { this.last = performance.now(); this.raf = requestAnimationFrame(this.loop); } }
   stop() { cancelAnimationFrame(this.raf); this.raf = 0; }
+
+  /**
+   * Films the model as it plays: → a Blob (MP4 where the browser can, else WebM).
+   * paint(g, w, h) draws the background, unless a sky is on. spin: the camera goes once round the model instead.
+   * clean: no shadow on the ground, so that a green background can be cut out.
+   */
+  async film({ width, height, seconds, paint, spin = false, clean = false, onProgress }) {
+    const type = ["video/mp4;codecs=avc1.640028", "video/mp4", "video/webm;codecs=vp9", "video/webm"].find((t) => globalThis.MediaRecorder?.isTypeSupported(t));
+    if (!type) throw new Error("This browser can't record");
+    const { renderer, camera, controls, rig } = this, ratio = renderer.getPixelRatio(), was = { pos: camera.position.clone(), target: controls.target.clone(), fixed: this.fixed, playing: this.playing, time: this.time, view: rig.entry.view };
+    const c = document.createElement("canvas"), g = c.getContext("2d", { alpha: false });
+    Object.assign(c, { width, height });
+    const shaded = this.shade.visible;
+    this.stop();
+    if (clean) this.shade.visible = false;
+    renderer.setPixelRatio(1);
+    this.fixed = [width, height];
+    // The angle the visitor chose, fitted to the new shape of the picture.
+    const o = camera.position.clone().sub(controls.target);
+    rig.entry.view = [Math.atan2(o.x, o.z), Math.asin(Math.max(-1, Math.min(1, o.y / o.length())))];
+    this.time = 0;
+    this.blend = 1;
+    this.pose();
+    this.resetView(spin ? 0.66 : width > height ? 0.72 : 0.8);
+    const from = camera.position.clone().sub(controls.target), up = new THREE.Vector3(0, 1, 0);
+    const draw = (t) => {
+      if (spin) camera.position.copy(from).applyAxisAngle(up, (t / seconds) * Math.PI * 2).add(controls.target);
+      camera.lookAt(controls.target);
+      this.time = t * this.speed;
+      this.pose();
+      this.draw();
+      if (!this.sky) paint(g, width, height);
+      g.drawImage(this.canvas, 0, 0, width, height);
+    };
+    try {
+      draw(0);
+      const parts = [], rec = new MediaRecorder(c.captureStream(30), { mimeType: type, videoBitsPerSecond: 14e6 }), ended = new Promise((ok, no) => { rec.onstop = ok; rec.onerror = (e) => no(e.error ?? new Error("Recording failed")); });
+      rec.ondataavailable = (e) => { if (e.data.size) parts.push(e.data); };
+      rec.start();
+      const t0 = performance.now();
+      await new Promise((ok, no) => {
+        const step = () => {
+          if (this.rig !== rig) return no(new Error("The model was changed"));
+          if (document.hidden) return no(new Error("hidden"));
+          const t = (performance.now() - t0) / 1000;
+          if (t >= seconds) return ok();
+          draw(t);
+          onProgress?.(t / seconds);
+          requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }).finally(() => rec.stop());
+      await ended;
+      return new Blob(parts, { type: type.split(";")[0] });
+    } finally {
+      this.shade.visible = shaded;
+      renderer.setPixelRatio(ratio);
+      this.fixed = was.fixed;
+      this.w = this.h = 0;
+      if (this.rig === rig) {
+        rig.entry.view = was.view;
+        this.resize();
+        this.resetView();
+        camera.position.copy(was.pos);
+        controls.target.copy(was.target);
+        controls.update();
+        Object.assign(this, { playing: was.playing, time: was.time });
+        this.start();
+      }
+    }
+  }
 
   /** What the camera sees now, without background: a PNG (or webp) blob. shadow: keep the soft shadow. */
   async picture({ width = 1600, type = "image/png", shadow = false, quality } = {}) {

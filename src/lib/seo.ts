@@ -32,7 +32,7 @@ export const siteData = [
   { "@type": "Organization", "@id": BRAND.id, name: BRAND.name, url: BRAND.url, founder: { "@id": AUTHOR.id } },
   {
     "@type": "WebSite", "@id": abs("/#website"), name: NAME, alternateName: ["CodeLove 3D Designs", "3ddesigns.codelove.in"], url: abs("/"),
-    description: HOME_TEXT, disambiguatingDescription: "A hand-picked set of 3D models that all have animations. Not the same as models.codelove.in, the larger CodeLove library of mostly still models.", isAccessibleForFree: true, inLanguage: "en", creator: { "@id": AUTHOR.id }, publisher: { "@id": BRAND.id },
+    description: HOME_TEXT, disambiguatingDescription: "Animated characters and things made or picked by CodeLove, 3D icons, waving flags, and props and furniture in real size. Not the same as models.codelove.in, the larger CodeLove library.", isAccessibleForFree: true, inLanguage: "en", creator: { "@id": AUTHOR.id }, publisher: { "@id": BRAND.id },
     // The model list reads ?q= (src/components/Gallery.tsx), so this address really searches.
     potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: `${abs("/models/")}?q={search_term_string}` }, "query-input": "required name=search_term_string" },
   },
@@ -48,5 +48,5 @@ export const faqData = (faq: { q: string; a: string }[]) => ({
 });
 export const listData = (name: string, path: string, description: string, items: { id: string; name: string }[]) => ({
   "@type": "CollectionPage", name, description, url: abs(path), isPartOf: { "@id": abs("/#website") },
-  mainEntity: { "@type": "ItemList", numberOfItems: items.length, itemListElement: items.map((m, i) => ({ "@type": "ListItem", position: i + 1, name: m.name, url: abs(`/model/${m.id}/`) })) },
+  mainEntity: { "@type": "ItemList", numberOfItems: items.length, itemListElement: items.slice(0, 100).map((m, i) => ({ "@type": "ListItem", position: i + 1, name: m.name, url: abs(`/model/${m.id}/`) })) },
 });

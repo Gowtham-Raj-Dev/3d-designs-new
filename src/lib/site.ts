@@ -15,10 +15,12 @@ export const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "";
 export const GOOGLE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "";
 
 export const HOME_TITLE = "Free 3D Models and Designs to Download (GLB) | CodeLove";
-export const HOME_TEXT = "Free 3D models and designs that move. Preview them in your browser and download as GLB: animals, people, numbers, fireworks, trains and temples. No login needed.";
+export const HOME_TEXT = "Free 3D models and designs to preview in your browser and download as GLB: animated animals and people, 3D icons, country flags, tools, food and furniture. No login.";
 
 /** Address of a file in public/ for a plain <img> or <a>: Next adds the base path only to its own links. */
 export const file = (path: string) => `${BASE}/${path}`;
+/** Where the GLBs of the furniture, the props, the icons and the flags are: a second GitHub Pages site, because one may hold 1 GB. In dev and preview the folder beside this project (serve.mjs). */
+export const FILES_URL = (process.env.NEXT_PUBLIC_FILES_URL || "/files").replace(/\/+$/, "");
 export const thumb = (id: string) => file(`thumbs/${id}.webp`);
 export const abs = (path = "/") => `${SITE_URL}${path}`;
 

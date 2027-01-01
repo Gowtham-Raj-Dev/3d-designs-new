@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Furniture pictures</title>
+<link rel="icon" href="data:,">
+<script>globalThis.ASSET_BASE = "/public/";</script>
+<script type="importmap">
+{ "imports": { "three": "../node_modules/three/build/three.module.js", "three/addons/": "../node_modules/three/examples/jsm/", "/core.js": "../js/core.js", "/kit/": "../js/kit/" } }
+</script>
+<canvas id="c" style="width:480px;height:480px"></canvas>
+<script type="module">
+import { glbEntry, stillEntry } from "../js/glbrig.js";
+import { Viewer } from "../js/viewer.js";
+
+const V = new Viewer(document.getElementById("c"), { dpr: 1, size: [480, 480] });
+/** The picture, and the model's colour: the middle of its solid pixels. */
+window.thumb = async (id, still) => {
+  const url = `/abo/web/${id}.glb`, flag = still === "wave";
+  await V.load(flag ? { ...glbEntry({ id, clips: ["wave"] }), url } : stillEntry({ id, url, still }));
+  if (flag) { V.setAction("wave", false); V.time = 0.4; V.pose(); }
+  V.resetView(0.92, still === "wall" ? null : -0.9);
+  const plain = await createImageBitmap(await V.picture({ width: 96 })), c = new OffscreenCanvas(96, 96), g = c.getContext("2d");
+  g.drawImage(plain, 0, 0);
+  const d = g.getImageData(0, 0, 96, 96).data, px = [];
+  for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 250) px.push([d[i], d[i + 1], d[i + 2]]);
+  await fetch(`/thumb/${id}.webp`, { method: "POST", body: await V.picture({ width: 480, type: "image/webp", shadow: still !== "wall", quality: 0.84 }) });
+  const mid = (k) => px.map((p) => p[k]).sort((a, b) => a - b)[px.length >> 1];
+  return { rgb: [mid(0), mid(1), mid(2)], full: px.length / 9216 };
+};
+await V.setSky(null);
+window.ready = true;
+</script>

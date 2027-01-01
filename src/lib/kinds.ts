@@ -1,7 +1,245 @@
 /** The words of the category pages (/category/<id>/). Every group of js/groups.js needs an entry here. trio: the three on the big tiles of the front page. */
+import { coverOf } from "./furniture";
+
 interface Text { cover: string; trio?: string[]; title: string; blurb: string; intro: string; faq: { q: string; a: string }[] }
 
 export const KIND_TEXT: Record<string, Text> = {
+  sofas: {
+    cover: coverOf("sofas"), title: "Free Sofa 3D Models",
+    blurb: "Loveseats, sectionals and chaise lounges",
+    intro: "Sofas in real size for interior design, games and product scenes: small loveseats, long three-seaters, L-shaped and U-shaped sectionals and sleepers, in fabric, velvet and leather.",
+    faq: [
+      { q: "What size are the sofa models?", a: "Real size. Each page gives width, height and depth in centimetres and inches, and one unit in the file is one metre." },
+      { q: "Are these models free for commercial work?", a: "Yes, under CC BY 4.0: use them in paid projects and change them, as long as you name the source. Each model page has the credit line ready to copy." },
+    ],
+  },
+  chairs: {
+    cover: coverOf("chairs"), title: "Free Chair and Stool 3D Models",
+    blurb: "Armchairs, dining chairs, bar stools and ottomans",
+    intro: "Everything to sit on: accent chairs, wingbacks, dining chairs, counter and bar stools, office chairs, recliners, benches and ottomans. All are in real size and light enough for a phone.",
+    faq: [
+      { q: "Can I put many of these chairs in one scene?", a: "Yes. Most have fewer than 10,000 triangles. Use instances of one chair instead of full copies to save memory." },
+      { q: "Are these models free for commercial work?", a: "Yes, under CC BY 4.0: use them in paid projects and change them, as long as you name the source. Each model page has the credit line ready to copy." },
+    ],
+  },
+  tables: {
+    cover: coverOf("tables"), title: "Free Table and Desk 3D Models",
+    blurb: "Coffee tables, dining tables, nightstands and desks",
+    intro: "Coffee tables, side tables, dining tables, consoles, nightstands and desks in wood, marble, glass and metal, each with its real height and footprint.",
+    faq: [
+      { q: "Do the sizes match the chairs on this site?", a: "Yes. All furniture is in real size, so a chair fits under a dining table or a desk without scaling." },
+      { q: "Are these models free for commercial work?", a: "Yes, under CC BY 4.0: use them in paid projects and change them, as long as you name the source. Each model page has the credit line ready to copy." },
+    ],
+  },
+  beds: {
+    cover: coverOf("beds"), title: "Free Bed and Headboard 3D Models",
+    blurb: "Bed frames and headboards from twin to king",
+    intro: "Beds with frames and headboards in twin, full, queen and king size, and single headboards to combine with a bed of your own.",
+    faq: [
+      { q: "Are bedding and pillows included?", a: "Only if you see them in the picture. Throw pillows are in the home decor category." },
+      { q: "Are these models free for commercial work?", a: "Yes, under CC BY 4.0: use them in paid projects and change them, as long as you name the source. Each model page has the credit line ready to copy." },
+    ],
+  },
+  storage: {
+    cover: coverOf("storage"), title: "Free Cabinet, Shelf and Dresser 3D Models",
+    blurb: "Bookcases, dressers, TV stands and carts",
+    intro: "Bookcases, wall shelves, dressers, sideboards, TV stands, wardrobes and bar carts to fill the walls of a room.",
+    faq: [
+      { q: "Do doors and drawers open?", a: "No, these models are still. In Blender you can cut a door free and give it a hinge." },
+      { q: "Are these models free for commercial work?", a: "Yes, under CC BY 4.0: use them in paid projects and change them, as long as you name the source. Each model page has the credit line ready to copy." },
+    ],
+  },
+  lighting: {
+    cover: coverOf("lighting"), title: "Free Lamp and Light 3D Models",
+    blurb: "Table lamps, floor lamps, pendants and wall lights",
+    intro: "Table lamps, floor lamps, pendants, chandeliers, flush ceiling lights and wall sconces in brass, glass, ceramic and matte black.",
+    faq: [
+      { q: "Is a light source included?", a: "No, only the lamp. Add a point light inside the shade; 2700 K gives a warm evening light." },
+      { q: "Are these models free for commercial work?", a: "Yes. Most are under CC BY 4.0, where you name the source with the line on the model page. The chandeliers, lanterns and street lamps marked CC0 need no credit." },
+    ],
+  },
+  rugs: {
+    cover: coverOf("rugs"), title: "Free Rug and Carpet 3D Models",
+    blurb: "Area rugs and runners, plain and patterned",
+    intro: "Area rugs and hallway runners in real size: wool, flat weave, geometric, striped, floral and medallion patterns.",
+    faq: [
+      { q: "Can I use the rug pattern as a texture?", a: "Yes. The pattern is one picture inside the GLB; Blender can save it with Image, Save As." },
+      { q: "Are these models free for commercial work?", a: "Yes, under CC BY 4.0: use them in paid projects and change them, as long as you name the source. Each model page has the credit line ready to copy." },
+    ],
+  },
+  decor: {
+    cover: coverOf("decor"), title: "Free Home Decor 3D Models",
+    blurb: "Mirrors, vases, planters and pillows",
+    intro: "The small things that make a room look lived in: mirrors, vases, flower pots, candle holders, clocks and throw pillows.",
+    faq: [
+      { q: "Are plants or flowers included?", a: "Most vases and pots are empty, so you can fill them with your own plants." },
+      { q: "Are these models free for commercial work?", a: "Yes, under CC BY 4.0: use them in paid projects and change them, as long as you name the source. Each model page has the credit line ready to copy." },
+    ],
+  },
+  flags: {
+    cover: "flag-of-india", trio: ["flag-of-brazil","flag-of-india","flag-of-japan"], title: "Free 3D Country Flags, Waving",
+    blurb: "More than 230 flags on a pole, with movement",
+    intro: "The flags of countries and territories on a two metre pole. Each one waves in the wind, with a strong and a soft clip inside the GLB, and its page lists the main colours with their hex codes.",
+    faq: [
+      { q: "Do the flags really move?", a: "Yes. Each GLB has two clips, wave and breeze. The cloth hangs on bones, so it moves in Blender, Unity, Godot, three.js and PowerPoint." },
+      { q: "Can I save a flag as a green screen video?", a: "Yes. Choose the green background on the flag's page and press Wide or Shorts under Save as video." },
+      { q: "Are the flags free for commercial use?", a: "Yes, in videos, games, apps and lessons. Some countries have their own rules on how a flag may be shown, so check them before you print one on a product." },
+    ],
+  },
+  tools: {
+    cover: "drill", title: "Free Tool 3D Models",
+    blurb: "Drills, wrenches, hammers, saws and ladders",
+    intro: "Hand tools and workshop machines with real wear: wrenches, pliers, hammers, screwdrivers, saws, drills, a tool chest, torches, microscopes and ladders, all in real size.",
+    faq: [
+      { q: "Are the tools in real size?", a: "Yes. Each page gives width, height and depth in centimetres, and one unit in the file is one metre." },
+      { q: "Are these models free for commercial work?", a: "Yes. They are CC0, which means no rights reserved: use them in paid projects, change them and share them without a credit." },
+    ],
+  },
+  household: {
+    cover: "rubber-duck-toy", title: "Free Household 3D Models and Props",
+    blurb: "Vases, clocks, balls, frames and kitchen things",
+    intro: "The small things that fill a scene: vases, pots, clocks, picture frames, a chess set, balls, a rubber duck, books, boots and a tea set, with scanned or hand-painted surfaces.",
+    faq: [
+      { q: "What can I use these props for?", a: "Interior pictures, game levels, product scenes and video backgrounds. They are light enough to place many of them in one room." },
+      { q: "Are these models free for commercial work?", a: "Yes. They are CC0, which means no rights reserved: use them in paid projects, change them and share them without a credit." },
+    ],
+  },
+  electronics: {
+    cover: "boombox", title: "Free Electronics 3D Models",
+    blurb: "Retro TVs, cameras, radios, laptops and fans",
+    intro: "Old televisions, a boombox, cassette players, film and video cameras, a classic laptop, a cash register, a microwave and kitchen machines, mostly with the charm of the 1970s to the 1990s.",
+    faq: [
+      { q: "Can I put my own picture on the TV screen?", a: "Yes. Open the GLB in Blender, select the faces of the screen and give them a material with your picture or video." },
+      { q: "Are these models free for commercial work?", a: "Yes. They are CC0, which means no rights reserved: use them in paid projects, change them and share them without a credit." },
+    ],
+  },
+  food: {
+    cover: "croissant", title: "Free Food 3D Models",
+    blurb: "Realistic fruit, vegetables, cakes and bread",
+    intro: "Realistic food with scanned surfaces: apple, lemon, kiwi, pomegranate, avocado, ginger, onion, bananas, a croissant and cakes. Made for close views, still life scenes and lessons.",
+    faq: [
+      { q: "Are there cartoon versions too?", a: "Yes. The 3D food icons are simple and colourful, and the cartoon fruits have faces and animations." },
+      { q: "Are these models free for commercial work?", a: "Yes. They are CC0, which means no rights reserved: use them in paid projects, change them and share them without a credit." },
+    ],
+  },
+  plants: {
+    cover: "potted-plant-2", title: "Free Plant 3D Models",
+    blurb: "Potted plants, trees, shrubs and stumps",
+    intro: "House plants in pots, quiver trees, ferns, shrubs, dead trunks, roots and tree stumps for gardens, forests and rooms.",
+    faq: [
+      { q: "Do the leaves have empty space around them?", a: "Yes. The leaves are flat shapes with see-through edges. If you see solid squares in your program, switch the material to alpha clip." },
+      { q: "Are these models free for commercial work?", a: "Yes. They are CC0, which means no rights reserved: use them in paid projects, change them and share them without a credit." },
+    ],
+  },
+  containers: {
+    cover: "treasure-chest", title: "Free Barrel, Box and Bottle 3D Models",
+    blurb: "Barrels, crates, jerrycans and a treasure chest",
+    intro: "Things that hold other things: oil barrels, wooden barrels, crates, cardboard boxes, jerrycans, buckets, baskets, bottles and a treasure chest. The classic props for any game level.",
+    faq: [
+      { q: "Can I use them in a game?", a: "Yes. They are single GLB files with their textures inside. For a level with hundreds of crates, use instancing in your engine." },
+      { q: "Are these models free for commercial work?", a: "Yes. They are CC0, which means no rights reserved: use them in paid projects, change them and share them without a credit." },
+    ],
+  },
+  street: {
+    cover: "wet-floor-sign", title: "Free Street and Building Part 3D Models",
+    blurb: "Hydrants, barriers, gates, pipes and shutters",
+    intro: "Street and building parts: fire hydrants, road barriers, manhole covers, gates, castle doors, roller shutters, tyres, gas bottles, pipes and modular wall sets.",
+    faq: [
+      { q: "What is a modular set?", a: "One file with many parts that fit together, such as pipes and bends. Separate them in Blender and build your own shape." },
+      { q: "Are these models free for commercial work?", a: "Yes. They are CC0, which means no rights reserved: use them in paid projects, change them and share them without a credit." },
+    ],
+  },
+  statues: {
+    cover: "marble-bust", title: "Free Statue and Sculpture 3D Models",
+    blurb: "A marble bust, a lion head, horses and a gnome",
+    intro: "Statues for gardens, museums and desks: a marble bust, a gothic figure, bronze sea animals, lion, bull and horse heads, a stone cat and a garden gnome.",
+    faq: [
+      { q: "Can I 3D print a statue?", a: "You can try. The surfaces were made for screens, so load the GLB in Blender, close the holes and export it as STL first." },
+      { q: "Are these models free for commercial work?", a: "Yes. They are CC0, which means no rights reserved: use them in paid projects, change them and share them without a credit." },
+    ],
+  },
+  rocks: {
+    cover: "boulder", title: "Free Rock and Cliff 3D Models",
+    blurb: "Boulders, cliffs, coast stones and moon rocks",
+    intro: "Scanned stones in real size: desert boulders, cliffs, coast rocks, mossy sets, rock faces and seven moon rocks. Turn and overlap a few of them to build a whole mountain.",
+    faq: [
+      { q: "How do I make a cliff from these rocks?", a: "Place three or four large pieces, turn each one differently and let them cut into each other. Hide the seams with small stones and plants." },
+      { q: "Are these models free for commercial work?", a: "Yes. They are CC0, which means no rights reserved: use them in paid projects, change them and share them without a credit." },
+    ],
+  },
+  weapons: {
+    cover: "kite-shield", title: "Free Medieval Weapon and Shield 3D Models",
+    blurb: "Swords, shields, axes, a mace and a cannon",
+    intro: "Old weapons for fantasy games, history lessons and film scenes: an estoc, katanas, a sabre, a dagger, a mace, a war hammer, axes, a kite shield and a ship's cannon.",
+    faq: [
+      { q: "Do they fit the characters on this site?", a: "The characters are cartoons with their tools already in hand. These weapons look realistic, so they fit realistic scenes better." },
+      { q: "Are these models free for commercial work?", a: "Yes. They are CC0, which means no rights reserved: use them in paid projects, change them and share them without a credit." },
+    ],
+  },
+  "icon-faces": {
+    cover: "face-with-tears-of-joy-3d-icon", trio: ["star-struck-3d-icon","face-with-tears-of-joy-3d-icon","red-heart-3d-icon"], title: "Free 3D Emoji Faces and Hearts",
+    blurb: "Smileys, hearts, cats, a ghost and a robot",
+    intro: "More than 150 emoji as real 3D models: laughing, crying, thinking and angry faces, hearts in every colour, cat faces, a ghost, an alien and a skull. Good for thumbnails, reactions and chat apps.",
+    faq: [
+      { q: "Can I get the icon as a picture?", a: "Yes. Turn it to the angle you like and press Picture (PNG). The background is empty, so it fits on any colour." },
+      { q: "Can I use the icons in a commercial app or website?", a: "Yes. They are under the MIT licence, which allows paid apps, websites, videos and products." },
+    ],
+  },
+  "icon-animals": {
+    cover: "panda-3d-icon", title: "Free 3D Animal and Plant Icons",
+    blurb: "Pets, wild animals, birds, insects and flowers",
+    intro: "About 150 animals and plants in simple, rounded 3D: dogs, cats, lions, pandas, birds, sea animals, insects, trees, leaves and flowers in one clear style.",
+    faq: [
+      { q: "Are there animals that walk?", a: "Yes, in the category Animals. The icons here stand still and are made for apps, slides and lessons." },
+      { q: "Can I use the icons in a commercial app or website?", a: "Yes. They are under the MIT licence, which allows paid apps, websites, videos and products." },
+    ],
+  },
+  "icon-food": {
+    cover: "pizza-3d-icon", title: "Free 3D Food Icons",
+    blurb: "Pizza, burgers, fruit, sweets and drinks",
+    intro: "Food and drinks as bright 3D icons: pizza, hamburger, sushi, fruit, vegetables, cakes, ice cream, coffee and cutlery. Made for menus, recipe pages, delivery apps and video thumbnails.",
+    faq: [
+      { q: "Can I get the icon as a picture?", a: "Yes. Turn it to the angle you like and press Picture (PNG). The background is empty, so it fits on any colour." },
+      { q: "Can I use the icons in a commercial app or website?", a: "Yes. They are under the MIT licence, which allows paid apps, websites, videos and products." },
+    ],
+  },
+  "icon-objects": {
+    cover: "laptop-3d-icon", trio: ["camera-3d-icon","laptop-3d-icon","light-bulb-3d-icon"], title: "Free 3D Object Icons",
+    blurb: "Phones, books, keys, money, clothes and tools",
+    intro: "More than 230 everyday things as 3D icons: laptop, phone, camera, calendar, books, keys, locks, money, charts, clothes, music and tools. One style for a whole app or presentation.",
+    faq: [
+      { q: "Which file is right for my app?", a: "For a picture on a screen, save a PNG with no background. For something that turns or moves, take the GLB and load it with three.js or model-viewer." },
+      { q: "Can I get the icon as a picture?", a: "Yes. Turn it to the angle you like and press Picture (PNG). The background is empty, so it fits on any colour." },
+      { q: "Can I use the icons in a commercial app or website?", a: "Yes. They are under the MIT licence, which allows paid apps, websites, videos and products." },
+    ],
+  },
+  "icon-play": {
+    cover: "trophy-3d-icon", title: "Free 3D Sport and Party Icons",
+    blurb: "Balls, medals, a trophy, games and gifts",
+    intro: "Footballs, cricket, tennis and basketball, medals and a trophy, game controllers, dice, balloons, gifts and a Christmas tree as rounded 3D icons.",
+    faq: [
+      { q: "Can I get the icon as a picture?", a: "Yes. Turn it to the angle you like and press Picture (PNG). The background is empty, so it fits on any colour." },
+      { q: "Can I use the icons in a commercial app or website?", a: "Yes. They are under the MIT licence, which allows paid apps, websites, videos and products." },
+    ],
+  },
+  "icon-travel": {
+    cover: "airplane-3d-icon", title: "Free 3D Travel, Vehicle and Weather Icons",
+    blurb: "Cars, planes, buildings, clouds and planets",
+    intro: "Cars, buses, trains, ships and planes, an auto rickshaw, houses, temples, castles and hotels, sun, rain, snow and the planets, all as 3D icons in one style.",
+    faq: [
+      { q: "Are there weather icons?", a: "Yes: sun, clouds, rain, snow, lightning, a tornado, a rainbow, a snowflake and a thermometer." },
+      { q: "Can I use the icons in a commercial app or website?", a: "Yes. They are under the MIT licence, which allows paid apps, websites, videos and products." },
+    ],
+  },
+  "icon-symbols": {
+    cover: "thumbs-up-3d-icon", title: "Free 3D Sign, Arrow and Hand Icons",
+    blurb: "Thumbs up, check marks, arrows and warnings",
+    intro: "Hands, check marks, crosses, arrows, warning signs, numbers on keys, play and pause buttons and symbols of faith, as clean 3D icons for interfaces and slides.",
+    faq: [
+      { q: "Can I get the icon as a picture?", a: "Yes. Turn it to the angle you like and press Picture (PNG). The background is empty, so it fits on any colour." },
+      { q: "Can I use the icons in a commercial app or website?", a: "Yes. They are under the MIT licence, which allows paid apps, websites, videos and products." },
+    ],
+  },
   animals: {
     cover: "lion", trio: ["cartoon-elephant", "lion", "fox"], title: "Free Animated Animal 3D Models",
     blurb: "Pets, farm and wild animals, all walking",
