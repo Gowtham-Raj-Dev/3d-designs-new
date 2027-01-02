@@ -1,5 +1,6 @@
 import Text from "@/components/Text";
 import { pageMeta } from "@/lib/seo";
+import { ADMAVEN_SCRIPT } from "@/lib/admaven";
 import { EMAIL, GA_ID } from "@/lib/site";
 
 export const metadata = pageMeta({ title: "Privacy Policy | 3D Designs", description: "What 3D Designs does and doesn't record when you view or download a 3D model.", path: "/privacy/" });
@@ -11,6 +12,12 @@ export default function Privacy() {
       <h2>Visit counts</h2>
       <p>We count visits with CodeLove&apos;s own counter, which loads from admin.codelove.in. It helps us see which pages people use and which sites they came from.</p>
       {GA_ID && <p>We also use Google Analytics, which sets cookies and sends Google details of your visit, such as the pages you open and your approximate location. You can block it with your browser&apos;s settings or Google&apos;s opt-out add-on.</p>}
+      {ADMAVEN_SCRIPT && (
+        <>
+          <h2>Ads</h2>
+          <p>Ads from AdMaven pay for this site. AdMaven may use cookies and see your IP address, browser and the page you are on. An ad can open in a new tab.</p>
+        </>
+      )}
       <h2>What stays on your device</h2>
       <p>The 3D view and the PNG pictures are made in your browser. Nothing you make here is uploaded.</p>
       <h2>Contact messages</h2>

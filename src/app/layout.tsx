@@ -4,6 +4,7 @@ import Script from "next/script";
 import { Footer, Header } from "@/components/Chrome";
 import LiveCards from "@/components/LiveCards";
 import { AUTHOR, BRAND, file, GA_ID, GOOGLE_VERIFICATION, HOME_TEXT, HOME_TITLE, NAME, SITE_URL } from "@/lib/site";
+import { ADMAVEN_SCRIPT } from "@/lib/admaven";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--f-display", display: "swap" });
@@ -31,6 +32,7 @@ export const viewport: Viewport = { themeColor: "#0b0c10", colorScheme: "dark" }
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
+      {ADMAVEN_SCRIPT && <head><script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: ADMAVEN_SCRIPT }} /></head>}
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <Header />
