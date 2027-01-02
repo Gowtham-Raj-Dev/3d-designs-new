@@ -302,7 +302,8 @@ main:focus { outline: none; }
 .back { position: absolute; left: 20px; top: 20px; padding-left: 12px; }
 .back:hover, .stagebar button:hover { background: #000; }
 .back svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.stagebar { position: absolute; left: 20px; right: 20px; bottom: 20px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+/* left: clear of the "Ads policy" tab, 28px wide at the left edge */
+.stagebar { position: absolute; left: 40px; right: 20px; bottom: 20px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .stagebar span { padding: 6px 14px; border-radius: 99px; background: rgb(11 12 16 / 0.6); font-size: 0.9rem; }
 .wait { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; pointer-events: none; }
 .wait img { width: min(50vh, 70vw); opacity: 0.55; }
