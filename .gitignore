@@ -4,3 +4,5 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 .env*
+# The GLB files: a git repo of its own (3d-designs-files), see README
+/files/

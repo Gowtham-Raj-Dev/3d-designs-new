@@ -1,5 +1,5 @@
 $t = gh auth token --user Gowtham-Raj-Dev
-$f = 'd:\Gowtham\My-Live-Websites\three-d-designs-files'
+$f = Join-Path (Split-Path $PSScriptRoot) 'files'
 $url = "https://x-access-token:$t@github.com/Gowtham-Raj-Dev/3d-designs-files.git"
 Set-Location $f
 $lists = "$env:TEMP\parts-3dfiles.txt"

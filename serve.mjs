@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "out");
 /** The furniture GLBs: a folder (and a GitHub Pages site) of their own, see README.md. */
-export const FILES = process.env.FILES_DIR ?? path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "three-d-designs-files");
+export const FILES = process.env.FILES_DIR ?? path.join(path.dirname(fileURLToPath(import.meta.url)), "files");
 const TYPE = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".svg": "image/svg+xml", ".webp": "image/webp", ".png": "image/png", ".glb": "model/gltf-binary", ".hdr": "application/octet-stream", ".txt": "text/plain; charset=utf-8", ".xml": "application/xml", ".ico": "image/x-icon", ".md": "text/plain; charset=utf-8" };
 
 /** save(path, bytes) and another root: only tools/build.mjs passes them. */

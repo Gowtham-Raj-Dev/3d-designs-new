@@ -87,12 +87,12 @@ About 2,000 models of [Amazon Berkeley Objects](https://amazon-berkeley-objects.
     node tools/furniture.mjs          # small GLBs that every program opens
     node tools/furniture-thumbs.mjs   # pictures, and the real colour of each model
     node tools/furniture-pick.mjs     # once more: now a wrong colour in a listing is noticed
-    node tools/furniture-join.mjs     # js/furniture.json, public/thumbs and the GLBs in ../three-d-designs-files
+    node tools/furniture-join.mjs     # js/furniture.json, public/thumbs and the GLBs in files/
 
 A model that is on the site keeps its address. `--fresh` names all of them again: never use it once they are online. Put the source id of a
 bad model into `tools/furniture-skip.txt` to leave it out. Topic pages (sofas, grey chairs…) are made in `src/lib/furniture.ts`.
 
-**The GLBs are in a second repo.** One GitHub Pages site may hold 1 GB, so `../three-d-designs-files` is its own repo, `3d-designs-files`, with Pages
+**The GLBs are in a second repo.** One GitHub Pages site may hold 1 GB, so `files/` (ignored by this repo) is its own git repo, `3d-designs-files`, with Pages
 on. `NEXT_PUBLIC_FILES_URL` in the workflow points there. Push that repo first, then this one. `pnpm preview` serves the folder under `/files/`.
 
 ## Search engines and AI assistants
