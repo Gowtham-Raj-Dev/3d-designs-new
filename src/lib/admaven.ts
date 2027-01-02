@@ -1,6 +1,6 @@
 /**
  * AdMaven ads for 3ddesigns.codelove.in (account 907803): a Popunder zone and a Floater zone.
- * Nothing loads while a zone is empty. When AdMaven sends the two numbers: fill them in and set `enabled: true`.
+ * Nothing loads while a zone is empty.
  * These zone ids belong to this site only; every other CodeLove site has its own pair.
  *
  * `enabled` / `pop.on` / `floater.on` are the defaults. The admin (admin.codelove.in → Ads → AdMaven) can switch each zone
@@ -10,9 +10,9 @@
  * - the Floater sits at the bottom of the screen on phones and computers (AdMaven's default is the top right)
  */
 export const ADMAVEN: { enabled: boolean; pop: { on: boolean; zone: string }; floater: { on: boolean; zone: string } } = {
-  enabled: false,
-  pop: { on: true, zone: "" },
-  floater: { on: true, zone: "" },
+  enabled: true,
+  pop: { on: true, zone: "1744880" },
+  floater: { on: true, zone: "1744881" },
 };
 
 /** Both zones with the site's default (1 = on, 0 = off). admin.codelove.in/am.js applies the admin's on/off switches
